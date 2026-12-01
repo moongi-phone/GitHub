@@ -869,8 +869,9 @@ img{display:block;max-width:100%}
       if (alreadyOpen) { closePanels(null); return; }
       closePanels(id);
       var p = panels[id];
+      var anchor = document.querySelector('.choice') || p;
       if (p) {
-        var y = p.getBoundingClientRect().top + window.pageYOffset - 76;
+        var y = anchor.getBoundingClientRect().top + window.pageYOffset - 72;
         window.scrollTo({ top: y, behavior: 'smooth' });
       }
     });
