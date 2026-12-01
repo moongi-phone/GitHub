@@ -5,3 +5,5 @@ Disallow: /GitHub/nrc-copy/
 Disallow: /nrc-copy/
 Disallow: /GitHub/sub-copy/
 Disallow: /sub-copy/
+Disallow: /GitHub/notice-copy/
+Disallow: /notice-copy/
