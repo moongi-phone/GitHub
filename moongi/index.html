@@ -442,6 +442,76 @@ img{display:block;max-width:100%}
 }
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* ---------- 안심 안내 ---------- */
+.safe{
+  position:relative;margin:18px 0 0;padding:16px 16px 15px 18px;border-radius:22px;
+  background:linear-gradient(135deg,#fff1f7,#fff8fa 58%,#ffe9f2);
+  border:1px solid #f6cada;box-shadow:0 14px 30px rgba(159,18,57,.10);
+  overflow:hidden;
+}
+.safe::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+  background:linear-gradient(180deg,var(--rose),var(--wine));
+}
+.safe .row{display:flex;gap:11px;align-items:flex-start}
+.safe .sic{
+  flex:0 0 40px;width:40px;height:40px;border-radius:13px;
+  background:linear-gradient(140deg,var(--rose),var(--wine));color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:19px;
+  box-shadow:0 6px 14px rgba(159,18,57,.24);
+}
+.safe .k{margin:0 0 3px;font-size:10.5px;font-weight:900;letter-spacing:.3px;color:var(--rose)}
+.safe h2{margin:0 0 5px;font-size:15.5px;line-height:1.42;font-weight:900;letter-spacing:-0.8px;color:var(--ink);word-break:keep-all}
+.safe h2 b{color:var(--wine);font-weight:900}
+.safe p.b{margin:0;font-size:12.5px;line-height:1.62;color:var(--muted);font-weight:600;word-break:keep-all}
+.safe p.b b{color:var(--wine);font-weight:900}
+.safe ul{list-style:none;display:flex;flex-wrap:wrap;gap:5px;margin:11px 0 0;padding:0}
+.safe ul li{
+  background:#fff;border:1px solid #f7d5e3;border-radius:999px;
+  padding:4px 9px;font-size:10.5px;font-weight:800;color:#7d3d55;
+}
+.safe ul li::before{content:"✓ ";color:var(--rose);font-weight:900}
+
+/* ---------- 잔액확인 · 충전 ---------- */
+.charge{display:flex;flex-direction:column;gap:9px}
+.chg{
+  display:flex;gap:11px;align-items:flex-start;background:#fff;
+  border:1px solid var(--line);border-radius:18px;padding:14px;
+  box-shadow:0 8px 20px rgba(159,18,57,.05);
+}
+.chg.first{border:1.5px solid #eeaac4;box-shadow:0 12px 26px rgba(159,18,57,.11)}
+.chg .no{
+  flex:0 0 30px;width:30px;height:30px;border-radius:10px;
+  background:#fff0f6;border:1px solid #fbd7e5;color:var(--rose);
+  font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center;
+}
+.chg.first .no{background:linear-gradient(135deg,var(--rose),var(--wine));border-color:transparent;color:#fff}
+.chg .bd{min-width:0}
+.chg h3{margin:0 0 3px;font-size:14px;font-weight:900;letter-spacing:-0.5px;word-break:keep-all}
+.chg h3 span{font-size:11px;font-weight:800;color:var(--muted-2);letter-spacing:0}
+.chg p{margin:0;font-size:12.5px;line-height:1.62;color:var(--muted);font-weight:600;word-break:keep-all}
+.chg p b{color:var(--wine);font-weight:900}
+.netbox{
+  margin:11px 0 0;background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:13px 14px;box-shadow:0 8px 20px rgba(159,18,57,.05);
+}
+.netbox .t{margin:0 0 9px;font-size:12px;font-weight:900;color:var(--wine);letter-spacing:-0.2px}
+.netrow{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:start;padding:8px 0;border-top:1px dashed #f6e2ea}
+.netrow:first-of-type{border-top:0;padding-top:0}
+.netrow:last-of-type{padding-bottom:0}
+.nbadge{
+  flex:0 0 auto;font-size:10.5px;font-weight:900;border-radius:999px;
+  padding:4px 9px;white-space:nowrap;letter-spacing:-0.2px;
+}
+.nbadge.kt{background:#fff0f6;color:var(--rose);border:1px solid #fbd7e5}
+.nbadge.lgu{background:#fdeef4;color:var(--wine);border:1px solid #f2c6d6}
+.nbadge.sk{background:#fff7ed;color:#9a5b12;border:1px solid #f6e3c4}
+.netrow p{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted);font-weight:600;word-break:keep-all}
+.netrow p b{color:var(--wine);font-weight:900}
+.charge .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.charge .btns .btn{font-size:13px;padding:12px 6px;border-radius:14px}
+section[id]{scroll-margin-top:64px}
+
 /* ---------- desktop ---------- */
 @media (min-width:820px){
   .wrap{max-width:980px}
@@ -453,6 +523,13 @@ img{display:block;max-width:100%}
   .cta-call{padding:17px 18px}
   .cta-call b{font-size:18px}
   .quiz{padding:22px 22px 18px;margin-top:-14px}
+  .safe{padding:18px 20px 17px;margin-top:22px}
+  .safe h2{font-size:17px}
+  .safe .row{align-items:center}
+  .safe ul{margin-left:51px}
+  .charge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+  .netbox{margin-top:12px}
+  .charge .btns{grid-template-columns:220px 220px;justify-content:start}
   .quiz .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
   .quiz h2{font-size:20px}
   .result{display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center}
@@ -530,6 +607,25 @@ img{display:block;max-width:100%}
       </div>
     </div>
   </section>
+
+  <!-- ================= 안심 안내 ================= -->
+  <div class="wrap">
+    <section class="safe" id="safe" aria-labelledby="safeT">
+      <div class="row">
+        <span class="sic" aria-hidden="true">🛡</span>
+        <div>
+          <p class="k">대포폰 · 명의도용 걱정 없는 안심 개통</p>
+          <h2 id="safeT">카톡·문자로 <b>신분증 사진을 먼저 요구하지 않습니다</b></h2>
+          <p class="b">본인 명의 <b>간편인증</b>으로 고객님이 직접 진행하는 <b>안전한 공식 대리점 개통</b>입니다.</p>
+        </div>
+      </div>
+      <ul>
+        <li>신분증 사진 선요구 없음</li>
+        <li>본인 명의 간편인증</li>
+        <li>정식 등록 대리점</li>
+      </ul>
+    </section>
+  </div>
 
   <!-- ================= 3초 자가진단 ================= -->
   <div class="wrap">
@@ -778,6 +874,62 @@ img{display:block;max-width:100%}
     </div>
   </div>
 
+  <!-- ================= 잔액확인 · 요금충전 ================= -->
+  <div class="wrap">
+    <section class="sec" id="charge" aria-labelledby="chargeT">
+      <p class="kick">개통 후 안내</p>
+      <h2 id="chargeT">잔액 확인 · 요금 충전 방법</h2>
+      <p class="sub">선불폰은 쓰기 전에 미리 충전하는 방식입니다. 충전이 비면 발신이 정지되니 미리 채워 두세요.</p>
+
+      <div class="charge">
+        <div class="chg first">
+          <span class="no" aria-hidden="true">1</span>
+          <div class="bd">
+            <h3>첫 충전 <span>· 개통한 날</span></h3>
+            <p>개통되면 고르신 <b>요금제 금액</b>을 <b>문자로 안내드린 충전 계좌</b>로 보내 주세요. 그날 안에 충전하지 않으면 다음 날 정지될 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="chg">
+          <span class="no" aria-hidden="true">2</span>
+          <div class="bd">
+            <h3>앤텔레콤 멤버십 앱</h3>
+            <p>스토어에서 가입한 망의 <b>멤버십 앱(K망·L망)</b>을 설치하고 본인 번호로 한 번 인증하면 <b>잔액·남은 데이터·사용기간</b>을 확인하고 앱에서 바로 충전할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="chg">
+          <span class="no" aria-hidden="true">3</span>
+          <div class="bd">
+            <h3>전용 가상계좌</h3>
+            <p>앱에서 <b>내 번호 전용 가상계좌</b>를 확인해 입금하면 잔액에 반영됩니다. 계좌번호를 잃어버렸거나 헷갈리면 <b>상담할 때 문자로 다시 안내</b>드립니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="netbox">
+        <p class="t">충전 시점은 망마다 다릅니다</p>
+        <div class="netrow">
+          <span class="nbadge kt">KT망</span>
+          <p>요금제 금액이 <b>매일 조금씩</b> 차감됩니다. 잔액이 며칠 치 남았는지 보고 <b>바닥나기 전에</b> 채워 주세요.</p>
+        </div>
+        <div class="netrow">
+          <span class="nbadge lgu">LG U+망</span>
+          <p>요금제 금액이 <b>30일 사용기간</b> 기준으로 빠집니다. 사용기간이 끝나기 전에 다음 달 금액을 채워 두세요.</p>
+        </div>
+        <div class="netrow">
+          <span class="nbadge sk">SK망</span>
+          <p>개통할 때 안내드린 <b>앱·충전 안내</b>대로 충전하시면 됩니다. 화면이 헷갈리면 전화·카톡으로 물어보세요.</p>
+        </div>
+      </div>
+
+      <div class="note"><b>잔액이 얼마 남았는지 모르겠으면</b> 전화 <b>010-2954-1685</b>나 카톡 <b>nkj3900</b>으로 알려 주세요. 남은 금액과 사용기간을 확인해 드리고, 충전이 반영되지 않았을 때도 저희가 먼저 봐 드립니다.</div>
+
+      <div class="btns">
+        <a class="btn btn-solid" href="tel:01029541685">전화로 충전 문의</a>
+        <button type="button" class="btn btn-ghost" data-kakao>카톡 아이디 복사</button>
+      </div>
+    </section>
+  </div>
+
   <!-- ================= 안내 카드 ================= -->
   <div class="wrap">
     <section class="sec" id="guide">
@@ -846,7 +998,7 @@ img{display:block;max-width:100%}
           </details>
           <details>
             <summary>개통 후 요금은 어떻게 내나요?</summary>
-            <div class="an">선불은 <b>쓰는 만큼 미리 충전</b>하는 방식입니다. 충전 계좌는 상담할 때 문자로 안내드리고, 충전이 비어 있으면 정지될 수 있으니 미리 충전해 두시는 게 좋습니다.</div>
+            <div class="an">선불은 <b>쓰는 만큼 미리 충전</b>하는 방식입니다. 충전 계좌는 상담할 때 문자로 안내드리고, 충전이 비어 있으면 정지될 수 있으니 미리 충전해 두시는 게 좋습니다. 자세한 방법은 위 <a href="#charge" style="color:#9f1239;font-weight:900;text-decoration:underline">잔액 확인 · 요금 충전 방법</a>을 참고해 주세요.</div>
           </details>
         </div>
       </section>
