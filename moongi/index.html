@@ -192,10 +192,10 @@ img{display:block;max-width:100%}
 .q:last-of-type{margin-bottom:12px}
 .q .qt{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:12.5px;font-weight:800;color:#5a3444}
 .q .qt b{color:var(--rose);font-weight:900}
-.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts{display:flex;flex-wrap:wrap;gap:5px}
 .opt{
   border:1.5px solid #f2d6e2;background:#fff;border-radius:999px;
-  padding:7px 12px;font-size:12.5px;font-weight:800;color:#5a3444;cursor:pointer;
+  padding:6px 10px;font-size:12.5px;font-weight:800;color:#5a3444;cursor:pointer;
   -webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s,color .12s;
 }
 .opt[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff;box-shadow:0 6px 14px rgba(159,18,57,.2)}
@@ -447,8 +447,8 @@ img{display:block;max-width:100%}
   .wrap{max-width:980px}
   .hd .in{max-width:980px}
   .hero{padding:34px 0 26px}
-  .hero .top-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:start}
-  .hero h1{font-size:clamp(32px,3.3vw,42px)}
+  .hero .top-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:34px;align-items:start}
+  .hero h1{font-size:clamp(28px,2.4vw,36px)}
   .hero .hours{margin-bottom:18px}
   .cta-call{padding:17px 18px}
   .cta-call b{font-size:18px}
@@ -457,6 +457,7 @@ img{display:block;max-width:100%}
   .quiz h2{font-size:20px}
   .result{display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center}
   .result .rt,.result h3,.result p{grid-column:1}
+  .result .rt{justify-self:start}
   .result .rbtns{grid-column:2;grid-row:1 / span 3;grid-template-columns:1fr;width:210px;margin:0}
   .tabs{max-width:420px}
   .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
@@ -671,7 +672,7 @@ img{display:block;max-width:100%}
               <span class="no">3</span>
               <div class="bd">
                 <h3>매장 방문</h3>
-                <p>수원 영통 <b>영통역 1번 출구 도보 5분</b>. 본 건물 지하 주차장 <b>2시간 무료</b>입니다.</p>
+                <p><b>영통역 1번 출구 도보 5분</b>. 본 건물 지하 주차장 <b>2시간 무료</b>입니다.</p>
               </div>
             </li>
             <li>
@@ -855,7 +856,7 @@ img{display:block;max-width:100%}
   <!-- ================= 마무리 CTA ================= -->
   <div class="wrap">
     <section class="final" aria-labelledby="finalT">
-      <img class="mascot" src="mascot.jpg" width="760" height="760" loading="lazy" alt="앤텔레콤 뭉이 캐릭터">
+      <img class="mascot" src="mascot.jpg" width="760" height="760" alt="앤텔레콤 뭉이 캐릭터">
       <p class="kick">앤텔레콤 뭉이</p>
       <h2 id="finalT">지금 상태만 알려 주시면<br>맞는 방법을 바로 찾아 드려요</h2>
       <p>연중무휴 09:00 ~ 20:00 · 카톡 nkj3900</p>
@@ -994,7 +995,14 @@ img{display:block;max-width:100%}
     var parts = [];
     if (state.unpaid !== 'none') { parts.push(unpaidText[state.unpaid]); }
     if (state.sim === 'no' && state.auth !== 'no') {
-      parts.push('유심은 편의점에서 먼저 준비하시면 됩니다. SK 간편유심 · KT 바로유심 · LG 원칩 중 맞는 것을 알려 드릴게요.');
+      var simAdvice = {
+        kt: '유심은 편의점에서 모두의 유심 원칩(LG망)을 사시면 됩니다. 이마트24·스토리웨이·배민B마트에 있어요.',
+        lgu: '유심은 KT망 바로유심이나 SK망 간편유심을 준비하시면 됩니다.',
+        skt: '유심은 KT망 바로유심이나 LG망 원칩을 준비하시면 됩니다.',
+        none: '유심은 편의점에서 망에 맞는 것을 준비하시면 됩니다. SK 간편유심 · KT 바로유심 · LG 원칩 중에서 알려 드릴게요.',
+        unknown: '유심은 망이 정해진 뒤에 사는 게 안전합니다. SK 간편유심 · KT 바로유심 · LG 원칩 중 맞는 것을 알려 드릴게요.'
+      };
+      parts.push(simAdvice[state.unpaid] || simAdvice.none);
     }
 
     if (state.auth === 'no') {
