@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>복사 전용 · 소상공인 경영안정 바우처 25만원 신청 방법</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d7a6b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%EB%B3%B5%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(180deg,#eef8f5 0%,#f8fbfd 45%,#ffffff 100%);
+    color:#17233b; min-height:100vh; -webkit-text-size-adjust:100%; padding:0 0 60px;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    -webkit-user-select:none; -moz-user-select:none; user-select:none;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.94); border-bottom:1px solid #c3e0d9;
+    box-shadow:0 6px 18px rgba(13,60,55,.07); padding:12px 14px;
+  }
+  .tbin{max-width:780px;margin:0 auto}
+  .tbrow{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:0; border-radius:12px; padding:14px 16px; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:800; letter-spacing:-0.4px;
+    -webkit-tap-highlight-color:transparent; transition:transform .06s, background .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:#0d7a6b;color:#fff;box-shadow:0 6px 16px rgba(13,122,107,.24);flex:2 1 250px}
+  .btn-primary:active{background:#0a6356}
+  .btn-sub{background:#fff;color:#0d7a6b;border:1.5px solid #c3e0d9;flex:1 1 100px}
+  .btn-sub:active{background:#eef8f5}
+  .dlrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .dl{
+    flex:0 1 auto; display:inline-flex; align-items:center; justify-content:center;
+    background:#fff; color:#8a4b16; border:1px solid #f0d9bd; border-radius:999px;
+    padding:8px 12px; font-size:13px; font-weight:800; letter-spacing:-0.3px;
+    text-decoration:none; -webkit-tap-highlight-color:transparent;
+  }
+  .dl:active{background:#fdf3e7}
+  .howto{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6b85}
+  .howto b{color:#0d7a6b}
+  .howto .tip{display:block;color:#8a97ad;margin-top:2px}
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px}
+  .sheet{background:#fff;border:1px solid #e6efee;border-radius:20px;box-shadow:0 12px 34px rgba(13,60,55,.08);padding:30px 24px 34px;margin-top:22px}
+  #article{font-size:16.5px;line-height:1.85;color:#22304a;word-break:keep-all}
+  #article h1{font-size:26px;line-height:1.38;font-weight:900;letter-spacing:-1px;color:#0b1b3a;margin:0 0 22px;padding:0}
+  #article p{margin:0 0 14px}
+  #article figure{margin:22px 0;text-align:center}
+  #article img{width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0b1b3a;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-0.3px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(11,27,58,.3);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:#b45309}
+  @media (max-width:520px){
+    .sheet{padding:22px 16px 26px;border-radius:16px}
+    #article{font-size:16px;line-height:1.8}
+    #article h1{font-size:22px}
+    .btn{font-size:14.5px;padding:13px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tbin">
+    <div class="tbrow">
+      <button class="btn btn-primary" id="btnAll" type="button">📋 전체 복사 (제목+본문+이미지)</button>
+      <button class="btn btn-sub" id="btnBody" type="button">본문만 복사</button>
+      <button class="btn btn-sub" id="btnTitle" type="button">제목만 복사</button>
+    </div>
+    <div class="dlrow"><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-05/card-1.jpg" download="card-1.jpg">카드 1 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-05/card-2.jpg" download="card-2.jpg">카드 2 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-05/card-3.jpg" download="card-3.jpg">카드 3 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-05/card-4.jpg" download="card-4.jpg">카드 4 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-05/card-5.jpg" download="card-5.jpg">카드 5 저장</a></div>
+    <p class="howto">
+      <b>①</b> 버튼을 누르고 → <b>②</b> 네이버 블로그 에디터 본문에서 <b>Ctrl+V</b>
+      <span class="tip">이미지가 안 들어오면 위의 <b>카드 1~5 저장</b> 버튼으로 하나씩 내려받아 직접 올려 주세요.</span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <div id="article">
+      <h1>소상공인 경영안정 바우처 25만원 신청 방법</h1>
+<p style="margin:0 0 14px;">사업장을 꾸려 가는 분들은 매달 전기요금 고지서와 보험료 납부서를 받아 들 때 속이 쓰립니다. 정부가 이런 고정비 부담을 조금이라도 덜어 주려고 올해 소상공인 경영안정 바우처를 새로 만들었습니다. 사업체마다 25만 원을 카드에 넣어 주는 제도입니다. 신청은 12월 18일 금요일 오후 6시까지인데 예산이 거의 다 나가서 날짜만 믿고 기다리기 어려운 상황입니다. 조건과 쓰는 방법, 남은 예산까지 차분히 살펴보겠습니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-05/card-1.jpg" alt="소상공인 경영안정 바우처 25만원 신청 방법 카드뉴스 1" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">1) 통장이 아니라 카드에 25만원이 붙습니다</h2>
+<p style="margin:0 0 14px;">현금이 통장으로 들어오는 방식이 아닙니다. 신청할 때 고른 카드사에 25만 원짜리 바우처가 붙고, 신청할 때 등록한 대표자 본인 명의 개인카드로 결제하면 그 금액에서 먼저 빠집니다. 회사 이름으로 만든 법인카드와 가족카드는 등록되지 않습니다. 신용카드든 체크카드든 상관없지만 카드사 형편에 따라 일부 카드는 쓸 수 없으니 미리 확인하세요. 선불카드를 쓰려면 카드사 홈페이지나 앱에서 따로 신청해야 합니다.</p>
+<p style="margin:0 0 14px;">한 번 등록하고 나면 카드사도 카드 종류도 바꿀 수 없습니다. 지금 쓰는 카드 가운데 결제가 편한 것을 미리 정해 두고 신청하세요. 25만 원을 넘게 결제하거나 정해진 곳이 아닌 가게에서 긁으면 그 돈은 내 주머니에서 나갑니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-05/card-2.jpg" alt="소상공인 경영안정 바우처 25만원 신청 방법 카드뉴스 2" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">2) 세 가지를 다 갖춰야 받습니다</h2>
+<p style="margin:0 0 14px;">첫째, 2025년 한 해 매출이 0원보다 많고 1억 400만 원보다 적어야 합니다. 매출이 아예 없었던 해는 대상이 아닙니다. 둘째, 2025년 12월 31일 전에 사업자등록을 해야 합니다. 셋째, 신청하는 날 기준으로 문을 닫지 않고 장사 중이어야 합니다. 하나라도 빠지면 받을 수 없습니다.</p>
+<p style="margin:0 0 14px;">매출은 국세청에 신고한 금액으로 봅니다. 지난해에 문을 연 사장님은 개업한 뒤의 월평균 매출에 12를 곱해 1년치로 환산합니다. 지난해 10월에 문을 열고 석 달 동안 2,500만 원을 벌었다면 1억 원으로 계산해 대상에 들어갑니다.</p>
+<p style="margin:0 0 14px;">사업체를 여러 개 가진 사장님은 한 곳에서만 받을 수 있습니다. 법인과 개인을 합쳐서 따집니다. 공동대표가 운영하는 가게는 주된 대표 한 사람만 신청합니다. 유흥주점이나 담배 중개업, 가상자산 중개업처럼 정책자금을 받을 수 없는 업종은 빠집니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-05/card-3.jpg" alt="소상공인 경영안정 바우처 25만원 신청 방법 카드뉴스 3" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">3) 쓸 수 있는 곳은 정해져 있습니다</h2>
+<p style="margin:0 0 14px;">전기요금과 도시가스, LPG 요금, 상하수도 요금에 쓸 수 있습니다. 국민연금과 건강보험, 고용보험, 산재보험료도 됩니다. 사업 때문에 운행하는 차의 휘발유와 경유, 전기 충전비도 됩니다. 전통시장 화재공제료까지 모두 아홉 가지입니다.</p>
+<p style="margin:0 0 14px;">올해는 휴대폰 요금과 인터넷 같은 통신비가 빠졌습니다. 지난 사업에서 소액 결제로 논란이 된 뒤 사용처에서 뺐기 때문입니다. 통신비로 내려고 바우처를 기대했다면 계획을 바꿔야 합니다.</p>
+<p style="margin:0 0 14px;">가장 많이 걸리는 부분은 자동이체입니다. 전기요금을 통장에서 자동으로 빠져나가게 해 두면 바우처가 붙은 카드로 결제한 것이 아니어서 차감되지 않습니다. 카드 결제로 바꾸거나 다른 사용처에 쓰는 편이 낫습니다. 상가 관리비에 전기요금이 섞여 들어 있는 경우도 마찬가지입니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-05/card-4.jpg" alt="소상공인 경영안정 바우처 25만원 신청 방법 카드뉴스 4" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">4) 서류 없이 온라인으로 신청합니다</h2>
+<p style="margin:0 0 14px;">소상공인24 누리집이나 소상공인경영안정바우처.kr에서 신청합니다. 사업자등록번호를 넣고 휴대폰이나 간편인증, 공동인증서로 본인 확인을 하면 됩니다. 국세청 자료로 매출과 업종을 확인하기 때문에 가게 서류를 따로 낼 필요가 없습니다. 다만 면세사업자는 매출을 확인할 자료를 내야 할 수 있습니다.</p>
+<p style="margin:0 0 14px;">신청하면서 바우처를 받을 카드사를 고릅니다. 국민, 농협, 롯데, 비씨, 삼성, 신한, 우리, 하나, 현대 가운데 하나입니다. 이 가운데 실제로 가지고 있는 카드가 있어야 등록이 됩니다. 없으면 등록이 거절될 수 있으니 미리 카드를 만들어 두세요.</p>
+<p style="margin:0 0 14px;">결과는 알림톡으로 오고 신청한 누리집에서도 확인할 수 있습니다. 궁금한 점은 전용 콜센터 1533-0100이나 소상공인시장진흥공단 지역센터에 물으면 됩니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-05/card-5.jpg" alt="소상공인 경영안정 바우처 25만원 신청 방법 카드뉴스 5" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">5) 지금은 예산이 거의 남지 않았습니다</h2>
+<p style="margin:0 0 14px;">11월 27일 기준으로 지급된 금액이 5,527억 원입니다. 전체 5,790억 원 가운데 운영비를 뺀 직접 지원 예산의 96.2퍼센트가 이미 나갔고 남은 것은 3.8퍼센트뿐입니다. 신청 마감일이 12월 18일로 적혀 있지만 그전에 예산이 바닥나면 접수가 먼저 닫힙니다. 공고에도 예산이 떨어지면 조기 마감한다고 적혀 있습니다.</p>
+<p style="margin:0 0 14px;">정부가 신청은 연말까지, 사용은 내년까지 늘리는 방안을 살펴보고 있지만 아직 정해진 것이 없습니다. 확정 발표가 나오기 전까지는 12월 18일을 기준으로 움직이는 편이 안전합니다. 내년 예산안에는 이 사업이 들어가지 않아 올해가 마지막이 될 가능성이 큽니다. 해당되는 사장님이라면 오늘 신청하는 것이 좋습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">6) 받은 뒤에 놓치기 쉬운 것</h2>
+<p style="margin:0 0 14px;">바우처는 12월 31일까지 써야 합니다. 그날이 지나면 남은 금액은 다음 해로 넘어가지 않고 나라에 돌아갑니다. 25만 원을 받아 두고 카드로 결제를 하지 않으면 한 푼도 못 쓰고 잃는 셈입니다. 신청만 해 두고 잊는 분이 의외로 많습니다.</p>
+<p style="margin:0 0 14px;">지난 8월 중간 집계를 보면 쓴 돈의 53.8퍼센트가 차량 연료비에 몰렸습니다. 전기요금과 보험료는 자동이체 때문에 결제로 바꾸기 번거로워 주유에 쓰는 경우가 많았다는 뜻입니다. 미리 자동이체를 카드 결제로 바꿔 두면 고정비를 줄이는 데 도움이 됩니다.</p>
+<p style="margin:0 0 14px;">다른 지원사업에서 같은 항목을 이미 지원받았다면 나중에 환수될 수 있습니다. 신청 전에 겹치는 지원이 있는지 확인하세요. 매출이나 업종을 사실과 다르게 적으면 보조금 관리에 관한 법률에 따라 쓴 금액을 토해내야 합니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">7) 마무리</h2>
+<p style="margin:0 0 14px;">25만 원은 큰돈이 아니라고 느낄 수 있지만 사업하는 사람에게는 몇 달치 전기요금과 보험료입니다. 조건이 맞는데도 신청 시기를 놓쳐 못 받는 분이 생기지 않았으면 합니다. 사업자등록증과 카드 한 장만 옆에 두고 소상공인24에 들어가 보세요. 몇 분이면 끝나는 일입니다.</p>
+<p class="tags" style="margin:26px 0 0;color:#0d7a6b;font-weight:600;line-height:1.9;word-break:keep-all;">#소상공인경영안정바우처 #소상공인바우처 #25만원바우처 #소상공인지원금 #소상공인24 #공과금지원 #4대보험료지원 #소상공인정책자금 #생활혜택 #정부지원금</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var article = document.getElementById('article');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg, warn) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (warn ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = 'toast'; }, 3200);
+  }
+
+  function articleHtml(withTitle) {
+    var clone = article.cloneNode(true);
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('src', img.src);
+      img.setAttribute('width', '720');
+      img.setAttribute('height', '720');
+      img.removeAttribute('loading');
+    });
+    var h1 = clone.querySelector('h1');
+    if (h1) {
+      if (!withTitle) { h1.remove(); }
+      else { h1.setAttribute('style', 'font-size:26px;font-weight:900;line-height:1.38;margin:0 0 22px;'); }
+    }
+    return clone.innerHTML;
+  }
+
+  function plainText(withTitle) {
+    var clone = article.cloneNode(true);
+    if (!withTitle) {
+      var t = clone.querySelector('h1');
+      if (t) { t.remove(); }
+    }
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.replaceWith(document.createTextNode(''));
+    });
+    return (clone.innerText || clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function fallbackCopy(showCopyHint) {
+    var range = document.createRange();
+    range.selectNodeContents(article);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!showCopyHint) { sel.removeAllRanges(); }
+    return ok;
+  }
+
+  function copyRich(withTitle, okMsg) {
+    var htmlPart = articleHtml(withTitle);
+    var textPart = plainText(withTitle);
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlPart], { type: 'text/html' }),
+          'text/plain': new Blob([textPart], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(false)) { toast(okMsg); }
+          else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+        });
+        return;
+      } catch (e) { }
+    }
+    if (fallbackCopy(false)) { toast(okMsg); }
+    else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+  }
+
+  document.getElementById('btnAll').addEventListener('click', function () {
+    copyRich(true, '복사했어요. 에디터 본문에 그대로 붙여넣으세요.');
+  });
+
+  document.getElementById('btnBody').addEventListener('click', function () {
+    copyRich(false, '본문(이미지 포함)만 복사했어요. 제목은 따로 넣으세요.');
+  });
+
+  document.getElementById('btnTitle').addEventListener('click', function () {
+    var t = (article.querySelector('h1') || {}).innerText || '';
+    t = t.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('제목만 복사했어요.'); })
+        .catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          var ok = false; try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+        });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      var ok = false; try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+    }
+  });
+})();
+</script>
+</body>
+</html>
