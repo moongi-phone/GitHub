@@ -319,10 +319,18 @@ a{color:inherit}
 </main>
 
 <script>
-/* 카카오톡 인앱 브라우저에서만: 인스모바일(insmobile.co.kr) 링크를 누르면 바로 외부 브라우저로 열기 */
+/* 카카오톡 인앱 브라우저에서만: 개통 신청 링크(인스모바일 insmobile.co.kr · 프리티 agent.freet.co.kr)를 누르면 바로 외부 브라우저로 열기 */
 (function () {
   if (!/KAKAOTALK/i.test(navigator.userAgent || '')) return;
-  var TARGET = 'insmobile.co.kr';
+  var TARGETS = ['insmobile.co.kr', 'agent.freet.co.kr'];
+
+  function isTarget(url) {
+    url = url || '';
+    for (var i = 0; i < TARGETS.length; i++) {
+      if (url.indexOf(TARGETS[i]) !== -1) return true;
+    }
+    return false;
+  }
 
   function findLink(el) {
     while (el && el !== document) {
@@ -348,7 +356,7 @@ a{color:inherit}
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented) return;
     var a = findLink(e.target);
-    if (!a || (a.href || '').indexOf(TARGET) === -1) return;
+    if (!a || !isTarget(a.href)) return;
     e.preventDefault();
     openExternal(a.href);
   }, true);
