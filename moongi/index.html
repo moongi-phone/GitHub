@@ -227,6 +227,8 @@ img{display:block;max-width:100%}
   display:block;margin:9px auto 0;background:none;border:0;padding:5px;
   font-size:11px;font-weight:500;color:var(--muted-2);text-decoration:underline;cursor:pointer;
 }
+.quiz .again[hidden]{display:none}
+.quiz .again:focus-visible{outline:2px solid var(--pri);outline-offset:2px;border-radius:6px}
 
 /* ---------- steps ---------- */
 .steps{list-style:none;margin:0;padding:0}
@@ -648,14 +650,7 @@ section[id]{scroll-margin-top:64px}
           <a class="btn btn-ghost" href="https://moongi-phone.github.io/GitHub/apply/">개통신청서</a>
         </div>
       </div>
-      <button type="button" class="again" id="rsReset">다시 고르기</button>
-
-      <div class="badges" style="justify-content:center;margin-top:14px">
-        <span>SK · KT · LG 3망</span>
-        <span>앤텔레콤·프리텔·인스모바일</span>
-        <span>주말·공휴일 개통</span>
-        <span>본인명의 개통</span>
-      </div>
+      <button type="button" class="again" id="rsReset" hidden>다시 고르기</button>
     </section>
   </div>
 
@@ -998,6 +993,7 @@ section[id]{scroll-margin-top:64px}
   var rsTag = document.getElementById('rsTag');
   var rsTitle = document.getElementById('rsTitle');
   var rsBody = document.getElementById('rsBody');
+  var rsReset = document.getElementById('rsReset');
 
   var unpaidText = {
     none: '미납이 없다면 SKT·KT·LG U+ 어느 망이든 가능합니다.',
@@ -1018,6 +1014,7 @@ section[id]{scroll-margin-top:64px}
   function render() {
     var filled = 0, k;
     for (k in state) { if (state[k]) { filled++; } }
+    if (rsReset) { rsReset.hidden = (filled === 0); }
     if (filled < 4) {
       setResult('none', '진단 전', '4가지만 누르면 바로 안내드려요',
         '선택한 내용에 맞춰 비대면 개통인지, 방문 개통인지, 어떤 유심을 사야 하는지 알려 드립니다.');
@@ -1068,7 +1065,7 @@ section[id]{scroll-margin-top:64px}
     });
   });
 
-  var reset = document.getElementById('rsReset');
+  var reset = rsReset;
   if (reset) {
     reset.addEventListener('click', function () {
       state = { phone: null, unpaid: null, auth: null, sim: null };
