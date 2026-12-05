@@ -307,5 +307,50 @@ a{color:inherit}
   </p>
 </main>
 
+<script>
+/* 카카오톡 인앱 브라우저에서만: 개통 신청 링크(프리티 agent.freet.co.kr · 인스모바일 insmobile.co.kr)를 누르면 바로 외부 브라우저로 열기 */
+(function () {
+  if (!/KAKAOTALK/i.test(navigator.userAgent || '')) return;
+  var TARGETS = ['insmobile.co.kr', 'agent.freet.co.kr'];
+
+  function isTarget(url) {
+    url = url || '';
+    for (var i = 0; i < TARGETS.length; i++) {
+      if (url.indexOf(TARGETS[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function findLink(el) {
+    while (el && el !== document) {
+      if (el.tagName === 'A' && el.getAttribute('href')) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+
+  function openExternal(url) {
+    try {
+      location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+    } catch (e) {
+      location.href = url;
+      return;
+    }
+    /* 카톡이 외부 브라우저를 띄우지 못한 경우(1.5초)에만 같은 화면에서 열기 */
+    setTimeout(function () {
+      if (document.visibilityState === 'visible') location.href = url;
+    }, 1500);
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented) return;
+    var a = findLink(e.target);
+    if (!a || !isTarget(a.href)) return;
+    e.preventDefault();
+    openExternal(a.href);
+  }, true);
+})();
+</script>
+
 </body>
 </html>
