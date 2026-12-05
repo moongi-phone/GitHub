@@ -318,5 +318,42 @@ a{color:inherit}
   </p>
 </main>
 
+<script>
+/* 카카오톡 인앱 브라우저에서만: 인스모바일(insmobile.co.kr) 링크를 누르면 바로 외부 브라우저로 열기 */
+(function () {
+  if (!/KAKAOTALK/i.test(navigator.userAgent || '')) return;
+  var TARGET = 'insmobile.co.kr';
+
+  function findLink(el) {
+    while (el && el !== document) {
+      if (el.tagName === 'A' && el.getAttribute('href')) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+
+  function openExternal(url) {
+    try {
+      location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+    } catch (e) {
+      location.href = url;
+      return;
+    }
+    /* 카톡이 외부 브라우저를 띄우지 못한 경우(1.5초)에만 같은 화면에서 열기 */
+    setTimeout(function () {
+      if (document.visibilityState === 'visible') location.href = url;
+    }, 1500);
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented) return;
+    var a = findLink(e.target);
+    if (!a || (a.href || '').indexOf(TARGET) === -1) return;
+    e.preventDefault();
+    openExternal(a.href);
+  }, true);
+})();
+</script>
+
 </body>
 </html>
