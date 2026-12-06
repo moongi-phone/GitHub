@@ -217,8 +217,9 @@ a{color:inherit}
 <script>
 /* 인앱 브라우저 대응 — 인스모바일(insmobile.co.kr)·프리티(agent.freet.co.kr) 신청 링크를 누르면 외부 브라우저(크롬)로 열기
    · 카카오톡 : 지금까지 잘 되던 kakaotalk://web/openExternal 그대로
-   · 그 밖의 안드로이드 인앱(네이버앱·인스타·밴드·페이스북·라인·다음앱 등) : intent:// 로 크롬 열기(숨은 iframe 경유)
+   · 그 밖의 안드로이드 인앱(네이버앱·인스타·밴드·페이스북·라인·다음앱 등) : 인스모바일 링크만 intent:// 로 크롬 열기(숨은 iframe 경유)
      → 크롬이 안 열리면 안내 시트(크롬으로 열기 / 주소 복사 / 전화 상담 / 문자 신청서)
+     (프리티 agent.freet.co.kr 은 인증서가 정상이라 인앱에서 그대로 엽니다)
    · 아이폰 인앱 : 주소 복사 + 사파리 안내 시트
    · 크롬·사파리·삼성인터넷 등 일반 브라우저에서는 아무것도 하지 않음(원래대로 이동) */
 (function () {
@@ -470,6 +471,8 @@ a{color:inherit}
     curPrice = planPrice(a);
 
     if (isKakao) { kakaoOpen(url); return; }
+    /* 인증서 문제는 인스모바일만 — 프리티 등은 인앱 브라우저에서 그대로 열기 */
+    if (url.indexOf('insmobile.co.kr') === -1) return;
     if (isIOS) { showSheet(url, 'ios'); return; }
 
     /* 안드로이드 인앱 : 먼저 크롬으로 넘겨 보고, 1.3초 뒤에도 이 화면이면 안내 시트 */
