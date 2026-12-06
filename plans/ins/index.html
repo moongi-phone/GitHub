@@ -215,10 +215,31 @@ a{color:inherit}
 </main>
 
 <script>
-/* 카카오톡 인앱 브라우저에서만: 인스모바일(insmobile.co.kr) 링크를 누르면 바로 외부 브라우저로 열기 */
+/* 인앱 브라우저 대응 — 인스모바일(insmobile.co.kr)·프리티(agent.freet.co.kr) 신청 링크를 누르면 외부 브라우저(크롬)로 열기
+   · 카카오톡 : 지금까지 잘 되던 kakaotalk://web/openExternal 그대로
+   · 그 밖의 안드로이드 인앱(네이버앱·인스타·밴드·페이스북·라인·다음앱 등) : intent:// 로 크롬 열기(숨은 iframe 경유)
+     → 크롬이 안 열리면 안내 시트(크롬으로 열기 / 주소 복사 / 전화 상담 / 문자 신청서)
+   · 아이폰 인앱 : 주소 복사 + 사파리 안내 시트
+   · 크롬·사파리·삼성인터넷 등 일반 브라우저에서는 아무것도 하지 않음(원래대로 이동) */
 (function () {
-  if (!/KAKAOTALK/i.test(navigator.userAgent || '')) return;
-  var TARGET = 'insmobile.co.kr';
+  var UA = navigator.userAgent || '';
+  var TARGETS = ['insmobile.co.kr', 'agent.freet.co.kr'];
+  var isKakao = /KAKAOTALK/i.test(UA);
+  var isAndroid = /Android/i.test(UA);
+  var isIOS = /iPhone|iPad|iPod/i.test(UA);
+  var isInApp = /NAVER|inapp|Instagram|FBAN|FBAV|FB_IAB|FB4A|Line\/|BAND|DaumApps|DaumDevice|everytimeApp|wadiz|AliApp|zumapp|WhatsZa?App|Twitter/i.test(UA)
+    || (isAndroid && /\bwv\b/.test(UA));
+
+  if (!isAndroid && !isIOS) return;          /* PC 는 그대로 */
+  if (!isKakao && !isInApp) return;          /* 일반 모바일 브라우저는 그대로 */
+
+  function isTarget(url) {
+    var u = url || '';
+    for (var i = 0; i < TARGETS.length; i++) {
+      if (u.indexOf(TARGETS[i]) !== -1) return true;
+    }
+    return false;
+  }
 
   function findLink(el) {
     while (el && el !== document) {
@@ -228,7 +249,21 @@ a{color:inherit}
     return null;
   }
 
-  function openExternal(url) {
+  /* 누른 버튼이 들어 있는 요금제 카드의 금액(예: 38,300 → '38300') — 문자 신청서에 그 요금제를 미리 골라 두는 데 쓴다 */
+  function planPrice(link) {
+    var el = link, p;
+    while (el && el !== document) {
+      if (el.className && /(^|\s)plan(\s|$)/.test(el.className)) {
+        p = el.querySelector('.plan-price');
+        return p ? (p.textContent || '').replace(/[^0-9]/g, '') : '';
+      }
+      el = el.parentNode;
+    }
+    return '';
+  }
+
+  /* ── 카카오톡 : 기존 방식 그대로 ─────────────────────────── */
+  function kakaoOpen(url) {
     try {
       location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
     } catch (e) {
@@ -241,12 +276,207 @@ a{color:inherit}
     }, 1500);
   }
 
+  /* ── 안드로이드 인앱 : intent:// 로 크롬 열기 ─────────────── */
+  function intentUrl(url) {
+    return 'intent://' + url.replace(/^https?:\/\//i, '') +
+      '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;end';
+  }
+
+  /* 숨은 iframe 으로 호출 — 네이버 앱이 권장하는 방식(본문이 알 수 없는 페이지로 바뀌지 않음) */
+  function fireIntent(url) {
+    try {
+      var f = document.createElement('iframe');
+      f.setAttribute('aria-hidden', 'true');
+      f.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;border:0;opacity:0';
+      f.src = intentUrl(url);
+      document.body.appendChild(f);
+      setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 4000);
+    } catch (e) {}
+  }
+
+  /* ── 안내 시트(폴백) ─────────────────────────────────────── */
+  var dim = null, box = null, toastEl = null, isOpen = false;
+  var curUrl = '', curMode = 'android', curPrice = '';
+
+  function buildSheet() {
+    var st = document.createElement('style');
+    st.id = 'ibx-style';
+    st.textContent = [
+      '.ibx-dim{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(11,20,35,.5);z-index:9000;opacity:0;pointer-events:none;transition:opacity .18s ease}',
+      '.ibx-dim.on{opacity:1;pointer-events:auto}',
+      '.ibx-sheet{position:fixed;left:0;right:0;bottom:0;z-index:9001;background:#fff;border-radius:18px 18px 0 0;',
+      'padding:22px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(11,37,69,.18);',
+      'transform:translateY(102%);transition:transform .22s ease;max-height:88vh;overflow:auto;',
+      'box-sizing:border-box;text-align:left;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#1b2432;line-height:1.6}',
+      '.ibx-sheet.on{transform:translateY(0)}',
+      '.ibx-sheet *{box-sizing:border-box}',
+      '.ibx-h{margin:0 0 8px;padding-right:36px;font-size:19px;font-weight:900;letter-spacing:-0.6px;color:#0b2545;line-height:1.34;word-break:keep-all}',
+      '.ibx-body{margin:0 0 15px;font-size:14px;line-height:1.62;color:#5b6472;word-break:keep-all}',
+      '.ibx-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:12px;',
+      'font-family:inherit;font-size:16px;font-weight:800;letter-spacing:-0.3px;text-decoration:none;cursor:pointer;',
+      '-webkit-tap-highlight-color:transparent;padding:0 10px;text-align:center}',
+      '.ibx-btn.primary{background:#0b2545;color:#fff}',
+      '.ibx-btn.primary:active{background:#081a33}',
+      '.ibx-btn.ghost{background:#fff;color:#0b2545;border:1px solid #d8dce3}',
+      '.ibx-btn.ghost:active{background:#f2f4f8}',
+      '.ibx-row{display:flex;gap:9px;margin-top:9px}',
+      '.ibx-row .ibx-btn{flex:1 1 0;min-width:0}',
+      '.ibx-note{margin:13px 0 0;font-size:12.5px;line-height:1.6;color:#8a8474;word-break:keep-all}',
+      '.ibx-apply{display:inline-block;margin:14px 0 0;font-size:13.5px;font-weight:800;color:#33507a;',
+      'text-decoration:underline;text-underline-offset:3px;word-break:keep-all}',
+      '.ibx-x{position:absolute;right:8px;top:8px;width:42px;height:42px;border:0;background:transparent;',
+      'font-family:inherit;font-size:24px;line-height:1;color:#9a9484;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+      '.ibx-toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,16px);',
+      'z-index:9002;background:#0b2545;color:#fff;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:999px;',
+      'opacity:0;transition:opacity .18s ease,transform .18s ease;pointer-events:none;max-width:86vw;text-align:center;word-break:keep-all}',
+      '.ibx-toast.on{opacity:1;transform:translate(-50%,0)}'
+    ].join('');
+    document.head.appendChild(st);
+
+    dim = document.createElement('div');
+    dim.className = 'ibx-dim';
+    dim.setAttribute('data-ibx', 'close');
+
+    box = document.createElement('div');
+    box.className = 'ibx-sheet';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', '신청 화면 여는 방법 안내');
+    box.innerHTML =
+      '<button type="button" class="ibx-x" data-ibx="close" aria-label="닫기">×</button>' +
+      '<h2 class="ibx-h"></h2>' +
+      '<p class="ibx-body"></p>' +
+      '<button type="button" class="ibx-btn primary" data-ibx="primary"></button>' +
+      '<div class="ibx-row">' +
+      '  <button type="button" class="ibx-btn ghost" data-ibx="copy">주소 복사</button>' +
+      '  <a class="ibx-btn ghost" href="tel:01029541685">전화 상담</a>' +
+      '</div>' +
+      '<p class="ibx-note"></p>' +
+      '<a class="ibx-apply" data-ibx="apply">문자로 개통신청서 보내기 →</a>';
+
+    document.body.appendChild(dim);
+    document.body.appendChild(box);
+
+    toastEl = document.createElement('div');
+    toastEl.className = 'ibx-toast';
+    document.body.appendChild(toastEl);
+
+    dim.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      var t = e.target, act = '';
+      while (t && t !== box) {
+        if (t.getAttribute && t.getAttribute('data-ibx')) { act = t.getAttribute('data-ibx'); break; }
+        t = t.parentNode;
+      }
+      if (!act) return;
+      if (act === 'close') { close(); return; }
+      if (act === 'copy') { copyUrl(); return; }
+      if (act === 'primary') {
+        if (curMode === 'ios') { copyUrl(); return; }
+        fireIntent(curUrl);
+        setTimeout(function () {
+          if (isOpen && document.visibilityState === 'visible') {
+            toast('크롬이 안 열리면 [주소 복사]를 눌러 주세요');
+          }
+        }, 1600);
+      }
+    });
+  }
+
+  function showSheet(url, mode) {
+    if (!box) buildSheet();
+    curUrl = url;
+    curMode = mode;
+
+    var primary = box.querySelector('[data-ibx="primary"]');
+    var copyBtn = box.querySelector('[data-ibx="copy"]');
+    var applyEl = box.querySelector('[data-ibx="apply"]');
+    var isIns = url.indexOf('insmobile.co.kr') !== -1;
+
+    box.querySelector('.ibx-h').textContent = (mode === 'ios') ? '사파리에서 열어 주세요' : '크롬에서 열어 주세요';
+    box.querySelector('.ibx-body').textContent = (mode === 'ios')
+      ? '아이폰 앱 안에서는 인스모바일 신청 화면이 열리지 않습니다. 주소를 복사해 사파리 주소창에 붙여넣어 주세요.'
+      : '지금 보시는 앱 안에서는 인스모바일 신청 화면이 열리지 않습니다. 크롬으로 열면 바로 신청할 수 있어요.';
+    primary.textContent = (mode === 'ios') ? '주소 복사' : '크롬으로 열기';
+    copyBtn.style.display = (mode === 'ios') ? 'none' : '';
+    box.querySelector('.ibx-note').textContent = (mode === 'ios')
+      ? '복사한 주소를 사파리 주소창에 붙여넣고 이동을 눌러 주세요.'
+      : '크롬이 열리지 않으면 [주소 복사]를 누른 뒤 크롬 주소창에 붙여넣어 주세요.';
+
+    if (isIns) {
+      applyEl.style.display = '';
+      applyEl.href = 'https://moongi-phone.github.io/GitHub/apply/' + (curPrice ? '?plan=' + curPrice : '');
+    } else {
+      applyEl.style.display = 'none';
+    }
+
+    dim.classList.add('on');
+    box.classList.add('on');
+    isOpen = true;
+  }
+
+  function close() {
+    if (!isOpen) return;
+    isOpen = false;
+    dim.classList.remove('on');
+    box.classList.remove('on');
+  }
+
+  function copyUrl() {
+    var text = curUrl;
+    var done = function () { toast('주소를 복사했어요'); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text); done(); });
+        return;
+      }
+    } catch (e) {}
+    legacyCopy(text);
+    done();
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) {}
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2600);
+  }
+
+  /* ── 클릭 가로채기 ───────────────────────────────────────── */
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented) return;
     var a = findLink(e.target);
-    if (!a || (a.href || '').indexOf(TARGET) === -1) return;
+    if (!a || !isTarget(a.href)) return;
     e.preventDefault();
-    openExternal(a.href);
+
+    var url = a.href;
+    curPrice = planPrice(a);
+
+    if (isKakao) { kakaoOpen(url); return; }
+    if (isIOS) { showSheet(url, 'ios'); return; }
+
+    /* 안드로이드 인앱 : 먼저 크롬으로 넘겨 보고, 1.3초 뒤에도 이 화면이면 안내 시트 */
+    fireIntent(url);
+    setTimeout(function () {
+      if (document.visibilityState === 'visible' && !isOpen) showSheet(url, 'android');
+    }, 1300);
   }, true);
 })();
 </script>
