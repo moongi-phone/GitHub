@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>복사 전용 · 의정부선불폰 유심 인식 안될 때 새번호 개통방법</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a56db'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%EB%B3%B5%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(180deg,#eef4ff 0%,#f7fbff 45%,#ffffff 100%);
+    color:#17233b; min-height:100vh; -webkit-text-size-adjust:100%; padding:0 0 60px;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.93); border-bottom:1px solid #e2ebfa;
+    box-shadow:0 6px 18px rgba(23,52,110,.06); padding:12px 14px;
+  }
+  .tbin{max-width:780px;margin:0 auto}
+  .tbrow{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:0; border-radius:12px; padding:14px 16px; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:800; letter-spacing:-0.4px;
+    -webkit-tap-highlight-color:transparent; transition:transform .06s, background .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:#1a56db;color:#fff;box-shadow:0 6px 16px rgba(26,86,219,.26);flex:2 1 250px}
+  .btn-primary:active{background:#1444b0}
+  .btn-sub{background:#fff;color:#1a56db;border:1.5px solid #bcd0f5;flex:1 1 100px}
+  .btn-sub:active{background:#eef4ff}
+  .howto{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6b85}
+  .howto b{color:#1a56db}
+  .howto a{color:#1a56db;font-weight:700;text-decoration:none;border-bottom:1px solid #c7d8f7;margin-right:8px;white-space:nowrap}
+  .howto .tip{display:block;color:#8a97ad;margin-top:2px}
+  .noticeurl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;padding:10px 12px;background:#fffbeb;border:1px solid #f5e3ae;border-radius:12px;font-size:12.5px;color:#6b5a22}
+  .noticeurl .nl{font-weight:800;color:#8a6d1f}
+  .noticeurl code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#fff;border:1px solid #f0e2b6;border-radius:8px;padding:3px 7px;word-break:break-all}
+  .noticeurl .nlbtn{border:0;border-radius:9px;background:#1a56db;color:#fff;font-family:inherit;font-size:12px;font-weight:800;padding:7px 11px;cursor:pointer;text-decoration:none;display:inline-block}
+  .noticeurl .nlbtn.gif{background:#0f766e}
+  .noticeurl .nltip{color:#96824a}
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px}
+  .sheet{background:#fff;border:1px solid #e6eefb;border-radius:20px;box-shadow:0 12px 34px rgba(23,52,110,.09);padding:30px 24px 34px;margin-top:22px}
+  #article{font-size:16.5px;line-height:1.85;color:#22304a;word-break:keep-all}
+  #article h1{font-size:26px;line-height:1.38;font-weight:900;letter-spacing:-1px;color:#0b1b3a;margin:0 0 22px;padding:0}
+  #article p{margin:0 0 14px}
+  #article figure{margin:22px 0;text-align:center}
+  #article img{width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto}
+  #article .q,#article .a{font-size:16px}
+  #article .notice{margin:20px 0 0;padding:16px 18px;background:#f4f8ff;border-left:4px solid #1a56db;border-radius:12px;font-size:15.5px;color:#33456a}
+  #article .notice a{color:#1a56db;font-weight:800;text-decoration:none;border-bottom:1px solid #c7d8f7}
+  #article .tip{margin:18px 0;padding:14px 16px;background:#fff8ec;border-radius:12px;font-size:15.5px;color:#7a5320}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0b1b3a;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-0.3px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(11,27,58,.3);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:#b45309}
+  @media (max-width:520px){
+    .sheet{padding:22px 16px 26px;border-radius:16px}
+    #article{font-size:16px;line-height:1.8}
+    #article h1{font-size:22px}
+    .btn{font-size:14.5px;padding:13px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tbin">
+    <div class="tbrow">
+      <button class="btn btn-primary" id="btnAll" type="button">📋 제목+본문+이미지 전체 복사</button>
+      <button class="btn btn-sub" id="btnBody" type="button">본문만 복사</button>
+      <button class="btn btn-sub" id="btnTitle" type="button">제목만 복사</button>
+    </div>
+    <p class="noticeurl">
+      <span class="nl">대표 공지글</span>
+      <code>https://blog.naver.com/nrc3900/224500864670</code>
+      <button class="nlbtn" id="btnNotice" type="button" data-url="https://blog.naver.com/nrc3900/224500864670">주소 복사</button>
+      <a class="nlbtn gif" href="notice-banner.gif" download="notice-banner.gif">GIF 배너 받기</a>
+      <span class="nltip">배너를 클릭해 링크를 걸 때 이 주소를 붙여 넣으세요.</span>
+    </p>
+    <p class="howto">
+      <b>①</b> 버튼을 누르고 → <b>②</b> 네이버 블로그 에디터 본문에서 <b>Ctrl+V</b>
+      <span class="tip">이미지가 안 들어오면 아래 링크로 카드뉴스를 하나씩 저장해 직접 올려 주세요.
+        <a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-10/p1/card-1.jpg" download>1</a><a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-10/p1/card-2.jpg" download>2</a><a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-10/p1/card-3.jpg" download>3</a><a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-10/p1/card-4.jpg" download>4</a><a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-10/p1/card-5.jpg" download>5</a> <a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-10/p1/notice-banner.jpg" download>배너</a> <a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-10/p1/notice-banner.gif" download>배너GIF</a>
+      </span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <div id="article">
+      <h1>의정부선불폰 유심 인식 안될 때 새번호 개통방법</h1>
+<p style="margin:0 0 14px;">의정부 가능동이나 신곡동에서 상담 전화를 받다 보면 이런 이야기를 자주 듣습니다. &quot;유심을 샀는데 폰이 유심을 못 읽어요. 유심을 하나 더 사면 되는 건가요, 폰을 바꿔야 하는 건가요.&quot; 화면에 뜨는 글자는 비슷해 보여도 원인은 세 갈래로 갈립니다. 오늘은 그 갈래를 하나씩 나눠 보고, 그래도 해결이 안 될 때 새 번호로 정리하는 방법까지 적어 두겠습니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-10/p1/card-1.jpg" alt="의정부 유심 인식 카드뉴스 1" width="1000" height="1000" loading="eager"></figure>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-10/p1/notice-banner.jpg" alt="대표 공지글 안내 배너" width="1240" height="620" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">1) 화면에 뜨는 글자부터 나눠 봅니다</h2>
+<p style="margin:0 0 14px;">가장 먼저 볼 것은 폰 화면입니다. 유심 없음이나 유심 카드 없음이 뜨면 폰과 유심이 서로를 찾지 못한 것이고, 서비스 없음이나 긴급통화만 가능이 뜨면 유심은 읽혔는데 회선 쪽에서 신호를 받지 못한 것입니다. 이 둘은 손대는 곳이 다릅니다. 글자만 보면 비슷하지만 앞의 것은 끼우는 문제, 뒤의 것은 접수와 회선 문제로 보시면 됩니다. 화면을 사진으로 찍어 두시면 상담할 때 훨씬 정확하게 안내드릴 수 있습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">2) 다시 꽂아 보는 순서는 이렇게 합니다</h2>
+<p style="margin:0 0 14px;">첫째, 폰 전원을 완전히 끄고 유심 트레이를 꺼냅니다. 다시 시작이 아니라 전원을 껐다 켜는 것이 중요합니다. 둘째, 유심의 잘린 모서리와 금색 접점 방향이 트레이 모양과 맞는지 봅니다. 요즘 유심은 세 가지 크기로 뜯어 쓰게 되어 있어서 안쪽 작은 크기로 한 번 더 맞춰야 하는 경우가 많습니다. 셋째, 금색 면에 묻은 먼지를 부드러운 천으로 살짝 닦고 다시 넣습니다. 넣은 뒤에는 전원을 두세 번 껐다 켜 보고, 그래도 그대로면 비행기 모드를 잠깐 켰다 끄는 방법을 씁니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-10/p1/card-2.jpg" alt="의정부 유심 인식 카드뉴스 2" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">3) 다른 폰에 꽂아 보면 원인이 바로 갈립니다</h2>
+<p style="margin:0 0 14px;">같은 유심을 집에 있는 다른 폰에 꽂아 보세요. 다른 폰에서도 유심을 못 읽으면 유심 자체가 상한 것이고, 다른 폰에서는 잘 되는데 쓰시던 폰에서만 안 되면 그 폰의 유심 자리나 설정 문제입니다. 이 한 번의 시험으로 시간을 꽤 아낄 수 있습니다. 시험한 결과를 그대로 알려 주시면 어느 쪽을 준비해야 하는지 바로 정해집니다. 유심이 아예 없거나 트레이를 잃어버리신 경우에도 같은 방식으로 확인합니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">4) 유심이 상했다면 새 유심이 답입니다</h2>
+<p style="margin:0 0 14px;">유심이 상한 경우에는 새 유심을 사면 되는데, 이때 번호를 그대로 쓸 수 있는지는 회선 상태에 달렸습니다. 요금을 정상적으로 내고 있던 회선이라면 유심만 바꿔 끼우는 접수로 기존 번호를 이어 쓸 수 있습니다. 반대로 요금이 밀려 이미 멈췄거나 정리된 회선이라면 유심을 새로 사도 예전 번호는 돌아오지 않습니다. 이때는 새 유심으로 새 번호를 여는 것이 가장 빠릅니다. 번호를 살릴 수 있는지 헷갈리시면 개통한 날짜와 마지막으로 요금을 낸 날을 알려 주세요.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-10/p1/card-3.jpg" alt="의정부 유심 인식 카드뉴스 3" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">5) 폰 쪽이 문제일 때는 이렇게 봅니다</h2>
+<p style="margin:0 0 14px;">쓰시던 폰에서만 유심을 못 읽는다면 유심 자리를 살펴야 합니다. 트레이가 끝까지 들어가지 않거나 헐거우면 인식이 되지 않고, 트레이가 부러졌거나 유심 자리가 상한 경우에는 수리가 필요합니다. 급하게 번호가 필요하시면 수리를 기다리는 대신 집에 있는 다른 폰에 새 유심을 꽂아 쓰시는 편이 빠릅니다. 폰을 바꿔도 번호를 새로 여는 절차는 똑같습니다. 오래된 폰 가운데는 최신 유심을 읽지 못하는 기종도 있어서, 그런 경우에는 기기를 함께 보셔야 합니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">6) 유심은 읽히는데 서비스가 없다고 뜰 때</h2>
+<p style="margin:0 0 14px;">이때는 유심보다 접수 상태를 먼저 봐야 합니다. 신청이 접수만 되고 승인이 끝나지 않았거나, 첫 충전이 아직 들어가지 않은 경우에는 유심을 몇 번을 다시 꽂아도 신호가 잡히지 않습니다. 이런 경우는 다시 신청하는 것이 아니라 진행 상태를 확인해서 마무리해야 합니다. 저희 쪽에 접수하신 건이라면 전화 한 통으로 바로 확인이 되고, 남은 단계만 짚어 드리면 됩니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-10/p1/card-4.jpg" alt="의정부 유심 인식 카드뉴스 4" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">7) 폰은 그대로 두고 새 번호만 붙입니다</h2>
+<p style="margin:0 0 14px;">예전 회선이 이미 정리되어 새 번호를 받아야 하는 상황이라면 기기를 새로 장만하실 필요는 없습니다. 할부가 남은 폰이든, 가족 명의로 산 폰이든, 멈춰 선 폰이든, 직권해지된 폰이든 본인 명의로 새 번호를 붙일 수 있습니다. 다만 분실이나 도난으로 신고된 기기는 어느 망에서도 열리지 않습니다. 그리고 KT에 밀린 요금이 남아 있는 폰은 KT 망 유심을 읽지 못하는 경우가 많으니, 그럴 때는 LG U+ 망 유심으로 고르시면 됩니다. SKT나 LG U+ 쪽에 밀린 요금이 있으면 어느 망이든 상관없습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">8) 인증이 되면 집에서 안 되면 매장에서 합니다</h2>
+<p style="margin:0 0 14px;">집에서 하시려면 와이파이가 잡히는 곳에서 네이버, 삼성패스, 신한은행, 국민은행, 페이코, 패스, 토스, 카카오 가운데 하나로 본인 확인을 하시면 됩니다. 신분증 원본도 옆에 두세요. 신용불량 상태이거나 채무조정 중이시면 인증이 막힐 수 있고, 그때는 신분증을 챙겨 매장으로 오시면 됩니다. 매장에서는 명의자 본인 확인 후 그 자리에서 진행합니다. 유심 인식 문제로 오시는 분들은 쓰시던 폰을 꼭 가져오시면 원인 확인까지 한 번에 끝납니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">9) 개통은 4단계입니다</h2>
+<p class="step" style="margin:4px 0 4px 4px;font-weight:600;color:#1b2a4a;">1단계: 쓰실 폰과 통신망을 정합니다. 기기 조건과 미납이 있는 통신사를 먼저 확인합니다.</p>
+<p class="step" style="margin:4px 0 4px 4px;font-weight:600;color:#1b2a4a;">2단계: 정한 망에 맞는 유심을 한 장 준비합니다. 유심이 상한 상태라면 이 단계에서 새 유심으로 바뀝니다.</p>
+<p class="step" style="margin:4px 0 4px 4px;font-weight:600;color:#1b2a4a;">3단계: 와이파이를 켜고 본인 확인을 한 뒤 신청서를 작성합니다. 번호 뒤 네 자리를 넣으면 새 번호가 정해집니다.</p>
+<p class="step" style="margin:4px 0 4px 4px;font-weight:600;color:#1b2a4a;">4단계: 유심을 꽂고 전원을 두세 번 껐다 켠 다음 첫 충전으로 마무리합니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-10/p1/card-5.jpg" alt="의정부 유심 인식 카드뉴스 5" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">10) 의정부에서 자주 받는 질문 다섯 가지</h2>
+<p class="q" style="margin:8px 0 2px;font-weight:700;color:#1a56db;"><strong>Q. 유심을 새로 사면 예전 번호를 그대로 쓸 수 있나요?</strong></p>
+<p class="a" style="margin:0 0 12px;">A. 회선이 아직 살아 있으면 유심 교체로 이어 쓸 수 있습니다. 이미 멈췄거나 정리된 번호는 새 번호로만 열립니다.</p>
+<p class="q" style="margin:8px 0 2px;font-weight:700;color:#1a56db;"><strong>Q. 폰이 유심을 못 읽는데 폰을 새로 사야 하나요?</strong></p>
+<p class="a" style="margin:0 0 12px;">A. 아닙니다. 유심만 상한 경우가 많고, 폰이 문제여도 다른 폰에 유심을 꽂아 바로 쓰실 수 있습니다.</p>
+<p class="q" style="margin:8px 0 2px;font-weight:700;color:#1a56db;"><strong>Q. 유심은 어디서 사나요?</strong></p>
+<p class="a" style="margin:0 0 12px;">A. 편의점이나 다이소에서 삽니다. KT 망은 바로유심, LG U+ 망은 모두의 유심을 고르시면 됩니다.</p>
+<p class="q" style="margin:8px 0 2px;font-weight:700;color:#1a56db;"><strong>Q. 오늘 바로 개통이 되나요?</strong></p>
+<p class="a" style="margin:0 0 12px;">A. 오후 7시 30분까지 접수되면 그날 개통합니다. 주말과 공휴일에도 같습니다.</p>
+<p class="q" style="margin:8px 0 2px;font-weight:700;color:#1a56db;"><strong>Q. 인증이 안 되면 어떻게 하나요?</strong></p>
+<p class="a" style="margin:0 0 12px;">A. 신분증을 챙겨 매장으로 오시면 됩니다. 명의자 본인 확인 후 진행합니다.</p>
+<p class="tip"><strong>핵심 팁: 유심이 안 읽힌다고 바로 폰을 바꾸지 마세요. 같은 유심을 다른 폰에 한 번 꽂아 보는 것만으로 유심 문제인지 폰 문제인지 갈립니다.</strong></p>
+<p class="contact">전화 상담: 010-2954-1685</p>
+<p class="contact">카카오톡 상담: nkj3900</p>
+<p class="contact">운영 시간: 연중무휴 오전 9시 ~ 오후 8시 (오후 7시 30분까지 접수하면 당일 개통)</p>
+<p class="contact">공지 안내: 요금제와 비대면 개통신청 안내는 대표 공지글에 정리해 두었습니다.</p>
+<p class="tags" style="margin:26px 0 0;color:#1a56db;font-weight:600;line-height:1.9;word-break:keep-all;">#의정부선불폰 #의정부선불유심 #가능동선불폰 #신곡동선불폰 #유심인식 #유심교체 #새번호개통 #정지폰개통 #본인명의개통 #앤텔레콤</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var article = document.getElementById('article');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg, warn) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (warn ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = 'toast'; }, 3200);
+  }
+
+  function articleHtml(withTitle) {
+    var clone = article.cloneNode(true);
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('src', img.src);
+      var w0 = parseFloat(img.getAttribute('width')) || 1000;
+      var h0 = parseFloat(img.getAttribute('height')) || 1000;
+      img.setAttribute('width', '720');
+      img.setAttribute('height', String(Math.round(720 * h0 / w0)));
+      img.removeAttribute('loading');
+    });
+    var h1 = clone.querySelector('h1');
+    if (h1) {
+      if (!withTitle) { h1.remove(); }
+      else { h1.setAttribute('style', 'font-size:26px;font-weight:900;line-height:1.38;margin:0 0 22px;'); }
+    }
+    return clone.innerHTML;
+  }
+
+  function plainText(withTitle) {
+    var clone = article.cloneNode(true);
+    if (!withTitle) {
+      var t = clone.querySelector('h1');
+      if (t) { t.remove(); }
+    }
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.replaceWith(document.createTextNode(''));
+    });
+    return (clone.innerText || clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function fallbackCopy(showCopyHint) {
+    var range = document.createRange();
+    range.selectNodeContents(article);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!showCopyHint) { sel.removeAllRanges(); }
+    return ok;
+  }
+
+  function copyRich(withTitle, okMsg) {
+    var htmlPart = articleHtml(withTitle);
+    var textPart = plainText(withTitle);
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlPart], { type: 'text/html' }),
+          'text/plain': new Blob([textPart], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(false)) { toast(okMsg); }
+          else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+        });
+        return;
+      } catch (e) { }
+    }
+    if (fallbackCopy(false)) { toast(okMsg); }
+    else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+  }
+
+  document.getElementById('btnAll').addEventListener('click', function () {
+    copyRich(true, '복사했어요. 에디터 본문에 그대로 붙여넣으세요.');
+  });
+
+  document.getElementById('btnBody').addEventListener('click', function () {
+    copyRich(false, '본문(이미지 포함)만 복사했어요. 제목은 따로 넣으세요.');
+  });
+
+  document.getElementById('btnTitle').addEventListener('click', function () {
+    var t = (article.querySelector('h1') || {}).innerText || '';
+    t = t.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('제목만 복사했어요.'); })
+        .catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+        });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+    }
+  });
+})();
+</script>
+<script>
+document.getElementById('btnNotice').addEventListener('click', function () {
+  var u = this.getAttribute('data-url');
+  var el = document.getElementById('toast');
+  function done() {
+    el.textContent = '공지글 주소를 복사했어요.';
+    el.className = 'toast on';
+    setTimeout(function () { el.className = 'toast'; }, 2600);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(u).then(done).catch(done);
+  } else { done(); }
+});
+</script>
+</body>
+</html>
