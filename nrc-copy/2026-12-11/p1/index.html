@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>복사 전용 · 매탄동선불폰 요금 충전일 놓치면 생기는 일과 해결방법</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a56db'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%EB%B3%B5%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(180deg,#eef4ff 0%,#f7fbff 45%,#ffffff 100%);
+    color:#17233b; min-height:100vh; -webkit-text-size-adjust:100%; padding:0 0 60px;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.93); border-bottom:1px solid #e2ebfa;
+    box-shadow:0 6px 18px rgba(23,52,110,.06); padding:12px 14px;
+  }
+  .tbin{max-width:780px;margin:0 auto}
+  .tbrow{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:0; border-radius:12px; padding:14px 16px; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:800; letter-spacing:-0.4px;
+    -webkit-tap-highlight-color:transparent; transition:transform .06s, background .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:#1a56db;color:#fff;box-shadow:0 6px 16px rgba(26,86,219,.26);flex:2 1 250px}
+  .btn-primary:active{background:#1444b0}
+  .btn-sub{background:#fff;color:#1a56db;border:1.5px solid #bcd0f5;flex:1 1 100px}
+  .btn-sub:active{background:#eef4ff}
+  .howto{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6b85}
+  .howto b{color:#1a56db}
+  .howto a{color:#1a56db;font-weight:700;text-decoration:none;border-bottom:1px solid #c7d8f7;margin-right:8px;white-space:nowrap}
+  .howto .tip{display:block;color:#8a97ad;margin-top:2px}
+  .noticeurl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;padding:10px 12px;background:#fffbeb;border:1px solid #f5e3ae;border-radius:12px;font-size:12.5px;color:#6b5a22}
+  .noticeurl .nl{font-weight:800;color:#8a6d1f}
+  .noticeurl code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#fff;border:1px solid #f0e2b6;border-radius:8px;padding:3px 7px;word-break:break-all}
+  .noticeurl .nlbtn{border:0;border-radius:9px;background:#1a56db;color:#fff;font-family:inherit;font-size:12px;font-weight:800;padding:7px 11px;cursor:pointer;text-decoration:none;display:inline-block}
+  .noticeurl .nlbtn.gif{background:#0f766e}
+  .noticeurl .nltip{color:#96824a}
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px}
+  .sheet{background:#fff;border:1px solid #e6eefb;border-radius:20px;box-shadow:0 12px 34px rgba(23,52,110,.09);padding:30px 24px 34px;margin-top:22px}
+  #article{font-size:16.5px;line-height:1.85;color:#22304a;word-break:keep-all}
+  #article h1{font-size:26px;line-height:1.38;font-weight:900;letter-spacing:-1px;color:#0b1b3a;margin:0 0 22px;padding:0}
+  #article p{margin:0 0 14px}
+  #article figure{margin:22px 0;text-align:center}
+  #article img{width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto}
+  #article .q,#article .a{font-size:16px}
+  #article .notice{margin:20px 0 0;padding:16px 18px;background:#f4f8ff;border-left:4px solid #1a56db;border-radius:12px;font-size:15.5px;color:#33456a}
+  #article .notice a{color:#1a56db;font-weight:800;text-decoration:none;border-bottom:1px solid #c7d8f7}
+  #article .tip{margin:18px 0;padding:14px 16px;background:#fff8ec;border-radius:12px;font-size:15.5px;color:#7a5320}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0b1b3a;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-0.3px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(11,27,58,.3);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:#b45309}
+  @media (max-width:520px){
+    .sheet{padding:22px 16px 26px;border-radius:16px}
+    #article{font-size:16px;line-height:1.8}
+    #article h1{font-size:22px}
+    .btn{font-size:14.5px;padding:13px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tbin">
+    <div class="tbrow">
+      <button class="btn btn-primary" id="btnAll" type="button">📋 제목+본문+이미지 전체 복사</button>
+      <button class="btn btn-sub" id="btnBody" type="button">본문만 복사</button>
+      <button class="btn btn-sub" id="btnTitle" type="button">제목만 복사</button>
+    </div>
+    <p class="noticeurl">
+      <span class="nl">대표 공지글</span>
+      <code>https://blog.naver.com/nrc3900/224500864670</code>
+      <button class="nlbtn" id="btnNotice" type="button" data-url="https://blog.naver.com/nrc3900/224500864670">주소 복사</button>
+      <a class="nlbtn gif" href="notice-banner.gif" download="notice-banner.gif">GIF 배너 받기</a>
+      <span class="nltip">배너를 클릭해 링크를 걸 때 이 주소를 붙여 넣으세요.</span>
+    </p>
+    <p class="howto">
+      <b>①</b> 버튼을 누르고 → <b>②</b> 네이버 블로그 에디터 본문에서 <b>Ctrl+V</b>
+      <span class="tip">이미지가 안 들어오면 아래 링크로 카드뉴스를 하나씩 저장해 직접 올려 주세요.
+        <a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-11/p1/card-1.jpg" download>1</a><a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-11/p1/card-2.jpg" download>2</a><a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-11/p1/card-3.jpg" download>3</a><a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-11/p1/card-4.jpg" download>4</a><a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-11/p1/card-5.jpg" download>5</a> <a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-11/p1/notice-banner.jpg" download>배너</a> <a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-11/p1/notice-banner.gif" download>배너GIF</a>
+      </span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <div id="article">
+      <h1>매탄동선불폰 요금 충전일 놓치면 생기는 일과 해결방법</h1>
+<p style="margin:0 0 14px;">매탄권선역 근처 아파트 단지나 매탄동 상가에서 상담 전화를 받다 보면 이런 이야기가 자주 나옵니다. &quot;지난달까지는 잘 쓰고 있었는데 어제부터 전화가 안 돼요. 요금을 안 낸 것도 아닌데요.&quot; 이야기를 듣다 보면 대부분 개통한 지 한 달이 넘어가면서 충전 시기를 한 번 놓친 경우입니다. 선불폰은 은행 자동이체처럼 요금이 알아서 빠져나가지 않기 때문에, 첫 달은 잘 쓰시다가 두 번째 달에 끊기는 분이 생각보다 많습니다. 오늘은 충전일을 놓쳤을 때 실제로 벌어지는 일과 다시 이어 쓰는 방법을 차근차근 적어 두겠습니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-11/p1/card-1.jpg" alt="매탄동 충전 관리 카드뉴스 1" width="1000" height="1000" loading="eager"></figure>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-11/p1/notice-banner.jpg" alt="대표 공지글 안내 배너" width="1240" height="620" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">1) 선불 요금은 미리 낸 만큼만 이어집니다</h2>
+<p style="margin:0 0 14px;">후불 요금은 한 달을 쓰고 다음 달에 청구서를 받지만, 선불은 쓰기 전에 정해진 기간만큼 미리 내는 방식입니다. 그래서 요금을 안 낸 것이 아니라 미리 낸 기간이 끝난 것이라고 보시면 정확합니다. 기간이 끝나는 순간부터 전화와 문자가 먼저 막히고 이어서 데이터도 멈춥니다. 폰이 고장 난 것도 아니고 유심이 상한 것도 아닙니다. 이 차이를 한 번 알고 계시면 끊긴 날 당황하지 않으실 수 있습니다. 남은 기간과 잔액은 개통할 때 안내드린 앱에서 바로 보이니, 가끔 한 번씩 열어 보시는 습관만 들이시면 충전일을 놓치는 일이 확 줄어듭니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">2) 멈추기 전에 오는 신호가 있습니다</h2>
+<p style="margin:0 0 14px;">남은 기간이 얼마 없으면 잔액이 부족하다는 안내 문자가 오거나 앱에 남은 기간이 짧게 표시됩니다. 데이터를 먼저 다 쓴 경우에는 전화와 문자가 멀쩡한데 속도만 느려지는 시기가 먼저 오기도 합니다. 이때가 충전하기 가장 좋은 때입니다. 안내 문자를 받고도 내일, 모레로 미루다가 끊기는 분이 많으니 문자를 받은 그날 충전해 두시는 편이 마음이 편합니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-11/p1/card-2.jpg" alt="매탄동 충전 관리 카드뉴스 2" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">3) 끊긴 뒤에 충전하면 어떻게 되나</h2>
+<p style="margin:0 0 14px;">서비스가 멈춘 뒤에도 안내된 기간 안에 다시 충전하시면 같은 번호로 이어 쓰실 수 있습니다. 이때는 번호가 살아 있으므로 새로 개통하실 필요가 없습니다. 문제는 그 기간을 넘겨 번호가 정리된 경우입니다. 이때는 충전을 해도 예전 번호가 되살아나지 않습니다. 이미 정리된 번호는 어느 통신사에서도 다시 열리지 않기 때문입니다. 그래서 끊긴 것을 안 날 바로 충전하시는 것이 가장 중요합니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">4) 번호가 정리됐다면 폰은 그대로 두고 새 번호만 붙입니다</h2>
+<p style="margin:0 0 14px;">번호가 이미 정리됐다면 새 번호로 시작하시면 됩니다. 이때 폰을 새로 사실 필요는 없습니다. 할부금이 남아 있는 폰이든, 가족 명의로 산 폰이든, 요금이 밀려 멈춘 폰이든, 직권해지된 폰이든 본인 명의로 새 번호를 붙일 수 있습니다. 분실이나 도난으로 신고된 기기만 열리지 않습니다. 그리고 KT에 밀린 요금이 남아 있는 분은 KT 망 유심이 인식되지 않는 경우가 많으니 LG U+ 망 유심으로 고르시면 됩니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-11/p1/card-3.jpg" alt="매탄동 충전 관리 카드뉴스 3" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">5) 요즘 쓰는 양보다 조금 넉넉하게 고르세요</h2>
+<p style="margin:0 0 14px;">충전이 자꾸 늦어지는 이유 가운데 하나는 쓰는 양보다 적게 골라서입니다. 영상이나 내비게이션을 자주 쓰시면 정해 둔 양이 일찍 떨어지고, 그러면 충전 시기도 앞당겨집니다. 다음 충전 때는 지난달에 실제로 쓴 양을 한 번 보고 조금 넉넉한 쪽으로 고르시면 충전일이 밀리는 일이 줄어듭니다. 지난 사용량은 앱이나 상담 전화로 확인하실 수 있으니 헷갈리시면 알려 주세요.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">6) 충전일을 잊지 않는 세 가지 방법</h2>
+<p style="margin:0 0 14px;">첫째, 개통한 날짜를 휴대폰 달력에 매달 반복되는 일정으로 저장해 두세요. 둘째, 충전 안내 문자를 받으면 그 자리에서 충전하고 문자를 지우지 마세요. 셋째, 가족 가운데 한 분께 충전일을 알려 두시면 함께 챙겨 주십니다. 이 세 가지만 해 두어도 두 번째 달에 끊기는 일은 거의 없습니다. 매달 같은 날 충전이 어려우시면 미리 두 달치를 넣어 두는 방법도 있습니다. 다만 너무 오래 미리 넣어 두면 쓰지 않은 기간이 남을 수 있으니, 한두 달 앞까지만 넣어 두시는 편이 좋습니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-11/p1/card-4.jpg" alt="매탄동 충전 관리 카드뉴스 4" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">7) 충전했는데 반영이 안 될 때</h2>
+<p style="margin:0 0 14px;">계좌로 보내신 경우에는 반영까지 시간이 조금 걸릴 수 있습니다. 앱을 완전히 닫았다가 다시 열어 남은 기간과 잔액을 확인해 보시고, 그래도 그대로면 보내신 시간과 금액을 알려 주세요. 저희 쪽에서 충전 내역을 확인해 드리고 남은 처리만 짚어 드리면 됩니다. 실수로 두 번 결제가 된 경우에도 한 번으로 정리해 드립니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">8) 새 번호로 처음 시작하실 때는 4단계입니다</h2>
+<p class="step" style="margin:4px 0 4px 4px;font-weight:600;color:#1b2a4a;">1단계: 쓰실 폰과 통신망을 정합니다. 미납이 남은 통신사를 먼저 확인합니다.</p>
+<p class="step" style="margin:4px 0 4px 4px;font-weight:600;color:#1b2a4a;">2단계: 정한 망에 맞는 유심을 한 장 준비합니다. KT 망은 바로유심, LG U+ 망은 모두의 유심 원칩이고 파는 곳이 유심마다 조금 다릅니다.</p>
+<p class="step" style="margin:4px 0 4px 4px;font-weight:600;color:#1b2a4a;">3단계: 와이파이가 되는 곳에서 신분증 원본과 간편인증으로 본인 확인을 하고 신청서를 작성합니다.</p>
+<p class="step" style="margin:4px 0 4px 4px;font-weight:600;color:#1b2a4a;">4단계: 유심을 꽂고 전원을 두세 번 껐다 켠 다음 첫 충전으로 마무리합니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-11/p1/card-5.jpg" alt="매탄동 충전 관리 카드뉴스 5" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">9) 매탄동에서 자주 받는 질문 다섯 가지</h2>
+<p class="q" style="margin:8px 0 2px;font-weight:700;color:#1a56db;"><strong>Q. 충전을 안 하면 번호가 바로 사라지나요?</strong></p>
+<p class="a" style="margin:0 0 12px;">A. 바로 사라지지는 않습니다. 안내된 기간 안에 충전하시면 같은 번호로 이어 쓰실 수 있습니다.</p>
+<p class="q" style="margin:8px 0 2px;font-weight:700;color:#1a56db;"><strong>Q. 끊긴 뒤에 충전하면 예전 번호가 돌아오나요?</strong></p>
+<p class="a" style="margin:0 0 12px;">A. 기간 안이면 이어지고, 번호가 정리된 뒤에는 돌아오지 않습니다. 그때는 새 번호로 개통합니다.</p>
+<p class="q" style="margin:8px 0 2px;font-weight:700;color:#1a56db;"><strong>Q. 데이터를 다 쓰면 전화도 안 되나요?</strong></p>
+<p class="a" style="margin:0 0 12px;">A. 아닙니다. 데이터만 느려지고 전화와 문자는 그대로 됩니다. 다만 충전한 기간이 끝나면 모두 멈춥니다.</p>
+<p class="q" style="margin:8px 0 2px;font-weight:700;color:#1a56db;"><strong>Q. 충전은 어디서 하나요?</strong></p>
+<p class="a" style="margin:0 0 12px;">A. 개통할 때 안내드린 방법으로 하시면 됩니다. 어려우시면 전화 주시면 한 단계씩 알려 드립니다.</p>
+<p class="q" style="margin:8px 0 2px;font-weight:700;color:#1a56db;"><strong>Q. 오늘 접수하면 오늘 쓸 수 있나요?</strong></p>
+<p class="a" style="margin:0 0 12px;">A. 오후 7시 30분까지 접수되면 그날 개통합니다. 주말과 공휴일에도 같습니다.</p>
+<p class="tip"><strong>핵심 팁: 개통한 날을 달력에 저장해 두세요. 선불폰은 그 하루만 기억하면 끊기지 않습니다.</strong></p>
+<p class="contact">전화 상담: 010-2954-1685</p>
+<p class="contact">카카오톡 상담: nkj3900</p>
+<p class="contact">운영 시간: 연중무휴 오전 9시 ~ 오후 8시 (오후 7시 30분까지 접수하면 당일 개통)</p>
+<p class="contact">공지 안내: 요금제와 비대면 개통신청 안내는 대표 공지글에 정리해 두었습니다.</p>
+<p class="tags" style="margin:26px 0 0;color:#1a56db;font-weight:600;line-height:1.9;word-break:keep-all;">#매탄동선불폰 #매탄동선불유심 #수원선불폰 #영통구선불폰 #선불폰충전 #충전일관리 #정지폰개통 #새번호개통 #본인명의개통 #앤텔레콤</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var article = document.getElementById('article');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg, warn) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (warn ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = 'toast'; }, 3200);
+  }
+
+  function articleHtml(withTitle) {
+    var clone = article.cloneNode(true);
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('src', img.src);
+      var w0 = parseFloat(img.getAttribute('width')) || 1000;
+      var h0 = parseFloat(img.getAttribute('height')) || 1000;
+      img.setAttribute('width', '720');
+      img.setAttribute('height', String(Math.round(720 * h0 / w0)));
+      img.removeAttribute('loading');
+    });
+    var h1 = clone.querySelector('h1');
+    if (h1) {
+      if (!withTitle) { h1.remove(); }
+      else { h1.setAttribute('style', 'font-size:26px;font-weight:900;line-height:1.38;margin:0 0 22px;'); }
+    }
+    return clone.innerHTML;
+  }
+
+  function plainText(withTitle) {
+    var clone = article.cloneNode(true);
+    if (!withTitle) {
+      var t = clone.querySelector('h1');
+      if (t) { t.remove(); }
+    }
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.replaceWith(document.createTextNode(''));
+    });
+    return (clone.innerText || clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function fallbackCopy(showCopyHint) {
+    var range = document.createRange();
+    range.selectNodeContents(article);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!showCopyHint) { sel.removeAllRanges(); }
+    return ok;
+  }
+
+  function copyRich(withTitle, okMsg) {
+    var htmlPart = articleHtml(withTitle);
+    var textPart = plainText(withTitle);
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlPart], { type: 'text/html' }),
+          'text/plain': new Blob([textPart], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(false)) { toast(okMsg); }
+          else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+        });
+        return;
+      } catch (e) { }
+    }
+    if (fallbackCopy(false)) { toast(okMsg); }
+    else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+  }
+
+  document.getElementById('btnAll').addEventListener('click', function () {
+    copyRich(true, '복사했어요. 에디터 본문에 그대로 붙여넣으세요.');
+  });
+
+  document.getElementById('btnBody').addEventListener('click', function () {
+    copyRich(false, '본문(이미지 포함)만 복사했어요. 제목은 따로 넣으세요.');
+  });
+
+  document.getElementById('btnTitle').addEventListener('click', function () {
+    var t = (article.querySelector('h1') || {}).innerText || '';
+    t = t.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('제목만 복사했어요.'); })
+        .catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+        });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+    }
+  });
+})();
+</script>
+<script>
+document.getElementById('btnNotice').addEventListener('click', function () {
+  var u = this.getAttribute('data-url');
+  var el = document.getElementById('toast');
+  function done() {
+    el.textContent = '공지글 주소를 복사했어요.';
+    el.className = 'toast on';
+    setTimeout(function () { el.className = 'toast'; }, 2600);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(u).then(done).catch(done);
+  } else { done(); }
+});
+</script>
+</body>
+</html>
