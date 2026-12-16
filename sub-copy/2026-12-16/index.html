@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>복사 전용 · 국민연금 연금소득세 내년 1월 자동 환급</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d7a6b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%EB%B3%B5%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(180deg,#eef8f5 0%,#f8fbfd 45%,#ffffff 100%);
+    color:#17233b; min-height:100vh; -webkit-text-size-adjust:100%; padding:0 0 60px;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    -webkit-user-select:none; -moz-user-select:none; user-select:none;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.94); border-bottom:1px solid #c3e0d9;
+    box-shadow:0 6px 18px rgba(13,60,55,.07); padding:12px 14px;
+  }
+  .tbin{max-width:780px;margin:0 auto}
+  .tbrow{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:0; border-radius:12px; padding:14px 16px; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:800; letter-spacing:-0.4px;
+    -webkit-tap-highlight-color:transparent; transition:transform .06s, background .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:#0d7a6b;color:#fff;box-shadow:0 6px 16px rgba(13,122,107,.24);flex:2 1 250px}
+  .btn-primary:active{background:#0a6356}
+  .btn-sub{background:#fff;color:#0d7a6b;border:1.5px solid #c3e0d9;flex:1 1 100px}
+  .btn-sub:active{background:#eef8f5}
+  .dlrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .dl{
+    flex:0 1 auto; display:inline-flex; align-items:center; justify-content:center;
+    background:#fff; color:#8a4b16; border:1px solid #f0d9bd; border-radius:999px;
+    padding:8px 12px; font-size:13px; font-weight:800; letter-spacing:-0.3px;
+    text-decoration:none; -webkit-tap-highlight-color:transparent;
+  }
+  .dl:active{background:#fdf3e7}
+  .howto{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6b85}
+  .howto b{color:#0d7a6b}
+  .howto .tip{display:block;color:#8a97ad;margin-top:2px}
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px}
+  .sheet{background:#fff;border:1px solid #e6efee;border-radius:20px;box-shadow:0 12px 34px rgba(13,60,55,.08);padding:30px 24px 34px;margin-top:22px}
+  #article{font-size:16.5px;line-height:1.85;color:#22304a;word-break:keep-all}
+  #article h1{font-size:26px;line-height:1.38;font-weight:900;letter-spacing:-1px;color:#0b1b3a;margin:0 0 22px;padding:0}
+  #article p{margin:0 0 14px}
+  #article figure{margin:22px 0;text-align:center}
+  #article img{width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0b1b3a;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-0.3px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(11,27,58,.3);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:#b45309}
+  @media (max-width:520px){
+    .sheet{padding:22px 16px 26px;border-radius:16px}
+    #article{font-size:16px;line-height:1.8}
+    #article h1{font-size:22px}
+    .btn{font-size:14.5px;padding:13px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tbin">
+    <div class="tbrow">
+      <button class="btn btn-primary" id="btnAll" type="button">📋 전체 복사 (제목+본문+이미지)</button>
+      <button class="btn btn-sub" id="btnBody" type="button">본문만 복사</button>
+      <button class="btn btn-sub" id="btnTitle" type="button">제목만 복사</button>
+    </div>
+    <div class="dlrow"><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-16/card-1.jpg" download="card-1.jpg">카드 1 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-16/card-2.jpg" download="card-2.jpg">카드 2 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-16/card-3.jpg" download="card-3.jpg">카드 3 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-16/card-4.jpg" download="card-4.jpg">카드 4 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-16/card-5.jpg" download="card-5.jpg">카드 5 저장</a></div>
+    <p class="howto">
+      <b>①</b> 버튼을 누르고 → <b>②</b> 네이버 블로그 에디터 본문에서 <b>Ctrl+V</b>
+      <span class="tip">이미지가 안 들어오면 위의 <b>카드 1~5 저장</b> 버튼으로 하나씩 내려받아 직접 올려 주세요.</span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <div id="article">
+<h1>국민연금 연금소득세 내년 1월 자동 환급</h1>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-16/card-1.jpg" alt="국민연금 연금소득세 내년 1월 자동 환급 카드뉴스 1" width="1000" height="1000" loading="eager"></figure>
+<p style="margin:0 0 14px;">노후에 받는 국민연금에서도 세금이 빠져나갑니다. 그런데 그 세금 가운데는 원래 내지 않아도 될 돈이 섞여 있었습니다. 내가 낸 보험료 가운데 소득공제를 받지 못한 부분은 연금을 받을 때 세금을 매기지 않아야 하는데, 그동안은 본인이 서류를 떼서 내야만 인정을 받았습니다. 이달 15일부터는 국민연금공단이 알아서 빼 주고, 이미 더 낸 세금은 2027년 1월 연금에 얹어 돌려줍니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">1) 연금에서 세금이 빠지는 이유</h2>
+<p style="margin:0 0 14px;">국민연금은 2002년 소득세법이 바뀌면서 지금 구조가 됐습니다. 보험료를 낼 때는 소득공제로 세금을 덜 내고, 나중에 연금을 받을 때 세금을 내는 방식입니다. 그래서 노령연금과 분할연금을 받을 때, 2002년 1월 이후 가입기간에 해당하는 과세대상 연금액이 1년에 770만 원을 넘으면 연금소득세를 미리 떼고 줍니다. 쉽게 말해 나중에 낼 세금을 미리 덜어 두는 셈입니다. 그래서 연금을 받기 시작하면 매달 들어오는 연금에서 세금이 조금씩 빠져나갑니다. 장애연금과 유족연금은 세금을 매기지 않습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">2) 내가 낸 돈인데 세금을 뗀 경우가 있었습니다</h2>
+<p style="margin:0 0 14px;">문제는 소득공제를 받지 못한 보험료입니다. 직장에 다니지 않아 보험료를 직접 냈는데 그해 소득이 적어 공제를 못 받았다면, 그 돈은 나중에 연금을 받을 때도 세금을 매기면 안 됩니다. 이런 보험료를 과세제외기여금이라고 합니다. 그런데 지금까지는 수급자가 직접 세무서나 홈택스에서 &#x27;연금보험료 등 소득·세액 공제 확인서&#x27;를 발급받아 공단에 내야만 빠졌습니다. 확인서를 떼려면 홈택스에 들어가 본인인증을 하고, 발급받은 서류를 공단에 우편이나 팩스로 보내거나 직접 들고 가야 했습니다. 서류를 떼는 일이 번거로워 그냥 넘어가는 사람이 많았습니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-16/card-4.jpg" alt="국민연금 연금소득세 내년 1월 자동 환급 카드뉴스 4" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">3) 이제는 공단이 알아서 빼 줍니다</h2>
+<p style="margin:0 0 14px;">국민연금공단은 12월 15일부터 국세청과 소득공제 자료를 주고받기로 했습니다. 이렇게 되면 수급자가 서류를 떼거나 신청하지 않아도, 공단이 보험료 납부 이력과 국세청 자료를 맞춰 보고 연금소득세를 계산할 때 자동으로 빼 줍니다. 세무서나 주민센터에 갈 일도, 확인서를 따로 준비할 일도 없습니다. 이미 연금을 받고 있는 분은 따로 할 일이 없고, 앞으로 연금을 신청하는 분도 확인서를 챙길 필요가 없습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">4) 이미 낸 세금은 2027년 1월에 돌려받습니다</h2>
+<p style="margin:0 0 14px;">그동안 서류를 몰라서, 또는 번거로워서 그냥 낸 세금도 있습니다. 공단은 2021년 이후 노령연금이나 분할연금을 받은 사람의 소득공제 자료를 한꺼번에 확인해 연금소득세를 다시 계산합니다. 더 낸 세금이 확인되면 따로 신청하지 않아도 2027년 1월분 연금을 줄 때 함께 넣어 돌려줍니다. 다만 실제로 돌려받는지는 개인마다 과세 내역과 소득공제를 받은 정도에 따라 다릅니다. 1월 연금이 들어온 뒤 통장에서 확인해 보시면 됩니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-16/card-3.jpg" alt="국민연금 연금소득세 내년 1월 자동 환급 카드뉴스 3" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">5) 환급 대상이 아닌 분도 있습니다</h2>
+<p style="margin:0 0 14px;">모두가 받는 것은 아닙니다. 예전에 소득공제를 이미 다 받았거나, 연금소득세를 낸 적이 없는 분은 다시 계산해도 돌려줄 세금이 없습니다. 내가 대상인지 궁금하면 공단에 물어보면 확인할 수 있습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">6) 가족 연말정산 공제 여부도 확인됩니다</h2>
+<p style="margin:0 0 14px;">이번에 함께 좋아진 것이 하나 더 있습니다. 노령연금이나 분할연금을 받는 사람이 배우자나 자녀의 연말정산에서 인적공제 대상이 되는지 조회하는 기능입니다. 연간소득금액이 100만 원 이하이거나, 국민연금 과세대상 연금액이 1년에 약 516만 원 이하이면 대상이 될 수 있습니다. 국민연금 홈페이지나 모바일 앱 &#x27;내 곁에 국민연금&#x27;에서 전자민원, 개인, 조회 순서로 들어가 &#x27;다른 가족 연말정산 시 소득공제 대상 여부 확인&#x27;을 누르면 됩니다. 부모님이 국민연금을 받는데 자녀가 연말정산에서 부모님을 공제 대상으로 올릴 수 있는지 헷갈리는 경우가 많습니다. 그럴 때 이 조회 화면을 쓰면 됩니다. 최종 확정된 자료는 다음 해 1월 연금 지급일이 지나야 볼 수 있습니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-16/card-2.jpg" alt="국민연금 연금소득세 내년 1월 자동 환급 카드뉴스 2" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">7) 환급금을 노린 문자와 전화를 조심하세요</h2>
+<p style="margin:0 0 14px;">세금을 돌려준다는 소식은 사기꾼이 좋아하는 재료입니다. 공단은 신청을 받지 않고 1월 연금에 알아서 반영합니다. 그러니 환급금을 받으려면 링크를 누르라거나 앱을 깔라거나 계좌 비밀번호를 알려 달라는 문자와 전화는 모두 사기로 보면 됩니다. 국민연금공단은 이런 내용으로 링크를 보내지 않습니다. 모르는 번호로 온 링크는 열지 마세요. 출처가 분명하지 않은 문자는 그냥 지우고, 이미 눌렀다면 가까운 경찰서나 거래 은행에 바로 알려 주시기 바랍니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">8) 궁금하면 1355로 전화하세요</h2>
+<p style="margin:0 0 14px;">내 연금에 세금이 얼마나 붙었는지, 환급 대상인지는 국민연금공단 고객센터 1355로 물어보면 됩니다. 지역번호 없이 누르면 되고 통화료는 듭니다. 본인 확인을 위해 주민등록번호를 물어볼 수 있으니 미리 준비해 두시면 좋습니다. 상담은 평일 오전 9시부터 오후 6시까지이며, 점심시간인 낮 12시부터 1시까지는 상담이 어렵습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">9) 정리하면</h2>
+<p style="margin:0 0 14px;">연금을 받을 때 세금을 떼는 것은 원래 제도입니다. 다만 내가 낸 보험료 가운데 공제를 못 받은 몫까지 세금을 물리는 일은 없어져야 했습니다. 이제는 서류 없이 자동으로 빠지고, 지난 2021년 이후에 더 낸 세금은 2027년 1월에 연금과 함께 들어옵니다. 부모님이나 가족 가운데 국민연금을 받는 분이 있다면 한 번쯤 알려 드리면 좋겠습니다. 연금은 매달 생활비로 쓰이는 돈이라 조금만 달라져도 바로 느낄 수 있습니다. 1월 연금이 들어오면 지난달 금액과 한번 비교해 보시기 바랍니다.</p>
+<p class="tags" style="margin:26px 0 0;color:#0d7a6b;font-weight:600;line-height:1.9;word-break:keep-all;">#국민연금 #연금소득세 #연금소득세환급 #과세제외기여금 #국민연금환급 #소득공제 #연말정산 #국민연금공단 #내곁에국민연금 #생활혜택</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var article = document.getElementById('article');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg, warn) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (warn ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = 'toast'; }, 3200);
+  }
+
+  function articleHtml(withTitle) {
+    var clone = article.cloneNode(true);
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('src', img.src);
+      var iw = parseInt(img.getAttribute('width'), 10) || 1000;
+      var ih = parseInt(img.getAttribute('height'), 10) || 1000;
+      var ir = 720 / Math.max(iw, ih);
+      img.setAttribute('width', String(Math.round(iw * ir)));
+      img.setAttribute('height', String(Math.round(ih * ir)));
+      img.removeAttribute('loading');
+    });
+    var h1 = clone.querySelector('h1');
+    if (h1) {
+      if (!withTitle) { h1.remove(); }
+      else { h1.setAttribute('style', 'font-size:26px;font-weight:900;line-height:1.38;margin:0 0 22px;'); }
+    }
+    return clone.innerHTML;
+  }
+
+  function plainText(withTitle) {
+    var clone = article.cloneNode(true);
+    if (!withTitle) {
+      var t = clone.querySelector('h1');
+      if (t) { t.remove(); }
+    }
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.replaceWith(document.createTextNode(''));
+    });
+    return (clone.innerText || clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function fallbackCopy(showCopyHint) {
+    var range = document.createRange();
+    range.selectNodeContents(article);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!showCopyHint) { sel.removeAllRanges(); }
+    return ok;
+  }
+
+  function copyRich(withTitle, okMsg) {
+    var htmlPart = articleHtml(withTitle);
+    var textPart = plainText(withTitle);
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlPart], { type: 'text/html' }),
+          'text/plain': new Blob([textPart], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(false)) { toast(okMsg); }
+          else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+        });
+        return;
+      } catch (e) { }
+    }
+    if (fallbackCopy(false)) { toast(okMsg); }
+    else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+  }
+
+  document.getElementById('btnAll').addEventListener('click', function () {
+    copyRich(true, '복사했어요. 에디터 본문에 그대로 붙여넣으세요.');
+  });
+
+  document.getElementById('btnBody').addEventListener('click', function () {
+    copyRich(false, '본문(이미지 포함)만 복사했어요. 제목은 따로 넣으세요.');
+  });
+
+  document.getElementById('btnTitle').addEventListener('click', function () {
+    var t = (article.querySelector('h1') || {}).innerText || '';
+    t = t.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('제목만 복사했어요.'); })
+        .catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          var ok = false; try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+        });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      var ok = false; try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+    }
+  });
+})();
+</script>
+</body>
+</html>
