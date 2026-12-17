@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>복사 전용 · 근로장려금 오늘 지급 대상 조회 방법</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d7a6b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%EB%B3%B5%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(180deg,#eef8f5 0%,#f8fbfd 45%,#ffffff 100%);
+    color:#17233b; min-height:100vh; -webkit-text-size-adjust:100%; padding:0 0 60px;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    -webkit-user-select:none; -moz-user-select:none; user-select:none;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.94); border-bottom:1px solid #c3e0d9;
+    box-shadow:0 6px 18px rgba(13,60,55,.07); padding:12px 14px;
+  }
+  .tbin{max-width:780px;margin:0 auto}
+  .tbrow{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:0; border-radius:12px; padding:14px 16px; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:800; letter-spacing:-0.4px;
+    -webkit-tap-highlight-color:transparent; transition:transform .06s, background .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:#0d7a6b;color:#fff;box-shadow:0 6px 16px rgba(13,122,107,.24);flex:2 1 250px}
+  .btn-primary:active{background:#0a6356}
+  .btn-sub{background:#fff;color:#0d7a6b;border:1.5px solid #c3e0d9;flex:1 1 100px}
+  .btn-sub:active{background:#eef8f5}
+  .dlrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .dl{
+    flex:0 1 auto; display:inline-flex; align-items:center; justify-content:center;
+    background:#fff; color:#8a4b16; border:1px solid #f0d9bd; border-radius:999px;
+    padding:8px 12px; font-size:13px; font-weight:800; letter-spacing:-0.3px;
+    text-decoration:none; -webkit-tap-highlight-color:transparent;
+  }
+  .dl:active{background:#fdf3e7}
+  .howto{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6b85}
+  .howto b{color:#0d7a6b}
+  .howto .tip{display:block;color:#8a97ad;margin-top:2px}
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px}
+  .sheet{background:#fff;border:1px solid #e6efee;border-radius:20px;box-shadow:0 12px 34px rgba(13,60,55,.08);padding:30px 24px 34px;margin-top:22px}
+  #article{font-size:16.5px;line-height:1.85;color:#22304a;word-break:keep-all}
+  #article h1{font-size:26px;line-height:1.38;font-weight:900;letter-spacing:-1px;color:#0b1b3a;margin:0 0 22px;padding:0}
+  #article p{margin:0 0 14px}
+  #article figure{margin:22px 0;text-align:center}
+  #article img{width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0b1b3a;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-0.3px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(11,27,58,.3);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:#b45309}
+  @media (max-width:520px){
+    .sheet{padding:22px 16px 26px;border-radius:16px}
+    #article{font-size:16px;line-height:1.8}
+    #article h1{font-size:22px}
+    .btn{font-size:14.5px;padding:13px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tbin">
+    <div class="tbrow">
+      <button class="btn btn-primary" id="btnAll" type="button">📋 전체 복사 (제목+본문+이미지)</button>
+      <button class="btn btn-sub" id="btnBody" type="button">본문만 복사</button>
+      <button class="btn btn-sub" id="btnTitle" type="button">제목만 복사</button>
+    </div>
+    <div class="dlrow"><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-17/card-1.jpg" download="card-1.jpg">카드 1 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-17/card-2.jpg" download="card-2.jpg">카드 2 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-17/card-3.jpg" download="card-3.jpg">카드 3 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-17/card-4.jpg" download="card-4.jpg">카드 4 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-17/card-5.jpg" download="card-5.jpg">카드 5 저장</a></div>
+    <p class="howto">
+      <b>①</b> 버튼을 누르고 → <b>②</b> 네이버 블로그 에디터 본문에서 <b>Ctrl+V</b>
+      <span class="tip">이미지가 안 들어오면 위의 <b>카드 1~5 저장</b> 버튼으로 하나씩 내려받아 직접 올려 주세요.</span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <div id="article">
+<h1>근로장려금 오늘 지급 대상 조회 방법</h1>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-17/card-1.jpg" alt="근로장려금 오늘 지급 대상 조회 방법 카드뉴스 1" width="1000" height="1000" loading="eager"></figure>
+<p style="margin:0 0 14px;">오늘 12월 17일 목요일, 국세청이 2026년 귀속 상반기분 근로장려금을 일괄 지급합니다. 법정 지급기한인 12월 30일보다 약 2주 앞당겨 지급하는 것입니다. 신청만 해 두고 깜빡 잊고 계셨던 분들도 오늘 통장을 한번 확인해 보시기 좋습니다. 내 계좌에 들어왔는지, 얼마가 들어왔는지, 아직 안 들어왔다면 이유가 무엇인지 차근차근 살펴보겠습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">1) 오늘 12월 17일, 110만 가구에 평균 49만 원 지급</h2>
+<p style="margin:0 0 14px;">국세청은 상반기분 근로장려금을 법정 지급기한(12월 30일)보다 약 2주 앞당겨 오늘 12월 17일 목요일에 일괄 지급합니다. 대상은 모두 110만 가구이고, 지급 총액은 5,382억 원, 가구당 평균 지급액은 49만 원입니다. 신청할 때 적어 둔 계좌로 따로 신청하지 않아도 알아서 들어옵니다. 다만 은행 전산 처리에 따라 당일 입금 시각은 집집마다 다를 수 있으니, 오전에 아직 안 보인다고 해서 너무 놀라지는 마세요. 오후가 조금 지난 뒤 다시 확인해 보면 됩니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-17/card-2.jpg" alt="근로장려금 오늘 지급 대상 조회 방법 카드뉴스 2" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">2) 대상은 9월에 반기 신청한 근로소득 가구입니다</h2>
+<p style="margin:0 0 14px;">이번 상반기분은 올해 9월 1일부터 9월 15일까지 반기 신청을 마친 가구 가운데 근로소득만 있는 곳이 대상입니다. 가구 유형별로는 단독 가구가 73만 가구로 가장 많고, 연령별로는 60대 이상이 60만 가구, 20대 이하가 22만 가구입니다. 반대로 사업소득이나 종교인 소득이 함께 있다면 이번 반기 지급 대상이 아닙니다. 이 경우에는 내년 5월 정기신청 기간에 신청해야 합니다. 9월 반기 신청을 하지 않은 분도 이번 지급 대상에는 들어가지 않습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">3) 얼마가 들어오나요, 연간 예상 산정액의 35%입니다</h2>
+<p style="margin:0 0 14px;">이번에 받는 돈은 올해 상반기 소득을 기준으로 예상한 연간 산정액의 35%입니다. 가구별 최대 금액은 단독 가구 577,500원, 홑벌이 가구 997,500원, 맞벌이 가구 1,155,000원입니다. 나머지 금액은 2027년 6월 하반기분 심사와 정산을 거쳐 사실대로 정리됩니다. 올해 전체 소득이 예상보다 많으면 더 받은 돈을 돌려내야 할 수도 있고, 적으면 추가로 받을 수도 있습니다. 그래서 이번에 받은 금액은 최종 확정액이 아니라 먼저 받아 가는 돈이라고 생각하면 됩니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">4) 오늘 안 들어왔다면 ① 15만 원 미만은 내년 6월에</h2>
+<p style="margin:0 0 14px;">오늘 입금되지 않았다고 해서 무조건 탈락한 것은 아닙니다. 35%를 적용한 산정액이 15만 원 미만이거나, 내년 6월 정산 때 환수가 예상되는 경우에는 12월에 지급하지 않습니다. 이럴 때는 2027년 6월 정산에서 최종적으로 지급 여부와 금액이 결정됩니다. 참고로 자녀장려금은 이번 반기분 지급에 포함되지 않고, 내년 6월 정산 때 근로장려금과 함께 지급됩니다. 아이가 있는 가구라면 이번 입금액만 보고 실망하지 않으셔도 됩니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-17/card-5.jpg" alt="근로장려금 오늘 지급 대상 조회 방법 카드뉴스 5" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">5) ② 국세 체납액이 있으면 먼저 충당됩니다</h2>
+<p style="margin:0 0 14px;">국세를 체납하고 있는 경우에는 받을 환급금 가운데 환급금의 30% 한도로 체납액에 먼저 충당됩니다. 그래서 통장에 찍힌 금액이 예상보다 적을 수 있습니다. 내가 체납한 세금이 있는지 헷갈린다면 홈택스나 가까운 세무서, 또는 장려금 상담센터에서 함께 확인해 보시는 것이 좋습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">6) ③ 재산이 1억 7천만 원 이상이면 50% 차감됩니다</h2>
+<p style="margin:0 0 14px;">가구원 전체의 재산 합계액이 1억 7천만 원 이상이면서 2억 4천만 원 미만인 가구는 장려금의 50%를 차감해 지급합니다. 앞의 최대 금액도 이 조건에 해당하면 절반으로 줄어듭니다. 재산에는 집과 토지, 자동차, 예금, 전세보증금 같은 것들이 모두 들어갑니다. 본인 생각에는 재산이 적다고 해도 가구원을 합쳐 계산하기 때문에 예상과 다를 수 있는 부분입니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">7) ④ 계좌를 바꿨거나 현금으로 받기로 했다면 우체국에 가야 합니다</h2>
+<p style="margin:0 0 14px;">계좌가 해지됐거나 계좌를 바꿨거나, 신청할 때 현금 수령을 선택한 분은 우체국에 직접 가셔야 합니다. 이때 등기우편으로 보내 드린 국세환급금 통지서와 신분증을 챙겨 가시면 됩니다. 통지서를 잃어버렸다면 홈택스나 세무서에서 다시 출력할 수 있습니다. 우체국 방문 전에 통지서를 먼저 재출력해 두면 헛걸음을 막을 수 있습니다. 우체국 영업시간 안에 가시는 것이 좋습니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-17/card-4.jpg" alt="근로장려금 오늘 지급 대상 조회 방법 카드뉴스 4" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">8) 내 지급 내역은 이렇게 조회합니다</h2>
+<p style="margin:0 0 14px;">궁금한 점은 집에서도 바로 확인할 수 있습니다. PC에서는 홈택스에 접속해 장려금·연말정산·기부금 항목으로 들어간 뒤 근로장려금, 심사진행상황 조회 순서로 누르면 됩니다. 휴대폰에서는 손택스 앱을 열어 같은 순서로 들어가면 됩니다. 전화로 물어보고 싶다면 장려금 상담센터 1566-3636으로 전화하시면 됩니다. 상담은 평일 오전 9시부터 오후 6시까지이고, 간단히 조회만 할 때는 자동응답 1544-9944를 이용할 수 있습니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-17/card-3.jpg" alt="근로장려금 오늘 지급 대상 조회 방법 카드뉴스 3" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">9) 문자로 오는 조회 링크는 조심하세요</h2>
+<p style="margin:0 0 14px;">지급일에는 장려금을 노린 스미싱 문자가 늘어납니다. 국세청 안내 문자에는 계좌번호나 비밀번호를 입력하라고 하지 않고, 인터넷 주소(URL)를 눌러 달라고 요구하지도 않습니다. 계좌 확인을 핑계로 링크를 보내거나 앱 설치를 권하는 문자는 모두 사기로 보시면 됩니다. 링크는 누르지 말고 홈택스나 손택스에 직접 들어가 확인하시기 바랍니다. 혹시 이미 눌렀다면 거래 은행과 경찰서에 바로 알려 주세요.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">10) 내년에는 대상이 넓어지고 맞벌이 혜택도 커집니다</h2>
+<p style="margin:0 0 14px;">국세청은 2027년 귀속분부터 소득요건을 완화하고 맞벌이 가구의 최대 지급액을 360만 원으로 올릴 예정이라고 밝혔습니다. 올해 반기 신청을 놓쳤거나 대상이 아니었다고 해도 내년에는 더 많은 가구가 혜택을 받을 수 있다는 뜻입니다. 오늘 통장에 들어온 금액이 예상과 다르다면 장려금 상담센터 1566-3636에 연락해 내역을 확인해 보시고, 내년 신청 일정도 미리 챙겨 두시면 좋겠습니다.</p>
+<p class="tags" style="margin:26px 0 0;color:#0d7a6b;font-weight:600;line-height:1.9;word-break:keep-all;">#근로장려금 #근로장려금지급일 #상반기분근로장려금 #근로장려금조회 #근로장려금대상 #근로장려금금액 #홈택스 #손택스 #장려금상담센터 #생활혜택</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var article = document.getElementById('article');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg, warn) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (warn ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = 'toast'; }, 3200);
+  }
+
+  function articleHtml(withTitle) {
+    var clone = article.cloneNode(true);
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('src', img.src);
+      var iw = parseInt(img.getAttribute('width'), 10) || 1000;
+      var ih = parseInt(img.getAttribute('height'), 10) || 1000;
+      var ir = 720 / Math.max(iw, ih);
+      img.setAttribute('width', String(Math.round(iw * ir)));
+      img.setAttribute('height', String(Math.round(ih * ir)));
+      img.removeAttribute('loading');
+    });
+    var h1 = clone.querySelector('h1');
+    if (h1) {
+      if (!withTitle) { h1.remove(); }
+      else { h1.setAttribute('style', 'font-size:26px;font-weight:900;line-height:1.38;margin:0 0 22px;'); }
+    }
+    return clone.innerHTML;
+  }
+
+  function plainText(withTitle) {
+    var clone = article.cloneNode(true);
+    if (!withTitle) {
+      var t = clone.querySelector('h1');
+      if (t) { t.remove(); }
+    }
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.replaceWith(document.createTextNode(''));
+    });
+    return (clone.innerText || clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function fallbackCopy(showCopyHint) {
+    var range = document.createRange();
+    range.selectNodeContents(article);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!showCopyHint) { sel.removeAllRanges(); }
+    return ok;
+  }
+
+  function copyRich(withTitle, okMsg) {
+    var htmlPart = articleHtml(withTitle);
+    var textPart = plainText(withTitle);
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlPart], { type: 'text/html' }),
+          'text/plain': new Blob([textPart], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(false)) { toast(okMsg); }
+          else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+        });
+        return;
+      } catch (e) { }
+    }
+    if (fallbackCopy(false)) { toast(okMsg); }
+    else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+  }
+
+  document.getElementById('btnAll').addEventListener('click', function () {
+    copyRich(true, '복사했어요. 에디터 본문에 그대로 붙여넣으세요.');
+  });
+
+  document.getElementById('btnBody').addEventListener('click', function () {
+    copyRich(false, '본문(이미지 포함)만 복사했어요. 제목은 따로 넣으세요.');
+  });
+
+  document.getElementById('btnTitle').addEventListener('click', function () {
+    var t = (article.querySelector('h1') || {}).innerText || '';
+    t = t.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('제목만 복사했어요.'); })
+        .catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          var ok = false; try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+        });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      var ok = false; try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+    }
+  });
+})();
+</script>
+</body>
+</html>
