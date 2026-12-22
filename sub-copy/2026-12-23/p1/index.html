@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>복사 전용 · 산림복지서비스이용권 10만원 1월 7일 마감</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d7a6b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%EB%B3%B5%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(180deg,#eef8f5 0%,#f8fbfd 45%,#ffffff 100%);
+    color:#17233b; min-height:100vh; -webkit-text-size-adjust:100%; padding:0 0 60px;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    -webkit-user-select:none; -moz-user-select:none; user-select:none;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.94); border-bottom:1px solid #c3e0d9;
+    box-shadow:0 6px 18px rgba(13,60,55,.07); padding:12px 14px;
+  }
+  .tbin{max-width:780px;margin:0 auto}
+  .tbrow{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:0; border-radius:12px; padding:14px 16px; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:800; letter-spacing:-0.4px;
+    -webkit-tap-highlight-color:transparent; transition:transform .06s, background .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:#0d7a6b;color:#fff;box-shadow:0 6px 16px rgba(13,122,107,.24);flex:2 1 250px}
+  .btn-primary:active{background:#0a6356}
+  .btn-sub{background:#fff;color:#0d7a6b;border:1.5px solid #c3e0d9;flex:1 1 100px}
+  .btn-sub:active{background:#eef8f5}
+  .dlrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .dl{
+    flex:0 1 auto; display:inline-flex; align-items:center; justify-content:center;
+    background:#fff; color:#8a4b16; border:1px solid #f0d9bd; border-radius:999px;
+    padding:8px 12px; font-size:13px; font-weight:800; letter-spacing:-0.3px;
+    text-decoration:none; -webkit-tap-highlight-color:transparent;
+  }
+  .dl:active{background:#fdf3e7}
+  .howto{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6b85}
+  .howto b{color:#0d7a6b}
+  .howto .tip{display:block;color:#8a97ad;margin-top:2px}
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px}
+  .sheet{background:#fff;border:1px solid #e6efee;border-radius:20px;box-shadow:0 12px 34px rgba(13,60,55,.08);padding:30px 24px 34px;margin-top:22px}
+  #article{font-size:16.5px;line-height:1.85;color:#22304a;word-break:keep-all}
+  #article h1{font-size:26px;line-height:1.38;font-weight:900;letter-spacing:-1px;color:#0b1b3a;margin:0 0 22px;padding:0}
+  #article p{margin:0 0 14px}
+  #article figure{margin:22px 0;text-align:center}
+  #article img{width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0b1b3a;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-0.3px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(11,27,58,.3);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:#b45309}
+  @media (max-width:520px){
+    .sheet{padding:22px 16px 26px;border-radius:16px}
+    #article{font-size:16px;line-height:1.8}
+    #article h1{font-size:22px}
+    .btn{font-size:14.5px;padding:13px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tbin">
+    <div class="tbrow">
+      <button class="btn btn-primary" id="btnAll" type="button">📋 전체 복사 (제목+본문+이미지)</button>
+      <button class="btn btn-sub" id="btnBody" type="button">본문만 복사</button>
+      <button class="btn btn-sub" id="btnTitle" type="button">제목만 복사</button>
+    </div>
+    <div class="dlrow"><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-23/p1/card-1.jpg" download="card-1.jpg">카드 1 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-23/p1/card-2.jpg" download="card-2.jpg">카드 2 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-23/p1/card-3.jpg" download="card-3.jpg">카드 3 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-23/p1/card-4.jpg" download="card-4.jpg">카드 4 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-23/p1/card-5.jpg" download="card-5.jpg">카드 5 저장</a></div>
+    <p class="howto">
+      <b>①</b> 버튼을 누르고 → <b>②</b> 네이버 블로그 에디터 본문에서 <b>Ctrl+V</b>
+      <span class="tip">이미지가 안 들어오면 위의 <b>카드 1~5 저장</b> 버튼으로 하나씩 내려받아 직접 올려 주세요.</span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <div id="article">
+<h1>산림복지서비스이용권 10만원 1월 7일 마감</h1>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-23/p1/card-1.jpg" alt="산림복지서비스이용권 10만원 1월 7일 마감 카드뉴스 1" width="1000" height="1000" loading="eager"></figure>
+<p style="margin:0 0 14px;">겨울이 깊어가면서 봄철 숲 여행을 미리 계획하는 분들이 많습니다. 자연휴양림이나 숲체원에서 숙박과 체험 프로그램을 이용할 때 쓸 수 있는 산림복지서비스이용권 신청이 지금 진행 중입니다. 1인당 10만 원짜리 바우처를 주는 제도인데, 신청 마감이 2027년 1월 7일 오후 2시입니다. 대상이 되는 분들은 지금 신청해 두지 않으면 한 해를 그냥 기다려야 하니 조건과 일정을 꼼꼼히 확인해 보시기 바랍니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">1) 산림복지서비스이용권은 어떤 제도인가요</h2>
+<p style="margin:0 0 14px;">한국산림복지진흥원이 산림복지 진흥에 관한 법률에 따라 운영하는 바우처 사업입니다. 경제적으로 어려운 여건 때문에 숲 체험과 산림복지 서비스를 이용하기 어려운 분들을 위해 복권기금에서 마련한 재원으로 1인당 10만 원을 지원합니다. 돈을 현금으로 통장에 넣어 주는 것이 아니라, 등록된 산림복지시설에서 쓸 수 있는 이용권 형태로 발급됩니다. 자연휴양림이나 숲체원, 산림치유원 같은 곳에서 입장료와 프로그램 체험료, 숙박비, 식비 등을 결제할 때 사용할 수 있습니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-23/p1/card-2.jpg" alt="산림복지서비스이용권 10만원 1월 7일 마감 카드뉴스 2" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">2) 누가 신청할 수 있나요</h2>
+<p style="margin:0 0 14px;">산림복지소외자라고 부르는 다섯 계층이 대상입니다. 기초생활수급자, 장애(아동)수당 수급자, 장애인연금 수급자, 차상위계층, 한부모가족이 여기에 해당합니다. 여기에 더해 사회복지시설에서 산림복지소외자와 함께 생활하는 활동지원인력도 기관에 재직 중인 성인이면 예산 범위 안에서 지원받을 수 있습니다. 한 가구 안에 대상자가 여럿이라면 동일 세대 세대주 검증을 거쳐 지원 금액을 합산할 수 있습니다. 신청은 만 14세 이상이면 본인 인증 수단을 준비해 직접 할 수 있습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">3) 2027년에는 상반기와 하반기에 두 번 뽑습니다</h2>
+<p style="margin:0 0 14px;">2027년 전체 발급 규모는 8만 8,000매입니다. 상반기에 6만 1,600명, 전체의 70%를 먼저 뽑고 하반기에 2만 6,400명을 추가로 선정합니다. 상반기 신청은 2026년 12월 8일 오전 10시에 시작해 2027년 1월 7일 오후 2시에 끝납니다. 하반기 신청은 2027년 5월 18일 오전 10시부터 6월 17일 오후 2시까지입니다. 진흥원은 2027년부터 연 1회 선정에서 상반기와 하반기 두 차례 선정으로 방식을 바꿨고, 하반기 일정은 예산 상황에 따라 달라질 수 있습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">4) 선착순이 아니라 추첨입니다</h2>
+<p style="margin:0 0 14px;">이 이용권은 먼저 신청한 사람이 먼저 받는 방식이 아닙니다. 기간 안에 신청한 모든 사람을 대상으로 온라인 무작위 추첨을 합니다. 다만 후순위 선정자라는 구분이 있습니다. 전년도에 선정됐는데 사용금액이 0원인 사람과 최근 2년 연속 선정된 사람이 후순위로 분류됩니다. 후순위라고 해서 신청을 못 하는 것은 아닙니다. 후순위에 해당하지 않는 신청자를 먼저 뽑고, 선정 예정 인원에 미달하면 후순위 순서대로 추가 추첨을 하는 구조입니다. 처음 신청하는 분이라면 기간만 지키면 같은 조건에서 추첨을 받게 됩니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">5) 신청 방법은 세 가지입니다</h2>
+<p style="margin:0 0 14px;">이용권 누리집에서 회원가입을 하고 로그인한 뒤 이용권 신청 메뉴에서 신청하면 됩니다. 컴퓨터로는 개인과 단체 모두 신청할 수 있지만, 휴대폰에서는 개인만 신청할 수 있습니다. 사회복지시설 같은 단체는 반드시 온라인으로 신청해야 합니다. 컴퓨터나 휴대폰 이용이 어렵다면 우편으로도 개인 신청이 가능합니다. 신청서에 신분증 사본을 붙여 대전광역시 중구 중앙로 149 한솔빌딩 10층 산림복지서비스이용권 고객지원센터로 보내면 되고, 우편은 2027년 1월 7일 오후 6시까지 도착한 것만 접수합니다. 연락처가 분명하지 않으면 접수되지 않으니 연락 가능한 번호를 꼭 적어야 합니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">6) 발표와 사용 일정을 확인하세요</h2>
+<p style="margin:0 0 14px;">상반기 선정 발표는 2027년 1월 20일 오후 2시 이후에 이용권 누리집과 개별 문자로 안내합니다. 같은 날 오후 2시부터 2월 19일 오후 6시까지 카드 발급이 진행됩니다. 포인트는 선정 발표 이후 KB카드에서 충전 안내를 받은 때부터 사용할 수 있습니다. 사용 기간은 카드 발급 후부터 2027년 6월 17일까지입니다. 하반기는 7월 1일 오후 2시 이후에 발표하고, 7월 1일부터 7월 30일까지 카드를 발급하며 2027년 11월 12일까지 사용합니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">7) 당첨되면 어디에 쓸 수 있나요</h2>
+<p style="margin:0 0 14px;">산림복지서비스제공자로 등록된 산림복지시설 등에서 산림복지서비스 프로그램 이용과 관련된 비용에 쓸 수 있습니다. 입장료, 프로그램 체험료, 숙박비, 식비 등이 모두 포함됩니다. 어떤 시설에서 쓸 수 있는지는 산림복지서비스이용권 누리집의 사용시설 목록에서 확인할 수 있으니, 가고 싶은 곳이 정해져 있다면 신청 전에 목록부터 살펴보는 것이 좋습니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-23/p1/card-3.jpg" alt="산림복지서비스이용권 10만원 1월 7일 마감 카드뉴스 3" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">8) 미리 알아 둘 주의사항</h2>
+<p style="margin:0 0 14px;">사업 예산 규모보다 110%를 넘겨 발급하면 예산이 소진되어 조기 종료될 수 있습니다. 이 경우 사용 기간이 남아 있어도 잔여 포인트는 쓰지 못하니, 당첨되면 일찍 사용하는 편이 안전합니다. 비대면 서비스와 차량지원은 2027년부터 종료됩니다. 선정된 뒤에는 조사전문기관이 전화나 문자로 설문조사를 진행할 수 있습니다. 우편 신청은 개인만 가능하고, 이용권 합산이나 대리 신청 같은 사유가 있으면 증빙자료를 따로 내야 할 수 있습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">9) 헷갈리기 쉬운 세 가지</h2>
+<p style="margin:0 0 14px;">첫째, 1월 7일 오후 2시는 신청 마감 시간이지 사용 마감일이 아닙니다. 사용은 2027년 6월 17일까지 할 수 있습니다. 둘째, 1인당 10만 원은 현금으로 입금되는 것이 아니라 산림복지시설에서 결제할 수 있는 포인트로 들어옵니다. 셋째, 선착순이 아니므로 첫날부터 서둘러 접속할 필요는 없습니다. 다만 기간을 넘기면 2027년 상반기 기회는 없어집니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-23/p1/card-4.jpg" alt="산림복지서비스이용권 10만원 1월 7일 마감 카드뉴스 4" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">10) 정리하면</h2>
+<p style="margin:0 0 14px;">2027년 상반기 산림복지서비스이용권은 1인당 10만 원이고, 대상은 기초생활수급자, 장애(아동)수당 수급자, 장애인연금 수급자, 차상위계층, 한부모가족 등입니다. 신청은 2027년 1월 7일 오후 2시까지이고 우편은 같은 날 오후 6시 도착분까지 받습니다. 추첨으로 상반기 6만 1,600명을 선정하고, 발표는 1월 20일 오후 2시 이후이며 사용은 6월 17일까지입니다. 궁금한 내용은 고객지원센터 1544-3228로 문의하시면 됩니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-23/p1/card-5.jpg" alt="산림복지서비스이용권 10만원 1월 7일 마감 카드뉴스 5" width="1000" height="1000" loading="eager"></figure>
+<p class="tags" style="margin:26px 0 0;color:#0d7a6b;font-weight:600;line-height:1.9;word-break:keep-all;">#산림복지서비스이용권 #2027산림복지서비스이용권 #산림복지바우처 #산림복지서비스이용권신청 #10만원바우처 #기초생활수급자 #차상위계층 #한부모가족 #자연휴양림 #생활혜택</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var article = document.getElementById('article');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg, warn) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (warn ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = 'toast'; }, 3200);
+  }
+
+  function articleHtml(withTitle) {
+    var clone = article.cloneNode(true);
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('src', img.src);
+      var iw = parseInt(img.getAttribute('width'), 10) || 1000;
+      var ih = parseInt(img.getAttribute('height'), 10) || 1000;
+      var ir = 720 / Math.max(iw, ih);
+      img.setAttribute('width', String(Math.round(iw * ir)));
+      img.setAttribute('height', String(Math.round(ih * ir)));
+      img.removeAttribute('loading');
+    });
+    var h1 = clone.querySelector('h1');
+    if (h1) {
+      if (!withTitle) { h1.remove(); }
+      else { h1.setAttribute('style', 'font-size:26px;font-weight:900;line-height:1.38;margin:0 0 22px;'); }
+    }
+    return clone.innerHTML;
+  }
+
+  function plainText(withTitle) {
+    var clone = article.cloneNode(true);
+    if (!withTitle) {
+      var t = clone.querySelector('h1');
+      if (t) { t.remove(); }
+    }
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.replaceWith(document.createTextNode(''));
+    });
+    return (clone.innerText || clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function fallbackCopy(showCopyHint) {
+    var range = document.createRange();
+    range.selectNodeContents(article);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!showCopyHint) { sel.removeAllRanges(); }
+    return ok;
+  }
+
+  function copyRich(withTitle, okMsg) {
+    var htmlPart = articleHtml(withTitle);
+    var textPart = plainText(withTitle);
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlPart], { type: 'text/html' }),
+          'text/plain': new Blob([textPart], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(false)) { toast(okMsg); }
+          else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+        });
+        return;
+      } catch (e) { }
+    }
+    if (fallbackCopy(false)) { toast(okMsg); }
+    else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+  }
+
+  document.getElementById('btnAll').addEventListener('click', function () {
+    copyRich(true, '복사했어요. 에디터 본문에 그대로 붙여넣으세요.');
+  });
+
+  document.getElementById('btnBody').addEventListener('click', function () {
+    copyRich(false, '본문(이미지 포함)만 복사했어요. 제목은 따로 넣으세요.');
+  });
+
+  document.getElementById('btnTitle').addEventListener('click', function () {
+    var t = (article.querySelector('h1') || {}).innerText || '';
+    t = t.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('제목만 복사했어요.'); })
+        .catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          var ok = false; try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+        });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      var ok = false; try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+    }
+  });
+})();
+</script>
+</body>
+</html>
