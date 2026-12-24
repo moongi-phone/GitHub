@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>복사 전용 · 유류세 인하 1월 31일까지 휘발유 122원</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d7a6b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%EB%B3%B5%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(180deg,#eef8f5 0%,#f8fbfd 45%,#ffffff 100%);
+    color:#17233b; min-height:100vh; -webkit-text-size-adjust:100%; padding:0 0 60px;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    -webkit-user-select:none; -moz-user-select:none; user-select:none;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.94); border-bottom:1px solid #c3e0d9;
+    box-shadow:0 6px 18px rgba(13,60,55,.07); padding:12px 14px;
+  }
+  .tbin{max-width:780px;margin:0 auto}
+  .tbrow{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:0; border-radius:12px; padding:14px 16px; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:800; letter-spacing:-0.4px;
+    -webkit-tap-highlight-color:transparent; transition:transform .06s, background .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:#0d7a6b;color:#fff;box-shadow:0 6px 16px rgba(13,122,107,.24);flex:2 1 250px}
+  .btn-primary:active{background:#0a6356}
+  .btn-sub{background:#fff;color:#0d7a6b;border:1.5px solid #c3e0d9;flex:1 1 100px}
+  .btn-sub:active{background:#eef8f5}
+  .dlrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .dl{
+    flex:0 1 auto; display:inline-flex; align-items:center; justify-content:center;
+    background:#fff; color:#8a4b16; border:1px solid #f0d9bd; border-radius:999px;
+    padding:8px 12px; font-size:13px; font-weight:800; letter-spacing:-0.3px;
+    text-decoration:none; -webkit-tap-highlight-color:transparent;
+  }
+  .dl:active{background:#fdf3e7}
+  .howto{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6b85}
+  .howto b{color:#0d7a6b}
+  .howto .tip{display:block;color:#8a97ad;margin-top:2px}
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px}
+  .sheet{background:#fff;border:1px solid #e6efee;border-radius:20px;box-shadow:0 12px 34px rgba(13,60,55,.08);padding:30px 24px 34px;margin-top:22px}
+  #article{font-size:16.5px;line-height:1.85;color:#22304a;word-break:keep-all}
+  #article h1{font-size:26px;line-height:1.38;font-weight:900;letter-spacing:-1px;color:#0b1b3a;margin:0 0 22px;padding:0}
+  #article p{margin:0 0 14px}
+  #article figure{margin:22px 0;text-align:center}
+  #article img{width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0b1b3a;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-0.3px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(11,27,58,.3);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:#b45309}
+  @media (max-width:520px){
+    .sheet{padding:22px 16px 26px;border-radius:16px}
+    #article{font-size:16px;line-height:1.8}
+    #article h1{font-size:22px}
+    .btn{font-size:14.5px;padding:13px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tbin">
+    <div class="tbrow">
+      <button class="btn btn-primary" id="btnAll" type="button">📋 전체 복사 (제목+본문+이미지)</button>
+      <button class="btn btn-sub" id="btnBody" type="button">본문만 복사</button>
+      <button class="btn btn-sub" id="btnTitle" type="button">제목만 복사</button>
+    </div>
+    <div class="dlrow"><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-24/p2/card-1.jpg" download="card-1.jpg">카드 1 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-24/p2/card-2.jpg" download="card-2.jpg">카드 2 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-24/p2/card-3.jpg" download="card-3.jpg">카드 3 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-24/p2/card-4.jpg" download="card-4.jpg">카드 4 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-24/p2/card-5.jpg" download="card-5.jpg">카드 5 저장</a></div>
+    <p class="howto">
+      <b>①</b> 버튼을 누르고 → <b>②</b> 네이버 블로그 에디터 본문에서 <b>Ctrl+V</b>
+      <span class="tip">이미지가 안 들어오면 위의 <b>카드 1~5 저장</b> 버튼으로 하나씩 내려받아 직접 올려 주세요.</span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <div id="article">
+<h1>유류세 인하 1월 31일까지 휘발유 122원</h1>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-24/p2/card-1.jpg" alt="유류세 인하 1월 31일까지 휘발유 122원 카드뉴스 1" width="1000" height="1000" loading="eager"></figure>
+<p style="margin:0 0 14px;">주유소 가격판을 보면 요즘 기름값이 예전보다 조금 낮게 느껴지실 겁니다. 정부가 수송용 유류세 할인 조치를 내년 1월 31일까지 2개월 더 연장했기 때문입니다. 그런데 이 할인이 언제 끝나는지, 유종별로 얼마가 빠지는지 정확히 아는 분은 의외로 많지 않습니다. 오늘은 유류세 인하가 지금 어떻게 적용되고 있고, 1월 31일 이후에는 어떻게 봐야 하는지 쉽게 정리해 드리겠습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">1) 지금 기름값에 붙어 있는 할인</h2>
+<p style="margin:0 0 14px;">정부는 2026년 11월 11일 비상경제장관회의를 열고 수송용 세금 할인을 2026년 12월 1일부터 2027년 1월 31일까지 두 달 연장하기로 했습니다. 인하율은 그 전과 똑같이 휘발유 15%, 경유 25%, 부탄 25%입니다. 중동전쟁으로 국제유가가 불안한 데다 고유가가 이어지고 있어 서민과 산업계의 유류비 부담을 덜어 주기 위한 결정이었습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">2) 유종별로 리터당 얼마가 빠지나</h2>
+<p style="margin:0 0 14px;">부가가치세 10%를 포함한 기준으로 리터당 할인액은 휘발유 122원, 경유 145원, 부탄 51원입니다. 세율로 보면 휘발유는 820원에서 698원으로, 경유는 581원에서 436원으로, 부탄은 203원에서 152원으로 낮아졌습니다. 경유와 부탄은 할인율이 25%로 더 커서, 같은 양을 넣어도 휘발유보다 빠지는 금액이 큽니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-24/p2/card-2.jpg" alt="유류세 인하 1월 31일까지 휘발유 122원 카드뉴스 2" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">3) 주유할 때 체감 금액</h2>
+<p style="margin:0 0 14px;">한 번에 30리터를 넣는다고 하면 휘발유는 3,660원, 경유는 4,350원, 부탄은 1,530원이 덜 붙는 셈입니다. 50리터를 넣으면 휘발유 6,100원, 경유 7,250원, 부탄 2,550원입니다. 한 달에 두 번 50리터씩 넣는 운전자라면 두 달 동안 휘발유 기준 1만 2,000원가량을 아끼는 셈이니 작지 않은 차이입니다. 물론 이 숫자는 할인분이 판매가격에 모두 반영된다고 가정한 계산이고, 실제 주유소 가격은 공급가와 판매 사정에 따라 다를 수 있습니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-24/p2/card-3.jpg" alt="유류세 인하 1월 31일까지 휘발유 122원 카드뉴스 3" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">4) 언제까지 이어지나</h2>
+<p style="margin:0 0 14px;">지금 확정된 기한은 2027년 1월 31일까지입니다. 2월 이후에도 계속될지는 아직 정해지지 않았습니다. 정부는 그동안 두 달 단위로 연장 여부를 결정해 왔기 때문에, 1월 중순에서 말 사이에 나올 발표를 확인하고 주유 계획을 세우는 것이 안전합니다. 1월 말에 기름을 넣을 예정이라면 연장 발표 시점을 미리 달력에 적어 두면 놓치지 않습니다. &quot;2월 1일부터 무조건 오른다&quot;거나 &quot;이미 연장이 확정됐다&quot;는 말은 지금으로서는 확인되지 않은 이야기입니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">5) 유류세 인하란 무엇인가요</h2>
+<p style="margin:0 0 14px;">기름값에는 여러 세금이 붙습니다. 유류세 인하는 이 가운데 수송용 연료에 붙는 교통·에너지·환경세와 개별소비세 등을 일정 기간 동안 탄력세율로 낮춰 주는 제도입니다. 2021년 11월 처음 시행된 뒤 국제유가와 국내 경제 상황에 따라 할인율을 조금씩 바꾸면서 이어져 왔습니다. 이번에는 인하율을 그대로 두고 기간만 두 달 늘렸습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">6) 왜 2월 이후는 모르는 건가요</h2>
+<p style="margin:0 0 14px;">이 할인은 법에서 정한 세율을 일정 기간 낮추는 한시 조치입니다. 기간이 끝나면 원래 세율로 돌아가는 것이 원칙이고, 다시 연장하려면 정부가 시행령 개정 등의 절차를 거쳐 새로 결정해야 합니다. 그래서 2월 이후의 기름값은 지금 시점에서 확정된 값이 없습니다. 인터넷에 여러 계산이 돌고 있지만, 정부가 공식 발표한 마지막 날짜는 1월 31일입니다. 2월 1일 이후의 세율을 미리 가정해 예산을 짜는 것은 피하는 편이 좋습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">7) 주유소 가격이 바로 내려가지 않는 이유</h2>
+<p style="margin:0 0 14px;">유류세가 낮아져도 주유소마다 가격에 반영되는 시점은 조금씩 다릅니다. 그동안 사서 쌓아 둔 재고가 있고, 공급사와의 계약 조건도 주유소마다 다르기 때문입니다. 그래서 같은 동네라도 가격 차이가 나기도 합니다. 주유 전에 한국석유공사 오피넷 같은 곳에서 가까운 주유소 가격을 비교해 보면 도움이 됩니다. 알뜰주유소나 셀프 주유소를 함께 살펴보면 같은 유종이라도 체감 가격이 꽤 달라집니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-24/p2/card-4.jpg" alt="유류세 인하 1월 31일까지 휘발유 122원 카드뉴스 4" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">8) 운전자가 헷갈리기 쉬운 점</h2>
+<p style="margin:0 0 14px;">가장 흔한 오해는 &quot;할인이 끝나면 내일 당장 기름값이 122원 오른다&quot;는 생각입니다. 세금 부담이 원래대로 돌아가는 것은 맞지만, 국제유가와 주유소 판매 정책에 따라 실제 판매가격이 움직이는 폭과 시점은 달라질 수 있습니다. 또 하나, 이 할인은 별도로 신청하는 것이 아닙니다. 가입이나 등록 절차도 없습니다. 주유할 때 자동으로 적용되는 것이니 따로 서류를 낼 필요가 없습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">9) 1월에 해 둘 일</h2>
+<p style="margin:0 0 14px;">첫째, 지금 내 차가 휘발유인지 경유인지 LPG 부탄인지 확인해 두세요. 유종에 따라 빠지는 금액이 다르기 때문입니다. 둘째, 1월 중순 이후 정부의 연장 여부 발표를 한 번 확인하세요. 셋째, 자주 가는 주유소의 가격을 비교해 두면 같은 할인이라도 더 아낄 수 있습니다. 넷째, 1월 31일이 지나면 기존 세율로 돌아갈 수 있다는 점을 기억해 두고 주유 시기를 정하세요. 가족이나 지인 중 운전하는 분이 있다면 이 날짜를 한 번 알려 주는 것도 좋습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">10) 정리하면</h2>
+<p style="margin:0 0 14px;">유류세 인하는 2027년 1월 31일까지 휘발유 15%, 경유와 부탄 25%로 유지됩니다. 리터당으로는 휘발유 122원, 경유 145원, 부탄 51원이 덜 붙는 셈입니다. 2월 이후 연장 여부는 아직 발표되지 않았으니, 1월 중 정부 발표를 확인하고 주유 계획을 세우시기 바랍니다. 이 제도는 신청 없이 자동으로 적용되니, 확정된 날짜만 정확히 알아 두면 충분합니다. 지금 미리 체크해 두고 1월 말에 다시 한 번 확인하시면 좋겠습니다. 작은 습관 하나가 기름값 부담을 덜어 줍니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-24/p2/card-5.jpg" alt="유류세 인하 1월 31일까지 휘발유 122원 카드뉴스 5" width="1000" height="1000" loading="eager"></figure>
+<p class="tags" style="margin:26px 0 0;color:#0d7a6b;font-weight:600;line-height:1.9;word-break:keep-all;">#유류세인하 #유류세인하연장 #기름값 #휘발유값 #경유값 #유류세 #2027년유류세 #주유팁 #오피넷 #생활경제</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var article = document.getElementById('article');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg, warn) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (warn ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = 'toast'; }, 3200);
+  }
+
+  function articleHtml(withTitle) {
+    var clone = article.cloneNode(true);
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('src', img.src);
+      var iw = parseInt(img.getAttribute('width'), 10) || 1000;
+      var ih = parseInt(img.getAttribute('height'), 10) || 1000;
+      var ir = 720 / Math.max(iw, ih);
+      img.setAttribute('width', String(Math.round(iw * ir)));
+      img.setAttribute('height', String(Math.round(ih * ir)));
+      img.removeAttribute('loading');
+    });
+    var h1 = clone.querySelector('h1');
+    if (h1) {
+      if (!withTitle) { h1.remove(); }
+      else { h1.setAttribute('style', 'font-size:26px;font-weight:900;line-height:1.38;margin:0 0 22px;'); }
+    }
+    return clone.innerHTML;
+  }
+
+  function plainText(withTitle) {
+    var clone = article.cloneNode(true);
+    if (!withTitle) {
+      var t = clone.querySelector('h1');
+      if (t) { t.remove(); }
+    }
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.replaceWith(document.createTextNode(''));
+    });
+    return (clone.innerText || clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function fallbackCopy(showCopyHint) {
+    var range = document.createRange();
+    range.selectNodeContents(article);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!showCopyHint) { sel.removeAllRanges(); }
+    return ok;
+  }
+
+  function copyRich(withTitle, okMsg) {
+    var htmlPart = articleHtml(withTitle);
+    var textPart = plainText(withTitle);
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlPart], { type: 'text/html' }),
+          'text/plain': new Blob([textPart], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(false)) { toast(okMsg); }
+          else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+        });
+        return;
+      } catch (e) { }
+    }
+    if (fallbackCopy(false)) { toast(okMsg); }
+    else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+  }
+
+  document.getElementById('btnAll').addEventListener('click', function () {
+    copyRich(true, '복사했어요. 에디터 본문에 그대로 붙여넣으세요.');
+  });
+
+  document.getElementById('btnBody').addEventListener('click', function () {
+    copyRich(false, '본문(이미지 포함)만 복사했어요. 제목은 따로 넣으세요.');
+  });
+
+  document.getElementById('btnTitle').addEventListener('click', function () {
+    var t = (article.querySelector('h1') || {}).innerText || '';
+    t = t.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('제목만 복사했어요.'); })
+        .catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          var ok = false; try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+        });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      var ok = false; try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+    }
+  });
+})();
+</script>
+</body>
+</html>
