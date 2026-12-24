@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>복사 전용 · 선불폰 번호변경 새 번호로 다시 개통하는 방법</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a56db'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%EB%B3%B5%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(180deg,#eef4ff 0%,#f7fbff 45%,#ffffff 100%);
+    color:#17233b; min-height:100vh; -webkit-text-size-adjust:100%; padding:0 0 60px;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.93); border-bottom:1px solid #e2ebfa;
+    box-shadow:0 6px 18px rgba(23,52,110,.06); padding:12px 14px;
+  }
+  .tbin{max-width:780px;margin:0 auto}
+  .tbrow{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:0; border-radius:12px; padding:14px 16px; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:800; letter-spacing:-0.4px;
+    -webkit-tap-highlight-color:transparent; transition:transform .06s, background .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:#1a56db;color:#fff;box-shadow:0 6px 16px rgba(26,86,219,.26);flex:2 1 250px}
+  .btn-primary:active{background:#1444b0}
+  .btn-sub{background:#fff;color:#1a56db;border:1.5px solid #bcd0f5;flex:1 1 100px}
+  .btn-sub:active{background:#eef4ff}
+  .howto{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6b85}
+  .howto b{color:#1a56db}
+  .howto a{color:#1a56db;font-weight:700;text-decoration:none;border-bottom:1px solid #c7d8f7;margin-right:8px;white-space:nowrap}
+  .howto .tip{display:block;color:#8a97ad;margin-top:2px}
+  .noticeurl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;padding:10px 12px;background:#fffbeb;border:1px solid #f5e3ae;border-radius:12px;font-size:12.5px;color:#6b5a22}
+  .noticeurl .nl{font-weight:800;color:#8a6d1f}
+  .noticeurl code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#fff;border:1px solid #f0e2b6;border-radius:8px;padding:3px 7px;word-break:break-all}
+  .noticeurl .nlbtn{border:0;border-radius:9px;background:#1a56db;color:#fff;font-family:inherit;font-size:12px;font-weight:800;padding:7px 11px;cursor:pointer;text-decoration:none;display:inline-block}
+  .noticeurl .nlbtn.gif{background:#0f766e}
+  .noticeurl .nltip{color:#96824a}
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px}
+  .sheet{background:#fff;border:1px solid #e6eefb;border-radius:20px;box-shadow:0 12px 34px rgba(23,52,110,.09);padding:30px 24px 34px;margin-top:22px}
+  #article{font-size:16.5px;line-height:1.85;color:#22304a;word-break:keep-all}
+  #article h1{font-size:26px;line-height:1.38;font-weight:900;letter-spacing:-1px;color:#0b1b3a;margin:0 0 22px;padding:0}
+  #article p{margin:0 0 14px}
+  #article figure{margin:22px 0;text-align:center}
+  #article img{width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto}
+  #article .q,#article .a{font-size:16px}
+  #article .notice{margin:20px 0 0;padding:16px 18px;background:#f4f8ff;border-left:4px solid #1a56db;border-radius:12px;font-size:15.5px;color:#33456a}
+  #article .notice a{color:#1a56db;font-weight:800;text-decoration:none;border-bottom:1px solid #c7d8f7}
+  #article .tip{margin:18px 0;padding:14px 16px;background:#fff8ec;border-radius:12px;font-size:15.5px;color:#7a5320}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0b1b3a;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-0.3px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(11,27,58,.3);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:#b45309}
+  @media (max-width:520px){
+    .sheet{padding:22px 16px 26px;border-radius:16px}
+    #article{font-size:16px;line-height:1.8}
+    #article h1{font-size:22px}
+    .btn{font-size:14.5px;padding:13px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tbin">
+    <div class="tbrow">
+      <button class="btn btn-primary" id="btnAll" type="button">📋 제목+본문+이미지 전체 복사</button>
+      <button class="btn btn-sub" id="btnBody" type="button">본문만 복사</button>
+      <button class="btn btn-sub" id="btnTitle" type="button">제목만 복사</button>
+    </div>
+    <p class="noticeurl">
+      <span class="nl">대표 공지글</span>
+      <code>https://blog.naver.com/nrc3900/224500864670</code>
+      <button class="nlbtn" id="btnNotice" type="button" data-url="https://blog.naver.com/nrc3900/224500864670">주소 복사</button>
+      <a class="nlbtn gif" href="notice-banner.gif" download="notice-banner.gif">GIF 배너 받기</a>
+      <span class="nltip">배너를 클릭해 링크를 걸 때 이 주소를 붙여 넣으세요.</span>
+    </p>
+    <p class="howto">
+      <b>①</b> 버튼을 누르고 → <b>②</b> 네이버 블로그 에디터 본문에서 <b>Ctrl+V</b>
+      <span class="tip">이미지가 안 들어오면 아래 링크로 카드뉴스를 하나씩 저장해 직접 올려 주세요.
+        <a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-25/p2/card-1.jpg" download>1</a><a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-25/p2/card-2.jpg" download>2</a><a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-25/p2/card-3.jpg" download>3</a><a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-25/p2/card-4.jpg" download>4</a><a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-25/p2/card-5.jpg" download>5</a> <a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-25/p2/notice-banner.jpg" download>배너</a> <a href="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-25/p2/notice-banner.gif" download>배너GIF</a>
+      </span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <div id="article">
+      <h1>선불폰 번호변경 새 번호로 다시 개통하는 방법</h1>
+<p class="sum" style="margin:0 0 16px;font-weight:700;color:#11625a;line-height:1.9;">✔ 선불폰 번호는 다른 번호로 바꾸는 메뉴가 없어 새 번호를 다시 받아야 합니다<br>✔ 번호이동은 회선이 살아 있을 때만 되고 정지번호나 직권해지 번호는 못 옮깁니다<br>✔ 쓰던 기기와 할부금이 남은 폰도 본인 명의라면 그대로 새 번호로 열립니다<br>✔ 쓴 적 없는 유심 한 장과 와이파이 간편인증이 있으면 19시 30분 전까지 당일입니다</p>
+<p style="margin:0 0 14px;">쓰고 있는 선불폰 번호를 바꾸고 싶은데 어디서 바꾸는지 몰라 앱 이곳저곳을 눌러 보다가 포기하는 분이 꽤 있습니다. 번호를 알려 준 사람과 일이 정리됐다거나, 새 직장에 적어 낸 번호가 신경 쓰인다거나 할 때입니다. 선불폰 번호변경은 기존 번호를 수정하는 기능이 아니라, 새 번호로 다시 개통하는 절차라고 생각하시면 쉽습니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-25/p2/card-1.jpg" alt="선불폰 번호변경 카드뉴스 1" width="1000" height="1000" loading="eager"></figure>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-25/p2/notice-banner.jpg" alt="대표 공지글 안내 배너" width="1240" height="620" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">1) 번호는 회선에 붙어 있어 고칠 수 없습니다</h2>
+<p style="margin:0 0 14px;">전화번호는 유심 칩이나 휴대폰 안에 적혀 있는 게 아니라 내 이름으로 만든 회선에 붙어 있습니다. 그래서 앱 메뉴에서 숫자만 바꾸는 기능은 어디에도 없습니다. 번호를 바꾸려면 예전 회선을 정리하고 본인 명의로 새 번호를 신청하는 방법뿐입니다. 기기는 그대로 두고 유심만 새것으로 바꿔 끼우면 됩니다. 대신 예전 번호로 연결해 둔 카카오톡과 은행 인증은 새 번호로 다시 설정하게 됩니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">2) 번호이동과 번호변경은 출발점이 다릅니다</h2>
+<p style="margin:0 0 14px;">번호이동은 지금 번호를 유지한 채 통신사만 바꾸는 것이고, 회선이 살아 있을 때만 됩니다. 요금이 밀려 정지된 번호나 직권해지된 번호는 번호이동 자체가 막혀 있습니다. 반면 번호변경은 예전 번호를 놓아 주고 새 번호를 받는 일입니다. 번호가 정지 상태라도 기기와 본인 명의가 멀쩡하면 새 번호 개통은 가능합니다. 어느 쪽이든 한 번 닫힌 번호는 다시 살아나지 않습니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-25/p2/card-2.jpg" alt="선불폰 번호변경 카드뉴스 2" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">3) 기기는 그대로 쓰셔도 됩니다</h2>
+<p style="margin:0 0 14px;">선불폰 번호변경 때문에 휴대폰을 새로 장만할 필요는 전혀 없습니다. 할부금이 남아 있는 폰, 가족 이름으로 쓰던 폰, 정지된 폰, 직권해지폰 모두 본인 명의면 새 번호로 열립니다. 기기 자체가 거절되는 건 분실이나 도난으로 등록된 폰뿐이니, 중고로 구한 기기는 판매자가 신고했는지 먼저 조회해 보시면 안전합니다. 예전 번호는 다시 쓸 수 없고, 기기 속 사진과 앱은 초기화 없이 그대로 남습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">4) 쓴 적 없는 유심을 한 장 준비합니다</h2>
+<p style="margin:0 0 14px;">새 번호를 받을 때는 기존에 꽂혀 있던 유심을 그대로 다시 쓰지 말고, 손대지 않은 유심 한 장을 마련하세요. 통신망에 따라 파는 곳이 다릅니다. KT망 유심은 KT 바로유심이며 이마트24와 GS25, CU, 세븐일레븐 매대에 놓여 있습니다. LG유플러스망은 모두의 유심 원칩이고 배민B마트, 스토리웨이, 이마트24에서 팝니다. SK망은 SK 간편유심으로 이마트24 한 곳에서만 판매합니다. 유심 봉투를 뜯기 전에 바깥에 적힌 번호를 사진으로 찍어 두시면 입력할 때 편합니다.</p>
+<p class="q" style="margin:10px 0 4px;font-weight:800;color:#1a56db;font-size:17px;"><strong>“지금 번호를 다른 번호로 바꾸는 건 안 되나요?”</strong></p>
+<p style="margin:0 0 14px;">그렇습니다. 번호는 변경하는 대상이 아니고 새로 받는 것입니다. 쓰던 휴대폰에 새 유심을 꽂아 내 명의로 새 번호를 개통하시면 됩니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-25/p2/card-3.jpg" alt="선불폰 번호변경 카드뉴스 3" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">5) 미납이 있는 통신사가 망 선택을 가릅니다</h2>
+<p style="margin:0 0 14px;">새 번호를 어느 망으로 받을지 정하기 전에 내 명의로 요금이 밀린 곳부터 확인하세요. KT에 미납이 있으면 LG유플러스망 또는 SK망, SKT에 미납이 있으면 KT망 또는 LG유플러스망, LG유플러스에 미납이 있으면 KT망 또는 SK망이 열립니다. 두 통신사에 체납이 있다면 남은 한 통신사 망으로 가야 합니다. 연체 없이 번호만 정리됐다면 세 망 어디든 괜찮습니다. 예전 미납을 다 갚지 않아도 새 번호는 받을 수 있으며, 미납과 할부금은 원래 통신사에 그대로 남습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">6) 간편인증이 되지 않으면 매장에서 받습니다</h2>
+<p style="margin:0 0 14px;">집에서 신청하려면 와이파이에 연결된 상태에서 본인 명의 간편인증 하나를 쓸 수 있어야 합니다. 카카오, 토스, 패스(통신사), 페이코, 국민은행, 신한은행, 삼성패스, 네이버 가운데 하나입니다. 신용이 좋지 않거나 채무조정을 받고 있다면 인증이 거절되어 무방문 개통이 되지 않을 수 있습니다. 이런 때는 시간을 두고 재시도하기보다 신분증 원본을 지참해 매장으로 오시는 편이 빠릅니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">7) 개통은 4단계로 진행됩니다</h2>
+<p class="step" style="margin:4px 0 4px 4px;font-weight:600;color:#1b2a4a;">1단계: 휴대폰을 와이파이에 붙이고 신분증과 새 유심 봉투를 꺼내 둡니다.</p>
+<p class="step" style="margin:4px 0 4px 4px;font-weight:600;color:#1b2a4a;">2단계: 정해 둔 망을 누르고 신분증 촬영, 유심 번호, 성함, 연락처를 차례로 넣습니다.</p>
+<p class="step" style="margin:4px 0 4px 4px;font-weight:600;color:#1b2a4a;">3단계: 간편인증으로 본인 확인을 끝내고 원하는 번호 뒷자리와 요금제를 정합니다.</p>
+<p class="step" style="margin:4px 0 4px 4px;font-weight:600;color:#1b2a4a;">4단계: 승인 문자가 오면 유심을 장착해 전원을 다시 켜고 통화, 문자, 데이터를 점검합니다.</p>
+<p style="margin:0 0 14px;">서류 접수는 저녁 7시 30분 전에 끝나야 같은 날 개통이 됩니다. 주말과 공휴일에도 접수하며 마감 시각은 동일합니다. 승인 전에는 유심을 끼우지 말고 봉투는 버리지 마세요.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-25/p2/card-4.jpg" alt="선불폰 번호변경 카드뉴스 4" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">8) 번호를 바꾼 다음 날 해 두면 좋은 것</h2>
+<p style="margin:0 0 14px;">새 번호로 전화가 연결되면 카카오톡, 은행 앱, 카드, 인증서처럼 옛 번호에 묶어 둔 곳을 차례로 새 번호로 바꿔 주세요. 배달 앱이나 쇼핑몰의 본인확인 수단도 새 번호로 고쳐 두면 나중에 번거롭지 않습니다. 선불 요금은 충전일부터 새 이용 기간이 시작되니 다음 충전 날짜를 달력에 표시해 두시면 좋습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">9) 자주 하는 질문 다섯 가지</h2>
+<p style="margin:0 0 14px;">번호만 따로 바꿀 수는 없나요? 번호는 고칠 수 없고 새 번호를 다시 개통해야 합니다. 번호이동으로 해결되나요? 회선이 정상일 때만 번호이동이 되며 정지나 직권해지 번호는 불가합니다. 쓰던 유심을 다시 꽂아도 되나요? 새 번호에는 손대지 않은 유심 한 장이 필요합니다. 오늘 바로 받을 수 있나요? 19시 30분 전에 접수하고 인증이 통과되면 당일 개통됩니다. 인증이 안 되면요? 무방문 개통이 불가하니 신분증을 챙겨 매장으로 오시면 됩니다.</p>
+<p class="tip"><strong>핵심 팁: 선불폰 번호변경은 번호를 수정하는 일이 아니라 새 번호로 다시 개통하는 일입니다. 미납이 없는 통신망을 먼저 정하고 쓴 적 없는 유심을 준비해, 오후 7시 30분 전에 와이파이로 간편인증 접수를 마치세요.</strong></p>
+<p class="contact">전화 상담: 010-2954-1685</p>
+<p class="contact">카카오톡 상담: nkj3900</p>
+<p class="contact">운영 시간: 연중무휴 오전 9시 ~ 오후 8시, 19시 30분 전 접수면 당일 개통</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nrc-copy/2026-12-25/p2/card-5.jpg" alt="선불폰 번호변경 카드뉴스 5" width="1000" height="1000" loading="eager"></figure>
+<p class="contact">공지 안내: 요금제 안내와 비대면 개통 신청은 대표 공지글에 정리해 두었습니다.</p>
+<p class="tags" style="margin:26px 0 0;color:#1a56db;font-weight:600;line-height:1.9;word-break:keep-all;">#선불폰번호변경 #선불폰번호바꾸기 #번호변경 #선불폰 #새번호개통 #본인명의개통 #비대면개통 #선불유심개통 #편의점유심 #앤텔레콤</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var article = document.getElementById('article');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg, warn) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (warn ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = 'toast'; }, 3200);
+  }
+
+  function articleHtml(withTitle) {
+    var clone = article.cloneNode(true);
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('src', img.src);
+      var w0 = parseFloat(img.getAttribute('width')) || 1000;
+      var h0 = parseFloat(img.getAttribute('height')) || 1000;
+      img.setAttribute('width', '720');
+      img.setAttribute('height', String(Math.round(720 * h0 / w0)));
+      img.removeAttribute('loading');
+    });
+    var h1 = clone.querySelector('h1');
+    if (h1) {
+      if (!withTitle) { h1.remove(); }
+      else { h1.setAttribute('style', 'font-size:26px;font-weight:900;line-height:1.38;margin:0 0 22px;'); }
+    }
+    return clone.innerHTML;
+  }
+
+  function plainText(withTitle) {
+    var clone = article.cloneNode(true);
+    if (!withTitle) {
+      var t = clone.querySelector('h1');
+      if (t) { t.remove(); }
+    }
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.replaceWith(document.createTextNode(''));
+    });
+    return (clone.innerText || clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function fallbackCopy(showCopyHint) {
+    var range = document.createRange();
+    range.selectNodeContents(article);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!showCopyHint) { sel.removeAllRanges(); }
+    return ok;
+  }
+
+  function copyRich(withTitle, okMsg) {
+    var htmlPart = articleHtml(withTitle);
+    var textPart = plainText(withTitle);
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlPart], { type: 'text/html' }),
+          'text/plain': new Blob([textPart], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(false)) { toast(okMsg); }
+          else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+        });
+        return;
+      } catch (e) { }
+    }
+    if (fallbackCopy(false)) { toast(okMsg); }
+    else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+  }
+
+  document.getElementById('btnAll').addEventListener('click', function () {
+    copyRich(true, '복사했어요. 에디터 본문에 그대로 붙여넣으세요.');
+  });
+
+  document.getElementById('btnBody').addEventListener('click', function () {
+    copyRich(false, '본문(이미지 포함)만 복사했어요. 제목은 따로 넣으세요.');
+  });
+
+  document.getElementById('btnTitle').addEventListener('click', function () {
+    var t = (article.querySelector('h1') || {}).innerText || '';
+    t = t.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('제목만 복사했어요.'); })
+        .catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+        });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+    }
+  });
+})();
+</script>
+<script>
+document.getElementById('btnNotice').addEventListener('click', function () {
+  var u = this.getAttribute('data-url');
+  var el = document.getElementById('toast');
+  function done() {
+    el.textContent = '공지글 주소를 복사했어요.';
+    el.className = 'toast on';
+    setTimeout(function () { el.className = 'toast'; }, 2600);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(u).then(done).catch(done);
+  } else { done(); }
+});
+</script>
+</body>
+</html>
