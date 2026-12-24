@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>복사 전용 · 세류동선불폰 발신정지 폰 와이파이 본인인증 개통방법</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a56db'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%EB%B3%B5%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(180deg,#eef4ff 0%,#f7fbff 45%,#ffffff 100%);
+    color:#17233b; min-height:100vh; -webkit-text-size-adjust:100%; padding:0 0 60px;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.93); border-bottom:1px solid #e2ebfa;
+    box-shadow:0 6px 18px rgba(23,52,110,.06); padding:12px 14px;
+  }
+  .tbin{max-width:780px;margin:0 auto}
+  .tbrow{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:0; border-radius:12px; padding:14px 16px; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:800; letter-spacing:-0.4px;
+    -webkit-tap-highlight-color:transparent; transition:transform .06s, background .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:#1a56db;color:#fff;box-shadow:0 6px 16px rgba(26,86,219,.26);flex:2 1 250px}
+  .btn-primary:active{background:#1444b0}
+  .btn-sub{background:#fff;color:#1a56db;border:1.5px solid #bcd0f5;flex:1 1 100px}
+  .btn-sub:active{background:#eef4ff}
+  .howto{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6b85}
+  .howto b{color:#1a56db}
+  .howto a{color:#1a56db;font-weight:700;text-decoration:none;border-bottom:1px solid #c7d8f7;margin-right:8px;white-space:nowrap}
+  .howto .tip{display:block;color:#8a97ad;margin-top:2px}
+  .noticeurl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;padding:10px 12px;background:#fffbeb;border:1px solid #f5e3ae;border-radius:12px;font-size:12.5px;color:#6b5a22}
+  .noticeurl .nl{font-weight:800;color:#8a6d1f}
+  .noticeurl code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#fff;border:1px solid #f0e2b6;border-radius:8px;padding:3px 7px;word-break:break-all}
+  .noticeurl .nlbtn{border:0;border-radius:9px;background:#1a56db;color:#fff;font-family:inherit;font-size:12px;font-weight:800;padding:7px 11px;cursor:pointer;text-decoration:none;display:inline-block}
+  .noticeurl .nlbtn.gif{background:#0f766e}
+  .noticeurl .nltip{color:#96824a}
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px}
+  .sheet{background:#fff;border:1px solid #e6eefb;border-radius:20px;box-shadow:0 12px 34px rgba(23,52,110,.09);padding:30px 24px 34px;margin-top:22px}
+  #article{font-size:16.5px;line-height:1.85;color:#22304a;word-break:keep-all}
+  #article h1{font-size:26px;line-height:1.38;font-weight:900;letter-spacing:-1px;color:#0b1b3a;margin:0 0 22px;padding:0}
+  #article p{margin:0 0 14px}
+  #article figure{margin:22px 0;text-align:center}
+  #article img{width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto}
+  #article .q,#article .a{font-size:16px}
+  #article .notice{margin:20px 0 0;padding:16px 18px;background:#f4f8ff;border-left:4px solid #1a56db;border-radius:12px;font-size:15.5px;color:#33456a}
+  #article .notice a{color:#1a56db;font-weight:800;text-decoration:none;border-bottom:1px solid #c7d8f7}
+  #article .tip{margin:18px 0;padding:14px 16px;background:#fff8ec;border-radius:12px;font-size:15.5px;color:#7a5320}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0b1b3a;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-0.3px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(11,27,58,.3);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:#b45309}
+  @media (max-width:520px){
+    .sheet{padding:22px 16px 26px;border-radius:16px}
+    #article{font-size:16px;line-height:1.8}
+    #article h1{font-size:22px}
+    .btn{font-size:14.5px;padding:13px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tbin">
+    <div class="tbrow">
+      <button class="btn btn-primary" id="btnAll" type="button">📋 제목+본문+이미지 전체 복사</button>
+      <button class="btn btn-sub" id="btnBody" type="button">본문만 복사</button>
+      <button class="btn btn-sub" id="btnTitle" type="button">제목만 복사</button>
+    </div>
+    <p class="noticeurl">
+      <span class="nl">대표 공지글</span>
+      <code>https://blog.naver.com/nkj2954/224500879611</code>
+      <button class="nlbtn" id="btnNotice" type="button" data-url="https://blog.naver.com/nkj2954/224500879611">주소 복사</button>
+      <a class="nlbtn gif" href="notice-banner.gif" download="notice-banner.gif">GIF 배너 받기</a>
+      <span class="nltip">배너를 클릭해 링크를 걸 때 이 주소를 붙여 넣으세요.</span>
+    </p>
+    <p class="howto">
+      <b>①</b> 버튼을 누르고 → <b>②</b> 네이버 블로그 에디터 본문에서 <b>Ctrl+V</b>
+      <span class="tip">이미지가 안 들어오면 아래 링크로 카드뉴스를 하나씩 저장해 직접 올려 주세요.
+        <a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-24/p1/card-1.jpg" download>1</a><a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-24/p1/card-2.jpg" download>2</a><a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-24/p1/card-3.jpg" download>3</a><a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-24/p1/card-4.jpg" download>4</a><a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-24/p1/card-5.jpg" download>5</a> <a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-24/p1/notice-banner.jpg" download>배너</a> <a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-24/p1/notice-banner.gif" download>배너GIF</a>
+      </span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <div id="article">
+      <h1>세류동선불폰 발신정지 폰 와이파이 본인인증 개통방법</h1>
+<p class="sum" style="margin:0 0 16px;font-weight:700;color:#11625a;line-height:1.9;">✔ 발신정지로 전화가 끊겨도 지금 쓰는 폰은 그대로 씁니다<br>✔ 예전 번호는 남지 않고 본인 이름의 새 번호가 열립니다<br>✔ 모바일 데이터가 없어도 집 와이파이로 본인확인을 마칩니다<br>✔ 19시 30분 전 접수면 주말과 공휴일에도 그날 개통됩니다</p>
+<p style="margin:0 0 14px;">세류동은 1호선 세류역과 수인분당선 매교역 사이에 자리한 수원 권선구의 오래된 주거 동네입니다. 어느 날 갑자기 전화가 끊기고 발신정지 안내 문자를 받으면, 폰을 새로 사야 하는지 통신사를 옮겨야 하는지부터 막막해집니다. 결론부터 말씀드리면 쓰던 폰은 그대로 두고 본인 이름으로 새 번호를 받으시면 됩니다. 오늘은 세류동선불폰 상담에서 자주 듣는 발신정지 이야기를 바탕으로, 와이파이 본인인증으로 집에서 끝내는 순서를 짚어 드리겠습니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-24/p1/card-1.jpg" alt="세류동선불폰 발신정지 와이파이 본인인증 안내 1" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">1) 정지에도 순서가 있습니다</h2>
+<p style="margin:0 0 14px;">요금이 밀렸다는 문자를 받으면 먼저 내 회선이 어디까지 멈췄는지 보셔야 합니다. 발신정지는 거는 통화가 막힌 상태, 수신정지는 받는 통화까지 끊긴 상태이며, 미납이 더 오래 쌓이면 직권해지로 회선이 정리됩니다. 어느 경우든 멈춘 쪽은 요금을 내는 회선이고, 손에 들고 있는 폰은 아무 문제가 없습니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-24/p1/card-2.jpg" alt="세류동선불폰 발신정지 와이파이 본인인증 안내 2" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">2) 폰은 그대로 두고 번호만 새로</h2>
+<p style="margin:0 0 14px;">정지됐다고 기기까지 못 쓰게 되지 않습니다. 할부금이 아직 남은 폰, 부모님이나 지인 이름으로 산 폰, 직권해지로 회선이 끝난 폰, 이번 발신정지로 막힌 폰까지 모두 본인 이름으로 새 번호를 받아 쓸 수 있습니다. 막히는 건 분실이나 도난 신고가 올라간 기기 하나뿐입니다. 중고로 구하셨다면 판매자에게 신고 여부를 물어보시고, 그 밖의 폰은 사진과 앱을 건드리지 말고 그대로 두세요. 정지된 예전 번호는 어떤 방법으로도 돌아오지 않으니 번호는 새로 받는다고 생각하시면 됩니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-24/p1/notice-banner.jpg" alt="대표 공지글 안내 배너" width="1240" height="620" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">3) 미납이 있는 망은 피해 유심 한 장</h2>
+<p style="margin:0 0 14px;">유심을 고르는 기준은 하나입니다. 내 이름으로 요금이 밀린 통신사만 피하시면 됩니다. KT에 밀린 돈이 있으면 LG망이나 SK망 유심을, LG유플러스에 미납이 있으면 KT망이나 SK망 유심을, SK텔레콤에 밀린 요금이 있으면 KT망이나 LG망 유심을 고르세요. 직권해지로 회선이 끝난 폰이라면 세 망 가운데 원하는 곳으로 정하시면 됩니다. 파는 곳은 망마다 다릅니다. KT망 바로유심은 CU, GS25, 이마트24, 세븐일레븐 네 곳에서 구할 수 있고, LG망 원칩 유심은 이마트24와 스토리웨이, 배민B마트 세 곳, SK망 간편유심은 이마트24에서만 팝니다. 봉투 앞면의 망 이름을 먼저 보시고, 승인 전에는 겉포장을 뜯지 마세요. 입력할 유심 번호는 봉투 안쪽에 있습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">4) 데이터가 끊겨도 와이파이면 됩니다</h2>
+<p style="margin:0 0 14px;">비대면 개통이 좌절되는 지점은 대개 본인확인입니다. 모바일 데이터가 끊긴 폰이라도 집이나 카페, 매장의 와이파이(Wi-Fi)에 붙이면 인증 화면을 띄울 수 있습니다. 간편인증 앱은 네이버, 삼성패스, 신한은행, 국민은행, 페이코, 패스(통신사), 토스, 카카오 여덟 가지 가운데 본인 이름으로 가입된 것 하나면 됩니다. 한 가지가 안 되면 다른 앱으로 바꿔 다시 해 보세요. 여덟 가지 모두 인증되지 않으면 무방문(비대면) 개통은 불가하며, 신분증을 챙겨 매장으로 오셔야 합니다. 신용 상태가 나쁘거나 채무조정 중이신 경우에는 본인인증이 안 될 가능성이 높으니 처음부터 매장 방문을 염두에 두시는 편이 안전합니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-24/p1/card-3.jpg" alt="세류동선불폰 발신정지 와이파이 본인인증 안내 3" width="1000" height="1000" loading="eager"></figure>
+<p class="q" style="margin:8px 0 2px;font-weight:700;color:#1a56db;"><strong>“발신정지 문자가 온 뒤로 데이터가 안 터져서 인증을 못 하겠어요. 집에서 개통될까요?”</strong></p>
+<p style="margin:0 0 14px;">네, 집 와이파이에 이어서 하시면 됩니다. 간편인증으로 본인확인이 되면 무방문 접수가 되고, 인증이 막히면 신분증을 챙겨 매장에서 개통하시면 됩니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">5) 신청은 4단계입니다</h2>
+<p style="margin:0 0 14px;">1단계, 유심과 신분증, 폰을 책상 위에 두고 와이파이를 잡은 상태에서 인증 앱을 미리 켜 둡니다. 2단계, 접수 화면에 통신망을 지정하고 유심 봉투 안쪽에 적힌 번호와 성함, 연락처를 입력합니다. 3단계, 간편인증으로 명의자 본인임을 확인합니다. 4단계, 승인 문자가 도착하면 유심을 장착하고 전원을 몇 번 다시 켜 통화와 문자, 인터넷을 점검합니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">6) 세류동에서도 매장까지 나오지 않으셔도 됩니다</h2>
+<p style="margin:0 0 14px;">세류역, 매교역, 세류동 시장 근처는 물론 권선동이나 장지동, 수원역 쪽에 계셔도 절차는 동일합니다. 영통에 있는 매장까지 굳이 찾아오지 않으셔도 되도록 온라인 접수를 전국에서 받고 있습니다. 세류동선불폰을 찾으시는 분들도 대개 집이나 직장에서 접수를 끝내시고, 본인확인이 안 될 때만 신분증을 들고 매장을 찾으십니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-24/p1/card-4.jpg" alt="세류동선불폰 발신정지 와이파이 본인인증 안내 4" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">7) 접수 마감과 당일 개통</h2>
+<p style="margin:0 0 14px;">개통까지 걸리는 시간은 문의가 몰리는 시간대에 따라 조금씩 달라집니다. 19시 30분 전까지 서류가 들어오면 그날 개통이 되어 저녁 통화도 새 번호로 하실 수 있습니다. 창구는 연중무휴 오전 9시부터 오후 8시까지 이어지므로 주말이나 공휴일에 회선이 멈춰도 같은 절차로 접수하시면 됩니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">8) 개통 뒤에 해 두실 일</h2>
+<p style="margin:0 0 14px;">새 번호가 열리면 기존 번호에 연결해 둔 것부터 차례로 손보시면 됩니다. 금융 앱이나 메신저, 주문 앱에 저장된 연락처를 새 번호로 고치고 친지와 단골에게 바뀐 번호를 알려 주세요. 옛 번호로 받던 인증 문자는 새 번호로 오지 않습니다. 다음 충전일은 달력에 적어 두시면 회선이 끊기기 전에 미리 채울 수 있고, 평소 사용량에 어울리는 요금제는 상담하면서 같이 골라 드립니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-24/p1/card-5.jpg" alt="세류동선불폰 발신정지 와이파이 본인인증 안내 5" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">9) 자주 받는 질문 다섯 가지</h2>
+<p class="a" style="margin:0 0 12px;">발신정지된 폰인데 개통이 되나요. 네, 기기는 그대로 두고 본인 명의 새 번호로 쓰시면 됩니다.</p>
+<p class="a" style="margin:0 0 12px;">예전 번호는 못 살리나요. 정지된 번호는 되살아나지 않습니다.</p>
+<p class="a" style="margin:0 0 12px;">폰을 새로 사야 할까요. 분실이나 도난으로 신고된 기기만 개통이 막히고, 다른 폰은 유심만 갈아 끼우면 됩니다.</p>
+<p class="a" style="margin:0 0 12px;">유심 판매처는 어디인가요. KT 바로유심은 CU, GS25, 이마트24, 세븐일레븐, LG 모두의 유심 원칩은 이마트24, 스토리웨이, 배민B마트, SK 간편유심은 이마트24 단독입니다.</p>
+<p class="a" style="margin:0 0 12px;">세류동 밖에서도 되나요. 네, 전국 어디서나 같은 절차로 접수하실 수 있습니다.</p>
+<p class="tip"><strong>핵심 팁: 발신정지 때문에 쓰던 폰을 버릴 이유는 없습니다. 내 이름으로 밀린 요금이 있는 통신망을 빼고 유심 한 장만 고르신 다음, 와이파이를 켜고 19시 30분 전에 비대면으로 접수해 보세요. 인증이 막히면 신분증을 챙겨 매장으로 오시면 됩니다.</strong></p>
+<p style="margin:0 0 14px;">전화 010-2954-1685, 카카오톡 nkj3900으로 연락 주시면 상담이 됩니다. 연중무휴 오전 9시부터 오후 8시까지 받고 있으며, 세류동선불폰 문의에 맞춰 통신망과 유심을 골라 드립니다. 19시 30분 전에 접수하시면 당일에 개통됩니다. 준비물과 절차는 블로그 공지 글에 한 번 더 정리해 두었습니다. 모르는 점이 있으시면 편하게 물어보세요. 차근차근 알려 드리겠습니다.</p>
+<p class="tags" style="margin:26px 0 0;color:#1a56db;font-weight:600;line-height:1.9;word-break:keep-all;">#세류동선불폰 #수원선불폰 #권선구선불폰 #발신정지 #와이파이본인인증 #본인명의개통 #비대면개통 #새번호개통 #선불유심 #앤텔레콤</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var article = document.getElementById('article');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg, warn) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (warn ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = 'toast'; }, 3200);
+  }
+
+  function articleHtml(withTitle) {
+    var clone = article.cloneNode(true);
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('src', img.src);
+      var w0 = parseFloat(img.getAttribute('width')) || 1000;
+      var h0 = parseFloat(img.getAttribute('height')) || 1000;
+      img.setAttribute('width', '720');
+      img.setAttribute('height', String(Math.round(720 * h0 / w0)));
+      img.removeAttribute('loading');
+    });
+    var h1 = clone.querySelector('h1');
+    if (h1) {
+      if (!withTitle) { h1.remove(); }
+      else { h1.setAttribute('style', 'font-size:26px;font-weight:900;line-height:1.38;margin:0 0 22px;'); }
+    }
+    return clone.innerHTML;
+  }
+
+  function plainText(withTitle) {
+    var clone = article.cloneNode(true);
+    if (!withTitle) {
+      var t = clone.querySelector('h1');
+      if (t) { t.remove(); }
+    }
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.replaceWith(document.createTextNode(''));
+    });
+    return (clone.innerText || clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function fallbackCopy(showCopyHint) {
+    var range = document.createRange();
+    range.selectNodeContents(article);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!showCopyHint) { sel.removeAllRanges(); }
+    return ok;
+  }
+
+  function copyRich(withTitle, okMsg) {
+    var htmlPart = articleHtml(withTitle);
+    var textPart = plainText(withTitle);
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlPart], { type: 'text/html' }),
+          'text/plain': new Blob([textPart], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(false)) { toast(okMsg); }
+          else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+        });
+        return;
+      } catch (e) { }
+    }
+    if (fallbackCopy(false)) { toast(okMsg); }
+    else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+  }
+
+  document.getElementById('btnAll').addEventListener('click', function () {
+    copyRich(true, '복사했어요. 에디터 본문에 그대로 붙여넣으세요.');
+  });
+
+  document.getElementById('btnBody').addEventListener('click', function () {
+    copyRich(false, '본문(이미지 포함)만 복사했어요. 제목은 따로 넣으세요.');
+  });
+
+  document.getElementById('btnTitle').addEventListener('click', function () {
+    var t = (article.querySelector('h1') || {}).innerText || '';
+    t = t.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('제목만 복사했어요.'); })
+        .catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+        });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+    }
+  });
+})();
+</script>
+<script>
+document.getElementById('btnNotice').addEventListener('click', function () {
+  var u = this.getAttribute('data-url');
+  var el = document.getElementById('toast');
+  function done() {
+    el.textContent = '공지글 주소를 복사했어요.';
+    el.className = 'toast on';
+    setTimeout(function () { el.className = 'toast'; }, 2600);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(u).then(done).catch(done);
+  } else { done(); }
+});
+</script>
+</body>
+</html>
