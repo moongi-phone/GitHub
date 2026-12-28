@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>복사 전용 · 2027 기준중위소득 6.7% 생계급여 인상</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d7a6b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%EB%B3%B5%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(180deg,#eef8f5 0%,#f8fbfd 45%,#ffffff 100%);
+    color:#17233b; min-height:100vh; -webkit-text-size-adjust:100%; padding:0 0 60px;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    -webkit-user-select:none; -moz-user-select:none; user-select:none;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.94); border-bottom:1px solid #c3e0d9;
+    box-shadow:0 6px 18px rgba(13,60,55,.07); padding:12px 14px;
+  }
+  .tbin{max-width:780px;margin:0 auto}
+  .tbrow{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:0; border-radius:12px; padding:14px 16px; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:800; letter-spacing:-0.4px;
+    -webkit-tap-highlight-color:transparent; transition:transform .06s, background .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:#0d7a6b;color:#fff;box-shadow:0 6px 16px rgba(13,122,107,.24);flex:2 1 250px}
+  .btn-primary:active{background:#0a6356}
+  .btn-sub{background:#fff;color:#0d7a6b;border:1.5px solid #c3e0d9;flex:1 1 100px}
+  .btn-sub:active{background:#eef8f5}
+  .dlrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .dl{
+    flex:0 1 auto; display:inline-flex; align-items:center; justify-content:center;
+    background:#fff; color:#8a4b16; border:1px solid #f0d9bd; border-radius:999px;
+    padding:8px 12px; font-size:13px; font-weight:800; letter-spacing:-0.3px;
+    text-decoration:none; -webkit-tap-highlight-color:transparent;
+  }
+  .dl:active{background:#fdf3e7}
+  .howto{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6b85}
+  .howto b{color:#0d7a6b}
+  .howto .tip{display:block;color:#8a97ad;margin-top:2px}
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px}
+  .sheet{background:#fff;border:1px solid #e6efee;border-radius:20px;box-shadow:0 12px 34px rgba(13,60,55,.08);padding:30px 24px 34px;margin-top:22px}
+  #article{font-size:16.5px;line-height:1.85;color:#22304a;word-break:keep-all}
+  #article h1{font-size:26px;line-height:1.38;font-weight:900;letter-spacing:-1px;color:#0b1b3a;margin:0 0 22px;padding:0}
+  #article p{margin:0 0 14px}
+  #article figure{margin:22px 0;text-align:center}
+  #article img{width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0b1b3a;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-0.3px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(11,27,58,.3);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:#b45309}
+  @media (max-width:520px){
+    .sheet{padding:22px 16px 26px;border-radius:16px}
+    #article{font-size:16px;line-height:1.8}
+    #article h1{font-size:22px}
+    .btn{font-size:14.5px;padding:13px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tbin">
+    <div class="tbrow">
+      <button class="btn btn-primary" id="btnAll" type="button">📋 전체 복사 (제목+본문+이미지)</button>
+      <button class="btn btn-sub" id="btnBody" type="button">본문만 복사</button>
+      <button class="btn btn-sub" id="btnTitle" type="button">제목만 복사</button>
+    </div>
+    <div class="dlrow"><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-28/p1/card-1.jpg" download="card-1.jpg">카드 1 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-28/p1/card-2.jpg" download="card-2.jpg">카드 2 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-28/p1/card-3.jpg" download="card-3.jpg">카드 3 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-28/p1/card-4.jpg" download="card-4.jpg">카드 4 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-28/p1/card-5.jpg" download="card-5.jpg">카드 5 저장</a></div>
+    <p class="howto">
+      <b>①</b> 버튼을 누르고 → <b>②</b> 네이버 블로그 에디터 본문에서 <b>Ctrl+V</b>
+      <span class="tip">이미지가 안 들어오면 위의 <b>카드 1~5 저장</b> 버튼으로 하나씩 내려받아 직접 올려 주세요.</span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <div id="article">
+<h1>2027 기준중위소득 6.7% 생계급여 인상</h1>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-28/p1/card-1.jpg" alt="2027 기준중위소득 6.7% 생계급여 인상 카드뉴스 1" width="1000" height="1000" loading="eager"></figure>
+<p style="margin:0 0 14px;">내년 1월부터 기초생활보장의 문턱을 정하는 기준 중위소득이 큰 폭으로 올라갑니다. 보건복지부는 7월 28일 제80차 중앙생활보장위원회를 열어 2027 기준중위소득을 올해보다 6.70% 높이기로 의결했습니다. 기준 중위소득이 도입된 2015년 이후 가장 큰 인상 폭입니다. 보건복지부고시 제2026-157호로 확정됐고 2027년 1월 1일부터 시행됩니다. 오늘은 이 기준이 내 생활에 어떻게 닿는지, 가구원 수별 금액과 달라지는 급여, 신청 방법까지 차근차근 짚어 보겠습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">1) 4인 가구가 매달 받는 기준선은 얼마인가요</h2>
+<p style="margin:0 0 14px;">2027 기준중위소득은 4인 가구 기준으로 한 달 692만 9,885원입니다. 올해 649만 4,738원에서 43만 5,147원 오른 금액입니다. 가구원 수별로는 1인 가구 273만 6,042원, 2인 가구 448만 645원, 3인 가구 571만 8,091원, 5인 가구 806만 3,019원, 6인 가구 912만 9,201원, 7인 가구 1,015만 2,665원입니다. 8인 이상 가구는 7인 가구 금액에 6인과 7인의 차이를 (가구원 수에서 7을 뺀 만큼) 더해 계산합니다. 기준 중위소득은 국민 가구 소득을 낮은 순서로 줄 세웠을 때 딱 한가운데에 오는 가구의 소득입니다. 최저 생계비처럼 보이지만 실제로는 복지사업에서 어디까지를 대상으로 볼 것인가를 정하는 공통의 자입니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">2) 생계급여 최대액은 1인 87만 5,533원입니다</h2>
+<p style="margin:0 0 14px;">생계급여는 기준 중위소득의 32%를 선정기준으로 삼습니다. 그래서 2027 기준중위소득이 오르면 생계급여로 받을 수 있는 최대 금액도 함께 올라갑니다. 1인 가구는 월 87만 5,533원으로 올해 82만 556원보다 5만 4,977원 늘어납니다. 4인 가구는 월 221만 7,563원으로 올해 207만 8,316원에서 13만 9,247원 오릅니다. 이 숫자는 가구에 소득이 전혀 없을 때 받는 최대 금액이고, 실제로는 소득인정액을 빼고 지급합니다. 예를 들어 1인 가구의 소득인정액이 월 30만 원이면 87만 5,533원에서 30만 원을 뺀 금액이 생계급여가 됩니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-28/p1/card-2.jpg" alt="2027 기준중위소득 6.7% 생계급여 인상 카드뉴스 2" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">3) 생계급여 밖에 의료, 주거, 교육급여도 있습니다</h2>
+<p style="margin:0 0 14px;">기초생활보장 급여는 네 가지로 나뉩니다. 생계급여는 기준 중위소득의 32% 이하, 의료급여는 40% 이하, 주거급여는 48% 이하, 교육급여는 50% 이하가 각각의 선정기준입니다. 다시 말해 같은 4인 가구라도 소득인정액이 692만 9,885원의 40% 이하면 의료급여를, 48% 이하면 주거급여를, 50% 이하면 교육급여를 받을 수 있습니다. 내년에는 주거급여 임차 가구의 기준임대료가 급지와 가구원 수에 따라 1만 2,000원에서 5만 원까지 오르고, 교육급여 교육활동지원비는 올해보다 평균 4.7% 인상됩니다. 현금만 받는 생계급여와 달리 병원비, 월세, 교재비처럼 꼭 나가는 지출을 직접 덜어 주는 급여라 해당된다면 꼭 확인해 보시는 것이 좋습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">4) 소득인정액이 기준보다 조금 넘으면 끝일까요</h2>
+<p style="margin:0 0 14px;">기준 중위소득을 볼 때 많이 헷갈리는 부분이 소득입니다. 신청할 때 보는 것은 통장에 찍힌 월급 그대로가 아니라 소득과 재산을 일정한 방식으로 환산한 소득인정액입니다. 월급이 조금 있어도 재산이나 가족 구성에 따라 소득인정액이 달라질 수 있습니다. 또 내년 기준 중위소득이 6.7% 오르면서 문턱 자체가 높아지면서, 올해는 소득인정액이 기준을 살짝 넘어 탈락했던 가구가 내년에는 대상이 되는 경우가 생깁니다. 반대로 월급이 크게 오른 경우에는 여전히 넘을 수 있으니, 내 소득인정액이 기준 중위소득의 몇 퍼센트인지부터 확인해 보셔야 합니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">5) 기준이 오르면 80개 사업의 문턱도 함께 움직입니다</h2>
+<p style="margin:0 0 14px;">기준 중위소득은 기초생활보장 급여에만 쓰이지 않습니다. 15개 중앙부처의 80개 복지사업이 이 기준을 선정 기준으로 삼고 있습니다. 차상위계층 확인 기준인 기준 중위소득 50%, 한부모가족 지원, 청소년과 청년 대상 지원사업, 각종 바우처와 요금 감면까지 넓게 연결돼 있습니다. 그래서 2027 기준중위소득 6.7% 인상의 효과는 생계급여를 받는 분들에게만 머물지 않습니다. 내가 받을 수 있는 다른 혜택이 있는지 복지로나 정부24의 맞춤형 급여 안내를 한 번 열어 보면 놓친 것을 찾을 수 있습니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-28/p1/card-3.jpg" alt="2027 기준중위소득 6.7% 생계급여 인상 카드뉴스 3" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">6) 언제부터 바뀌나요</h2>
+<p style="margin:0 0 14px;">새 기준은 2027년 1월 1일부터 적용됩니다. 1월 달부터 새 기준으로 급여를 받게 되므로, 탈락했거나 새로 해당될 것 같으면 연말이나 연초에 미리 상담해 보는 것이 안전합니다. 기초생활보장 급여는 신청한 달부터 지급되기 때문에 소급해서 거슬러 받는 것은 아닙니다. 아직 신청하지 않았다면 주민등록상 주소지의 읍, 면, 동 행정복지센터를 찾아 상담을 받아 보시기 바랍니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">7) 신청은 어디서 하나요</h2>
+<p style="margin:0 0 14px;">오프라인으로는 주민등록상 주소지의 행정복지센터에 방문해 신청합니다. 온라인으로는 복지로 홈페이지나 모바일 앱에서도 신청할 수 있습니다. 신분증, 소득과 재산을 확인할 수 있는 서류, 금융정보 제공 동의서 등이 필요하고, 가족이 대신 신청할 때는 위임장과 신분증을 챙겨야 합니다. 부모나 자녀가 대리로 신청하는 경우가 많으니 방문 전에 행정복지센터나 보건복지상담센터 129번에 필요한 서류를 먼저 확인해 두면 헛걸음을 줄일 수 있습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">8) 직장을 다니면 생계급여는 못 받나요</h2>
+<p style="margin:0 0 14px;">직장에 다니고 있어도 소득인정액이 기준 이하라면 받을 수 있습니다. 다만 생계급여는 근로소득이 일정 수준 이상 올라가면 줄어들 수 있습니다. 소득이 늘면 급여가 줄어드는 구조 때문에 일을 시작하면 오히려 손해가 아닌지 걱정하시는 분들이 많습니다. 그럴 때는 생계급여와 함께 근로장려금, 자녀장려금, 긴급복지지원 같은 제도를 같이 확인해 보면 도움이 됩니다. 급여 종류마다 보는 기준과 계산 방식이 다르기 때문에 하나만 보고 포기하지 않는 것이 중요합니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-28/p1/card-4.jpg" alt="2027 기준중위소득 6.7% 생계급여 인상 카드뉴스 4" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">9) 자주 묻는 질문</h2>
+<p style="margin:0 0 14px;">기준 중위소득이 오르면 내 월급도 오르는 것은 아닙니다. 이 기준은 복지 대상 여부를 가르는 선일 뿐입니다. 또 4인 가구 기준 금액이 모든 가구에 똑같이 적용되는 것도 아닙니다. 가구원 수와 소득인정액, 재산, 부양 상황에 따라 실제 받는 금액이 달라집니다. 내년 기준 중위소득은 1인부터 7인 가구까지 고시에 표로 정해져 있고, 8인 이상은 7인과 6인의 차이를 이용해 계산하도록 되어 있습니다. 정확한 금액은 보건복지부 고시 원문이나 복지로에서 확인할 수 있습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">10) 정리해 드립니다</h2>
+<p style="margin:0 0 14px;">2027 기준중위소득 6.7% 인상은 내년 1월부터 기초생활보장 급여의 문턱이 높아진다는 뜻입니다. 4인 가구 기준 692만 9,885원, 1인 가구 기준 273만 6,042원이며, 생계급여 최대 금액은 1인 87만 5,533원, 4인 221만 7,563원입니다. 해당될 것 같다면 지금 사용 중인 복지로나 정부24에서 내 소득인정액을 확인해 보고, 궁금한 점은 보건복지상담센터 129번으로 문의해 보시기 바랍니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-28/p1/card-5.jpg" alt="2027 기준중위소득 6.7% 생계급여 인상 카드뉴스 5" width="1000" height="1000" loading="eager"></figure>
+<p class="tags" style="margin:26px 0 0;color:#0d7a6b;font-weight:600;line-height:1.9;word-break:keep-all;">#2027기준중위소득 #기준중위소득 #생계급여 #기초생활보장 #의료급여 #주거급여 #교육급여 #복지로 #보건복지부 #2027년달라지는것</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var article = document.getElementById('article');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg, warn) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (warn ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = 'toast'; }, 3200);
+  }
+
+  function articleHtml(withTitle) {
+    var clone = article.cloneNode(true);
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('src', img.src);
+      var iw = parseInt(img.getAttribute('width'), 10) || 1000;
+      var ih = parseInt(img.getAttribute('height'), 10) || 1000;
+      var ir = 720 / Math.max(iw, ih);
+      img.setAttribute('width', String(Math.round(iw * ir)));
+      img.setAttribute('height', String(Math.round(ih * ir)));
+      img.removeAttribute('loading');
+    });
+    var h1 = clone.querySelector('h1');
+    if (h1) {
+      if (!withTitle) { h1.remove(); }
+      else { h1.setAttribute('style', 'font-size:26px;font-weight:900;line-height:1.38;margin:0 0 22px;'); }
+    }
+    return clone.innerHTML;
+  }
+
+  function plainText(withTitle) {
+    var clone = article.cloneNode(true);
+    if (!withTitle) {
+      var t = clone.querySelector('h1');
+      if (t) { t.remove(); }
+    }
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.replaceWith(document.createTextNode(''));
+    });
+    return (clone.innerText || clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function fallbackCopy(showCopyHint) {
+    var range = document.createRange();
+    range.selectNodeContents(article);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!showCopyHint) { sel.removeAllRanges(); }
+    return ok;
+  }
+
+  function copyRich(withTitle, okMsg) {
+    var htmlPart = articleHtml(withTitle);
+    var textPart = plainText(withTitle);
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlPart], { type: 'text/html' }),
+          'text/plain': new Blob([textPart], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(false)) { toast(okMsg); }
+          else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+        });
+        return;
+      } catch (e) { }
+    }
+    if (fallbackCopy(false)) { toast(okMsg); }
+    else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+  }
+
+  document.getElementById('btnAll').addEventListener('click', function () {
+    copyRich(true, '복사했어요. 에디터 본문에 그대로 붙여넣으세요.');
+  });
+
+  document.getElementById('btnBody').addEventListener('click', function () {
+    copyRich(false, '본문(이미지 포함)만 복사했어요. 제목은 따로 넣으세요.');
+  });
+
+  document.getElementById('btnTitle').addEventListener('click', function () {
+    var t = (article.querySelector('h1') || {}).innerText || '';
+    t = t.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('제목만 복사했어요.'); })
+        .catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          var ok = false; try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+        });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      var ok = false; try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+    }
+  });
+})();
+</script>
+</body>
+</html>
