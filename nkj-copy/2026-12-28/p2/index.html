@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>복사 전용 · 선불폰 본인인증 안될때 원인과 매장 방문 개통방법</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a56db'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%EB%B3%B5%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(180deg,#eef4ff 0%,#f7fbff 45%,#ffffff 100%);
+    color:#17233b; min-height:100vh; -webkit-text-size-adjust:100%; padding:0 0 60px;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.93); border-bottom:1px solid #e2ebfa;
+    box-shadow:0 6px 18px rgba(23,52,110,.06); padding:12px 14px;
+  }
+  .tbin{max-width:780px;margin:0 auto}
+  .tbrow{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:0; border-radius:12px; padding:14px 16px; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:800; letter-spacing:-0.4px;
+    -webkit-tap-highlight-color:transparent; transition:transform .06s, background .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:#1a56db;color:#fff;box-shadow:0 6px 16px rgba(26,86,219,.26);flex:2 1 250px}
+  .btn-primary:active{background:#1444b0}
+  .btn-sub{background:#fff;color:#1a56db;border:1.5px solid #bcd0f5;flex:1 1 100px}
+  .btn-sub:active{background:#eef4ff}
+  .howto{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6b85}
+  .howto b{color:#1a56db}
+  .howto a{color:#1a56db;font-weight:700;text-decoration:none;border-bottom:1px solid #c7d8f7;margin-right:8px;white-space:nowrap}
+  .howto .tip{display:block;color:#8a97ad;margin-top:2px}
+  .noticeurl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;padding:10px 12px;background:#fffbeb;border:1px solid #f5e3ae;border-radius:12px;font-size:12.5px;color:#6b5a22}
+  .noticeurl .nl{font-weight:800;color:#8a6d1f}
+  .noticeurl code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#fff;border:1px solid #f0e2b6;border-radius:8px;padding:3px 7px;word-break:break-all}
+  .noticeurl .nlbtn{border:0;border-radius:9px;background:#1a56db;color:#fff;font-family:inherit;font-size:12px;font-weight:800;padding:7px 11px;cursor:pointer;text-decoration:none;display:inline-block}
+  .noticeurl .nlbtn.gif{background:#0f766e}
+  .noticeurl .nltip{color:#96824a}
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px}
+  .sheet{background:#fff;border:1px solid #e6eefb;border-radius:20px;box-shadow:0 12px 34px rgba(23,52,110,.09);padding:30px 24px 34px;margin-top:22px}
+  #article{font-size:16.5px;line-height:1.85;color:#22304a;word-break:keep-all}
+  #article h1{font-size:26px;line-height:1.38;font-weight:900;letter-spacing:-1px;color:#0b1b3a;margin:0 0 22px;padding:0}
+  #article p{margin:0 0 14px}
+  #article figure{margin:22px 0;text-align:center}
+  #article img{width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto}
+  #article .q,#article .a{font-size:16px}
+  #article .notice{margin:20px 0 0;padding:16px 18px;background:#f4f8ff;border-left:4px solid #1a56db;border-radius:12px;font-size:15.5px;color:#33456a}
+  #article .notice a{color:#1a56db;font-weight:800;text-decoration:none;border-bottom:1px solid #c7d8f7}
+  #article .tip{margin:18px 0;padding:14px 16px;background:#fff8ec;border-radius:12px;font-size:15.5px;color:#7a5320}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0b1b3a;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-0.3px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(11,27,58,.3);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:#b45309}
+  @media (max-width:520px){
+    .sheet{padding:22px 16px 26px;border-radius:16px}
+    #article{font-size:16px;line-height:1.8}
+    #article h1{font-size:22px}
+    .btn{font-size:14.5px;padding:13px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tbin">
+    <div class="tbrow">
+      <button class="btn btn-primary" id="btnAll" type="button">📋 제목+본문+이미지 전체 복사</button>
+      <button class="btn btn-sub" id="btnBody" type="button">본문만 복사</button>
+      <button class="btn btn-sub" id="btnTitle" type="button">제목만 복사</button>
+    </div>
+    <p class="noticeurl">
+      <span class="nl">대표 공지글</span>
+      <code>https://blog.naver.com/nkj2954/224500879611</code>
+      <button class="nlbtn" id="btnNotice" type="button" data-url="https://blog.naver.com/nkj2954/224500879611">주소 복사</button>
+      <a class="nlbtn gif" href="notice-banner.gif" download="notice-banner.gif">GIF 배너 받기</a>
+      <span class="nltip">배너를 클릭해 링크를 걸 때 이 주소를 붙여 넣으세요.</span>
+    </p>
+    <p class="howto">
+      <b>①</b> 버튼을 누르고 → <b>②</b> 네이버 블로그 에디터 본문에서 <b>Ctrl+V</b>
+      <span class="tip">이미지가 안 들어오면 아래 링크로 카드뉴스를 하나씩 저장해 직접 올려 주세요.
+        <a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-28/p2/card-1.jpg" download>1</a><a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-28/p2/card-2.jpg" download>2</a><a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-28/p2/card-3.jpg" download>3</a><a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-28/p2/card-4.jpg" download>4</a><a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-28/p2/card-5.jpg" download>5</a> <a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-28/p2/notice-banner.jpg" download>배너</a> <a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-28/p2/notice-banner.gif" download>배너GIF</a>
+      </span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <div id="article">
+      <h1>선불폰 본인인증 안될때 원인과 매장 방문 개통방법</h1>
+<p class="sum" style="margin:0 0 16px;font-weight:700;color:#11625a;line-height:1.9;">✔ 선불폰은 본인인증을 통과해야 무방문 비대면 개통이 진행됩니다<br>✔ 데이터가 끊긴 폰도 와이파이에 연결하면 인증 화면이 열립니다<br>✔ 네이버, 삼성패스, 신한은행, 국민은행, 페이코, 패스(통신사), 토스, 카카오 중 하나면 됩니다<br>✔ 여덟 가지 모두 막히면 신분증을 챙겨 매장에서만 개통됩니다</p>
+<p style="margin:0 0 14px;">인증 문자가 왔는데 앱 등록에서 멈추거나, 대신 인증하겠다고 누른 화면이 계속 돌기만 하면 할 일이 멈춥니다. 본인확인만 넘기면 집에서 끝날 일인데 여기서 걸리면 하루가 밀립니다. 오늘은 선불폰 본인인증 안될때 먼저 확인할 것과, 끝내 막혔을 때 매장에서 해결하는 방법을 순서대로 알려 드리겠습니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-28/p2/card-1.jpg" alt="선불폰 본인인증 안될때 개통 안내 1" width="1000" height="1000" loading="eager"></figure>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-28/p2/notice-banner.jpg" alt="대표 공지글 안내 배너" width="1240" height="620" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">1) 인증이 안 되면 비대면도 멈춥니다</h2>
+<p style="margin:0 0 14px;">선불폰을 온라인으로 열려면 신청자가 명의자 본인인지 확인하는 단계를 반드시 거칩니다. 그래서 본인인증이 통과되지 않으면 매장에 가지 않고 하는 무방문(비대면) 개통은 할 수 없습니다. 남은 방법은 신분증을 들고 매장을 찾는 것뿐입니다. 특히 신용 상태가 좋지 않거나 채무조정 중인 분은 인증 단계에서 걸릴 가능성이 크므로, 집에서 여러 번 다시 눌러 보기보다 처음부터 방문을 생각해 두시는 편이 시간을 아낍니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">2) 먼저 와이파이를 확인하세요</h2>
+<p style="margin:0 0 14px;">인증 화면 자체가 열리지 않는다면 연결부터 살펴야 합니다. 요금이 밀려 정지된 폰은 데이터가 끊겨 있어 인증 앱이 서버에 닿지 못합니다. 집 공유기나 카페, 편의점의 와이파이(Wi-Fi)에 붙이면 화면이 제대로 뜹니다. 목록에는 보이는데 연결이 안 되면 비밀번호를 다시 넣고, 연결 후에는 페이지를 새로 고쳐 한 번 더 시도해 보세요.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-28/p2/card-3.jpg" alt="선불폰 본인인증 안될때 개통 안내 3" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">3) 간편인증 여덟 가지를 바꿔 보세요</h2>
+<p style="margin:0 0 14px;">본인 이름으로 가입해 둔 인증 앱은 의외로 많습니다. 네이버, 삼성패스, 신한은행, 국민은행, 페이코, 패스(통신사), 토스, 카카오 가운데 하나만 있어도 확인이 됩니다. 평소 쓰는 앱이 막히면 다른 것으로 바꿔 보세요. 토스에서 걸렸다면 카카오나 네이버로, 은행 앱에서 걸렸다면 패스나 페이코로 넘어가면 대개 한 번은 통과됩니다. 가족 이름으로 가입된 앱은 이 단계에서 걸러지니 반드시 본인 명의 앱을 고르세요.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-28/p2/card-2.jpg" alt="선불폰 본인인증 안될때 개통 안내 2" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">4) 그래도 안 되면 점검할 순서</h2>
+<p style="margin:0 0 14px;">첫째, 인증 앱을 최신 버전으로 올리고 다시 로그인해 보세요. 오래된 버전은 화면이 멈추는 일이 있습니다. 둘째, 인증서 유효기간이 지나지 않았는지 보고 만료됐다면 재발급을 받으세요. 셋째, 폰의 날짜와 시간이 실제와 어긋나 있으면 인증이 실패하니 자동 설정으로 맞춰 두세요. 넷째, 폰을 껐다 켠 뒤 같은 방법을 한 번 더 시도해 보세요. 여기까지 해도 안 되면 더 붙잡지 마시고 매장으로 오시는 편이 빠릅니다.</p>
+<p class="q" style="margin:8px 0 2px;font-weight:700;color:#1a56db;"><strong>“문자 인증은 되는데 앱 등록만 안 되면 선불폰 개통을 못 하나요?”</strong></p>
+<p style="margin:0 0 14px;">그 상태로는 직접 하는 비대면 접수가 어렵습니다. 신분증을 챙겨 매장에 오시면 직원이 본인 확인을 도와드리고 그날 바로 새 번호로 열어 드립니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">5) 매장에 오시면 이렇게 해결됩니다</h2>
+<p style="margin:0 0 14px;">인증이 끝내 막혀 방문하시는 경우라면 신분증과 폰, 그리고 아직 뜯지 않은 유심을 챙겨 오세요. 유심을 아직 구하지 않으셨다면 매장에서 통신망을 정한 다음 안내받아 마련하셔도 됩니다. 오시기 전에 전화로 시간을 알려 주시면 기다림 없이 접수됩니다. 연중무휴 09:00~20:00 문을 열고 있으며 19:30 전에 접수하시면 그날 안에 개통됩니다. 개통 뒤 첫 충전과 새 번호 인증 앱 등록도 그 자리에서 함께 봐 드립니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-28/p2/card-4.jpg" alt="선불폰 본인인증 안될때 개통 안내 4" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">6) 폰과 번호는 어떻게 되나요</h2>
+<p style="margin:0 0 14px;">인증이 안 된다고 폰까지 못 쓰는 것은 아닙니다. 할부금이 남은 폰, 가족 명의로 개통했던 폰, 요금이 밀려 정지된 폰, 직권해지로 회선이 끝난 폰 모두 본인 명의로 새 번호를 받아 그대로 쓸 수 있습니다. 막히는 기기는 분실이나 도난 신고가 올라간 폰뿐입니다. 다만 정지되거나 직권해지된 예전 번호는 다시 쓸 수 없고 번호이동도 되지 않으니 새 번호로 여신다고 생각하시면 됩니다. 폰 안의 사진과 연락처는 건드리지 않아도 그대로 남습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">7) 유심은 망마다 파는 곳이 다릅니다</h2>
+<p style="margin:0 0 14px;">어느 통신망으로 열지 정하셨다면 그 망에 맞는 유심 한 장만 준비하세요. LG망 모두의 유심 원칩은 이마트24, 스토리웨이, 배민B마트에서 팝니다. KT망 바로유심은 CU, GS25, 이마트24, 세븐일레븐에서 구할 수 있습니다. SK망 간편유심은 이마트24 단독 판매입니다. 봉투 앞면의 망 이름을 확인해 집으시고, 승인 전에는 포장을 뜯지 마시고 겉봉도 버리지 마세요.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">8) 신청은 4단계로 끝납니다</h2>
+<p style="margin:0 0 14px;">1단계에서는 유심과 신분증, 폰을 두고 와이파이를 연결한 다음 인증 앱을 열어 둡니다. 2단계에서는 신청 화면에서 통신망을 고르고 봉투 안쪽의 심 번호, 이름, 연락처를 적습니다. 3단계에서는 간편인증으로 명의자 본인인지 확인합니다. 4단계에서는 승인 문자가 도착하면 유심을 끼우고 전원을 두어 번 다시 켜 통화, 문자, 데이터를 확인합니다. 승인 전에 유심을 먼저 꽂으면 인식이 안 될 수 있습니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-28/p2/card-5.jpg" alt="선불폰 본인인증 안될때 개통 안내 5" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">9) 자주 묻는 질문 다섯</h2>
+<p class="a" style="margin:0 0 12px;">본인인증 없이 개통되나요. 비대면은 안 되고 신분증을 지참해 매장으로 오셔야 합니다.</p>
+<p class="a" style="margin:0 0 12px;">와이파이가 없으면요. 카페나 편의점 와이파이를 빌리시거나 매장에 오시면 됩니다.</p>
+<p class="a" style="margin:0 0 12px;">채무조정 중인데 가능한가요. 인증이 막힐 수 있어 매장 방문으로 진행합니다.</p>
+<p class="a" style="margin:0 0 12px;">예전 번호를 그대로 쓸 수 있나요. 정지되거나 직권해지된 번호는 되살릴 수 없습니다.</p>
+<p class="a" style="margin:0 0 12px;">유심은 어디서 사나요. KT 바로유심은 CU, GS25, 이마트24, 세븐일레븐, LG 모두의 유심 원칩은 이마트24, 스토리웨이, 배민B마트, SK 간편유심은 이마트24에서만 팝니다.</p>
+<p class="tip"><strong>핵심 팁: 선불폰 본인인증 안될때는 와이파이 연결과 앱 최신 버전을 먼저 보고, 여덟 가지 간편인증을 하나씩 바꿔 시도하세요. 그래도 막히면 시간을 끌지 말고 신분증을 챙겨 매장으로 오시면 그날 안에 개통됩니다.</strong></p>
+<p style="margin:0 0 14px;">문의는 전화 010-2954-1685 또는 카카오톡 nkj3900으로 주세요. 연중무휴 09:00~20:00 상담하며 19:30 전에 서류가 들어오면 당일 개통됩니다. 본인인증이 막혀도 매장에서 해결해 드립니다. 준비물과 절차는 블로그 공지 글에 정리해 두었습니다. 궁금한 부분이 있으면 언제든 편하게 물어보세요. 차근차근 설명해 드리겠습니다.</p>
+<p class="tags" style="margin:26px 0 0;color:#1a56db;font-weight:600;line-height:1.9;word-break:keep-all;">#선불폰본인인증 #본인인증안될때 #간편인증 #와이파이인증 #선불폰개통방법 #비대면개통 #매장방문개통 #본인명의개통 #선불유심 #앤텔레콤</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var article = document.getElementById('article');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg, warn) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (warn ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = 'toast'; }, 3200);
+  }
+
+  function articleHtml(withTitle) {
+    var clone = article.cloneNode(true);
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('src', img.src);
+      var w0 = parseFloat(img.getAttribute('width')) || 1000;
+      var h0 = parseFloat(img.getAttribute('height')) || 1000;
+      img.setAttribute('width', '720');
+      img.setAttribute('height', String(Math.round(720 * h0 / w0)));
+      img.removeAttribute('loading');
+    });
+    var h1 = clone.querySelector('h1');
+    if (h1) {
+      if (!withTitle) { h1.remove(); }
+      else { h1.setAttribute('style', 'font-size:26px;font-weight:900;line-height:1.38;margin:0 0 22px;'); }
+    }
+    return clone.innerHTML;
+  }
+
+  function plainText(withTitle) {
+    var clone = article.cloneNode(true);
+    if (!withTitle) {
+      var t = clone.querySelector('h1');
+      if (t) { t.remove(); }
+    }
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.replaceWith(document.createTextNode(''));
+    });
+    return (clone.innerText || clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function fallbackCopy(showCopyHint) {
+    var range = document.createRange();
+    range.selectNodeContents(article);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!showCopyHint) { sel.removeAllRanges(); }
+    return ok;
+  }
+
+  function copyRich(withTitle, okMsg) {
+    var htmlPart = articleHtml(withTitle);
+    var textPart = plainText(withTitle);
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlPart], { type: 'text/html' }),
+          'text/plain': new Blob([textPart], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(false)) { toast(okMsg); }
+          else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+        });
+        return;
+      } catch (e) { }
+    }
+    if (fallbackCopy(false)) { toast(okMsg); }
+    else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+  }
+
+  document.getElementById('btnAll').addEventListener('click', function () {
+    copyRich(true, '복사했어요. 에디터 본문에 그대로 붙여넣으세요.');
+  });
+
+  document.getElementById('btnBody').addEventListener('click', function () {
+    copyRich(false, '본문(이미지 포함)만 복사했어요. 제목은 따로 넣으세요.');
+  });
+
+  document.getElementById('btnTitle').addEventListener('click', function () {
+    var t = (article.querySelector('h1') || {}).innerText || '';
+    t = t.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('제목만 복사했어요.'); })
+        .catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+        });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+    }
+  });
+})();
+</script>
+<script>
+document.getElementById('btnNotice').addEventListener('click', function () {
+  var u = this.getAttribute('data-url');
+  var el = document.getElementById('toast');
+  function done() {
+    el.textContent = '공지글 주소를 복사했어요.';
+    el.className = 'toast on';
+    setTimeout(function () { el.className = 'toast'; }, 2600);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(u).then(done).catch(done);
+  } else { done(); }
+});
+</script>
+</body>
+</html>
