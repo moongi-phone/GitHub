@@ -237,10 +237,10 @@
     line-height:1.95;
     letter-spacing:-.2px;
     color:var(--navy-soft);
-    white-space:pre-wrap;
     word-break:keep-all;
     overflow-wrap:normal;
   }
+  .message .ghost,.message .typed{white-space:pre-wrap}
   .message .ghost{visibility:hidden; display:block}
   .message .typed{position:absolute; inset:0; display:block}
 
@@ -265,6 +265,7 @@
     transition:opacity .7s ease, transform .7s ease;
   }
   .stage.is-done .sign{opacity:1; transform:none}
+  .stage.is-instant .sign{transition:none}
   .sign-label{
     font-size:10.5px; font-weight:700; letter-spacing:.24em; padding-left:.24em;
     color:var(--gold-text);
@@ -303,6 +304,15 @@
   @media (max-width:380px){
     .card{padding:30px 15px 24px}
     .sign{margin-top:18px; padding-top:14px}
+  }
+  @media (max-height:760px){
+    .stage{padding-top:max(14px, env(safe-area-inset-top)); padding-bottom:max(12px, env(safe-area-inset-bottom))}
+    .card{padding-top:26px; padding-bottom:20px}
+    .eyebrow{margin-bottom:8px}
+    .ornament{margin:10px auto 12px}
+    .message{line-height:1.86}
+    .sign{margin-top:14px; padding-top:12px}
+    .actions{margin-top:12px}
   }
   @media (min-width:440px){
     .card{padding:38px 26px 30px}
