@@ -435,7 +435,7 @@
 <div class="sunrise" aria-hidden="true"></div>
 <canvas id="sparkle" aria-hidden="true"></canvas>
 
-<audio id="bgm" src="bgm.mp3?v=1" loop preload="auto" playsinline></audio>
+<audio id="bgm" loop preload="auto" playsinline></audio>
 
 <main class="stage is-waiting" id="stage">
   <div class="stage-inner">
@@ -696,6 +696,8 @@
   // ---------- 배경 음악 (잔잔한 피아노) ----------
   // 토글 버튼은 없다. 화면(봉투)을 한 번 터치하면 그 제스처 안에서 곧바로 0.65 볼륨으로 재생한다.
   var bgm = document.getElementById("bgm");
+  // 교회 모임(?to=church)은 전용 찬양 무드 연주곡, 그 외(family·기본)는 기존 잔잔한 피아노
+  bgm.src = (toKey === "church") ? "bgm-church.mp3?v=1" : "bgm.mp3?v=1";
   var BGM_VOLUME = 0.65;  // 처음부터 바로 들리는 볼륨(무음 0에서 페이드인하지 않는다)
   var bgmPlaying = false; // 실제로 소리가 나고 있는지
   var opened = false;     // 카드가 열렸는지 (첫 터치 전에는 닫힌 봉투만)
