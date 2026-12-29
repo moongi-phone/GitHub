@@ -143,6 +143,7 @@
   .env-seal{
     position:absolute; left:50%; top:56%;
     width:48px; height:48px; border-radius:50%;
+    overflow:hidden;
     -webkit-transform:translate(-50%,-50%) translateZ(5px);
     transform:translate(-50%,-50%) translateZ(5px);
     background:radial-gradient(circle at 34% 28%, #F7E3B6 0%, #E1BE7C 46%, #C3974C 78%, #A87A34 100%);
@@ -162,6 +163,56 @@
     -webkit-transform:rotateX(-168deg) translateZ(4px);
     transform:rotateX(-168deg) translateZ(4px);
   }
+  /* 2027 금박 씰 위를 은은하게 스치며 반짝이는 골드 쉬머 + 작은 반짝이 */
+  .seal-text{position:relative; z-index:2; display:block}
+  .seal-shimmer{
+    position:absolute; top:-70%; bottom:-70%; left:-12%; width:54%;
+    background:linear-gradient(100deg, rgba(255,240,196,0) 0%, rgba(255,242,204,.22) 30%, rgba(255,249,226,.8) 50%, rgba(255,242,204,.22) 70%, rgba(255,240,196,0) 100%);
+    -webkit-transform:rotate(20deg) translateX(-44px);
+    transform:rotate(20deg) translateX(-44px);
+    opacity:0; pointer-events:none; z-index:1;
+    -webkit-animation:seal-sweep 5.4s ease-in-out infinite;
+    animation:seal-sweep 5.4s ease-in-out infinite;
+  }
+  @-webkit-keyframes seal-sweep{
+    0%,52%{-webkit-transform:rotate(20deg) translateX(-44px); transform:rotate(20deg) translateX(-44px); opacity:0}
+    62%{opacity:.82}
+    86%{-webkit-transform:rotate(20deg) translateX(98px); transform:rotate(20deg) translateX(98px); opacity:.78}
+    92%,100%{-webkit-transform:rotate(20deg) translateX(106px); transform:rotate(20deg) translateX(106px); opacity:0}
+  }
+  @keyframes seal-sweep{
+    0%,52%{transform:rotate(20deg) translateX(-44px); opacity:0}
+    62%{opacity:.82}
+    86%{transform:rotate(20deg) translateX(98px); opacity:.78}
+    92%,100%{transform:rotate(20deg) translateX(106px); opacity:0}
+  }
+  .seal-spark{
+    position:absolute; z-index:3;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:7.5px; line-height:1;
+    color:#FFF7DC;
+    text-shadow:0 0 4px rgba(255,240,190,.95), 0 0 8px rgba(255,225,150,.75);
+    opacity:0; pointer-events:none;
+    -webkit-animation:seal-twinkle 5.4s ease-in-out infinite;
+    animation:seal-twinkle 5.4s ease-in-out infinite;
+  }
+  .seal-spark.s1{top:15%; right:15%; -webkit-animation-delay:.5s; animation-delay:.5s}
+  .seal-spark.s2{bottom:13%; left:17%; font-size:5.5px; -webkit-animation-delay:2.6s; animation-delay:2.6s}
+  @-webkit-keyframes seal-twinkle{
+    0%,14%,30%,100%{opacity:0; -webkit-transform:scale(.4) rotate(0deg); transform:scale(.4) rotate(0deg)}
+    20%{opacity:1; -webkit-transform:scale(1.15) rotate(18deg); transform:scale(1.15) rotate(18deg)}
+    24%{opacity:.55; -webkit-transform:scale(.85) rotate(10deg); transform:scale(.85) rotate(10deg)}
+    27%{opacity:1; -webkit-transform:scale(1.05) rotate(22deg); transform:scale(1.05) rotate(22deg)}
+    34%{opacity:0; -webkit-transform:scale(.6) rotate(30deg); transform:scale(.6) rotate(30deg)}
+  }
+  @keyframes seal-twinkle{
+    0%,14%,30%,100%{opacity:0; transform:scale(.4) rotate(0deg)}
+    20%{opacity:1; transform:scale(1.15) rotate(18deg)}
+    24%{opacity:.55; transform:scale(.85) rotate(10deg)}
+    27%{opacity:1; transform:scale(1.05) rotate(22deg)}
+    34%{opacity:0; transform:scale(.6) rotate(30deg)}
+  }
+
   .stage.is-open .env-inner{opacity:1}
   .stage.is-open .env-seal{
     opacity:0;
@@ -306,31 +357,6 @@
     word-break:keep-all;
   }
 
-  /* ---------- 첫 터치 안내 문구 (봉투 바로 아래) ---------- */
-  .open-hint{
-    position:absolute; left:50%;
-    top:calc(50% + min(286px, 78vw) * 0.3125 + 20px);
-    width:max-content; max-width:92vw;
-    -webkit-transform:translateX(-50%); transform:translateX(-50%);
-    padding:5px 12px; padding-left:calc(12px + .18em);
-    font-family:var(--sans);
-    font-size:12.5px; font-weight:600;
-    letter-spacing:.18em;
-    color:var(--gold-text);
-    white-space:nowrap;
-    pointer-events:none;
-    opacity:0;
-    transition:opacity .45s ease;
-    -webkit-transition:opacity .45s ease;
-  }
-  .stage.is-waiting .open-hint{
-    opacity:.9;
-    -webkit-animation:hint-pulse 2.6s ease-in-out infinite;
-    animation:hint-pulse 2.6s ease-in-out infinite;
-  }
-  @-webkit-keyframes hint-pulse{0%,100%{opacity:.42}50%{opacity:1}}
-  @keyframes hint-pulse{0%,100%{opacity:.42}50%{opacity:1}}
-
   /* ---------- 첫 터치 전: 닫힌 봉투가 숨쉬듯 떠 있는 대기 상태 ---------- */
   @-webkit-keyframes env-float{
     0%,100%{-webkit-transform:translate(-50%,-50%); transform:translate(-50%,-50%)}
@@ -447,9 +473,8 @@
         <div class="env-inner"></div>
         <div class="env-fold"></div>
         <div class="env-flap"></div>
-        <div class="env-seal">2027</div>
+        <div class="env-seal"><span class="seal-shimmer" aria-hidden="true"></span><span class="seal-text">2027</span><span class="seal-spark s1" aria-hidden="true">✦</span><span class="seal-spark s2" aria-hidden="true">✦</span></div>
       </div>
-      <div class="open-hint" id="openHint" aria-hidden="true">터치해서 열어 보세요</div>
 
       <article class="card" id="card" aria-label="2027년 새해 인사 카드">
         <div class="card-inner">
