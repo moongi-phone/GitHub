@@ -411,36 +411,37 @@
   /* ---------- 배경 음악 토글 (우측 상단 ♪) ---------- */
   .bgm-toggle{
     position:fixed; z-index:20;
-    top:max(12px, env(safe-area-inset-top));
-    right:max(12px, env(safe-area-inset-right));
-    width:40px; height:40px; padding:0;
+    top:max(18px, env(safe-area-inset-top));
+    right:16px;
+    width:42px; height:42px; padding:0;
     display:flex; align-items:center; justify-content:center;
     border-radius:50%;
-    border:1px solid rgba(201,162,90,.52);
-    background:rgba(255,250,238,.55);
-    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-    box-shadow:0 4px 14px rgba(124,91,42,.14), inset 0 0 0 1px rgba(255,255,255,.38);
-    color:#A9823F;
+    border:1.5px solid #C9A25A;
+    background:linear-gradient(180deg,#FFFEF9 0%,#FBF0DA 100%);
+    box-shadow:0 3px 10px rgba(124,91,42,.22), 0 1px 2px rgba(124,91,42,.16), inset 0 1px 0 rgba(255,255,255,.9);
+    color:#7A5B2A;
     font-family:Georgia,"Times New Roman",serif;
-    font-size:18px; line-height:1;
+    font-size:22px; font-weight:700; line-height:1;
     cursor:pointer; -webkit-appearance:none; appearance:none;
     -webkit-tap-highlight-color:transparent;
-    opacity:.72;
-    transition:opacity .35s ease, transform .18s ease, background .3s ease, color .3s ease, box-shadow .3s ease;
+    opacity:1;
+    transition:opacity .35s ease, transform .18s ease, background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease;
   }
-  .bgm-toggle .note{display:block; -webkit-transform:translateY(-.5px); transform:translateY(-.5px)}
+  .bgm-toggle .note{display:block; -webkit-transform:translateY(-1px); transform:translateY(-1px)}
   .bgm-toggle::after{
     content:""; position:absolute; left:50%; top:50%;
-    width:23px; height:1.5px; border-radius:2px;
-    background:linear-gradient(90deg, rgba(169,130,63,0), rgba(169,130,63,.8) 18%, rgba(169,130,63,.8) 82%, rgba(169,130,63,0));
+    width:24px; height:2px; border-radius:2px;
+    background:#9A9488;
+    box-shadow:0 0 0 1.5px rgba(253,248,240,.95);
     -webkit-transform:translate(-50%,-50%) rotate(-45deg) scaleX(0);
     transform:translate(-50%,-50%) rotate(-45deg) scaleX(0);
     opacity:0; transition:opacity .3s ease, transform .35s ease;
   }
   .bgm-toggle.is-off{
-    opacity:.44; color:#B49B72;
-    background:rgba(255,250,238,.4);
-    box-shadow:0 3px 10px rgba(124,91,42,.1), inset 0 0 0 1px rgba(255,255,255,.25);
+    color:#A9A499;
+    border-color:#C9C2B4;
+    background:linear-gradient(180deg,#FAF7F1 0%,#EDE6D9 100%);
+    box-shadow:0 2px 6px rgba(90,80,60,.16), inset 0 1px 0 rgba(255,255,255,.75);
   }
   .bgm-toggle.is-off::after{
     opacity:1;
@@ -448,17 +449,16 @@
     transform:translate(-50%,-50%) rotate(-45deg) scaleX(1);
   }
   .bgm-toggle.is-playing{
-    opacity:.96;
     -webkit-animation:bgm-breathe 2.9s ease-in-out infinite;
     animation:bgm-breathe 2.9s ease-in-out infinite;
   }
   @-webkit-keyframes bgm-breathe{
-    0%,100%{box-shadow:0 4px 14px rgba(124,91,42,.14), 0 0 0 0 rgba(227,193,131,0), inset 0 0 0 1px rgba(255,255,255,.38); color:#A9823F}
-    50%{box-shadow:0 4px 18px rgba(124,91,42,.18), 0 0 15px 3px rgba(227,193,131,.46), inset 0 0 0 1px rgba(255,255,255,.58); color:#B98C46}
+    0%,100%{box-shadow:0 3px 10px rgba(124,91,42,.22), 0 0 0 0 rgba(227,193,131,0), inset 0 1px 0 rgba(255,255,255,.9)}
+    50%{box-shadow:0 3px 12px rgba(124,91,42,.26), 0 0 14px 3px rgba(227,193,131,.6), inset 0 1px 0 rgba(255,255,255,.95)}
   }
   @keyframes bgm-breathe{
-    0%,100%{box-shadow:0 4px 14px rgba(124,91,42,.14), 0 0 0 0 rgba(227,193,131,0), inset 0 0 0 1px rgba(255,255,255,.38); color:#A9823F}
-    50%{box-shadow:0 4px 18px rgba(124,91,42,.18), 0 0 15px 3px rgba(227,193,131,.46), inset 0 0 0 1px rgba(255,255,255,.58); color:#B98C46}
+    0%,100%{box-shadow:0 3px 10px rgba(124,91,42,.22), 0 0 0 0 rgba(227,193,131,0), inset 0 1px 0 rgba(255,255,255,.9)}
+    50%{box-shadow:0 3px 12px rgba(124,91,42,.26), 0 0 14px 3px rgba(227,193,131,.6), inset 0 1px 0 rgba(255,255,255,.95)}
   }
   .bgm-toggle:active{-webkit-transform:scale(.93); transform:scale(.93)}
   .bgm-toggle:focus-visible{outline:2px solid rgba(201,162,90,.85); outline-offset:2px}
@@ -488,7 +488,7 @@
 <canvas id="sparkle" aria-hidden="true"></canvas>
 
 <audio id="bgm" src="bgm.mp3?v=1" loop preload="auto" playsinline></audio>
-<button type="button" class="bgm-toggle is-off" id="bgmToggle" aria-label="배경 음악 켜기" aria-pressed="false"><span class="note" aria-hidden="true">♪</span></button>
+<button type="button" class="bgm-toggle" id="bgmToggle" aria-label="배경 음악 끄기" aria-pressed="true"><span class="note" aria-hidden="true">♪</span></button>
 
 <main class="stage is-waiting" id="stage">
   <div class="stage-inner">
@@ -749,21 +749,22 @@
   // ---------- 배경 음악 (잔잔한 피아노) ----------
   var bgm = document.getElementById("bgm");
   var bgmToggle = document.getElementById("bgmToggle");
-  var BGM_VOLUME = 0.42;
+  var BGM_VOLUME = 0.65;  // 처음부터 바로 들리는 볼륨(무음 0에서 페이드인하지 않는다)
   var bgmWanted = true;   // 음악을 틀어 둘 의사 (♪ 버튼으로 끄면 false)
   var bgmPlaying = false; // 실제로 소리가 나고 있는지
   var bgmFade = 0;
   var opened = false;     // 카드가 열렸는지 (첫 터치 전에는 닫힌 봉투만)
 
-  bgm.volume = 0;
+  bgm.volume = BGM_VOLUME;
   if ("playsInline" in bgm) bgm.playsInline = true;
 
   function setBgmUi() {
-    var on = bgmPlaying;
-    bgmToggle.classList.toggle("is-playing", on);
-    bgmToggle.classList.toggle("is-off", !on);
-    bgmToggle.setAttribute("aria-pressed", on ? "true" : "false");
-    bgmToggle.setAttribute("aria-label", on ? "배경 음악 끄기" : "배경 음악 켜기");
+    var playing = bgmPlaying;
+    var off = !bgmWanted;
+    bgmToggle.classList.toggle("is-playing", playing);
+    bgmToggle.classList.toggle("is-off", off);
+    bgmToggle.setAttribute("aria-pressed", off ? "false" : "true");
+    bgmToggle.setAttribute("aria-label", off ? "배경 음악 켜기" : "배경 음악 끄기");
   }
 
   function stopBgmFade() {
@@ -791,25 +792,29 @@
   }
 
   function playBgm() {
-    if (!bgmWanted || bgmPlaying) return;
+    if (!bgmWanted) return;
+    if (bgmPlaying && !bgm.paused) return;
     stopBgmFade();
-    try { bgm.volume = 0; } catch (e) {}
+    // 무음(0)에서 페이드인하면 카톡 웹뷰에서 안 들리는 것처럼 보이므로
+    // play() 호출 즉시 0.65 볼륨으로 재생한다.
+    try { bgm.volume = BGM_VOLUME; } catch (e) {}
     var p = null;
     try { p = bgm.play(); } catch (e) { p = null; }
     if (p && typeof p.then === "function") {
       p.then(function () {
         if (!bgmWanted) { try { bgm.pause(); } catch (e) {} return; }
+        try { bgm.volume = BGM_VOLUME; } catch (e) {}
         bgmPlaying = true;
         setBgmUi();
-        fadeBgm(BGM_VOLUME, 1500);
       }, function () {
+        // 자동재생 차단(첫 터치가 user activation으로 인정되지 않은 경우)
+        // → 다음 click·touchend에서 다시 재생을 시도한다.
         bgmPlaying = false;
         setBgmUi();
       });
     } else {
       bgmPlaying = !bgm.paused;
       setBgmUi();
-      if (bgmPlaying) fadeBgm(BGM_VOLUME, 1500);
     }
   }
 
@@ -821,13 +826,14 @@
   }
 
   function toggleBgm() {
-    if (bgmPlaying) {
+    if (bgmWanted) {
       bgmWanted = false;
       pauseBgm();
     } else {
       bgmWanted = true;
       playBgm();
     }
+    setBgmUi();
   }
 
   bgmToggle.addEventListener("click", function (e) {
@@ -848,23 +854,33 @@
     playBgm();   // 같은 터치(사용자 제스처) 안에서 음악 재생 허용
   }
 
+  function isBgmToggle(e) {
+    return !!(e && e.target && e.target.closest && e.target.closest("#bgmToggle"));
+  }
+  // pointerdown·touchstart: 화면이 즉시 반응하도록 봉투를 바로 연다.
   function onTouchStart(e) {
-    if (e && e.target && e.target.closest && e.target.closest("#bgmToggle")) return;
+    if (isBgmToggle(e)) return;
     openCard();
   }
-  function onTouchEnd(e) {
-    if (e && e.target && e.target.closest && e.target.closest("#bgmToggle")) return;
-    // 터치 시작에서 오디오가 막힌 환경(일부 iOS)을 위해 touchend/click에서도 한 번 더 시도
-    if (opened && !bgmPlaying && bgmWanted) playBgm();
+  // touchend·click: 카톡·갤럭시 인앱 웹뷰가 확실한 user activation으로 인정하는 이벤트.
+  // 아직 안 열렸으면 열고(click만 오는 환경 대비), 이미 열렸으면 음악이 멈춰 있을 때(paused)
+  // 이 터치에서 반드시 재생을 다시 시도한다.
+  function onTapEnd(e) {
+    if (isBgmToggle(e)) return;
+    if (!opened) {
+      openCard();
+    } else if (bgmWanted && bgm.paused) {
+      playBgm();
+    }
   }
   var passiveOpt = false;
   try { passiveOpt = { passive: true }; } catch (e) { passiveOpt = false; }
   document.addEventListener("pointerdown", onTouchStart, passiveOpt);
   document.addEventListener("touchstart", onTouchStart, passiveOpt);
-  document.addEventListener("touchend", onTouchEnd, passiveOpt);
-  document.addEventListener("click", onTouchEnd, passiveOpt);
+  document.addEventListener("touchend", onTapEnd, passiveOpt);
+  document.addEventListener("click", onTapEnd, passiveOpt);
   document.addEventListener("keydown", function (e) {
-    if (e.target && e.target.closest && e.target.closest("#bgmToggle")) return;
+    if (isBgmToggle(e)) return;
     if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") openCard();
   });
 
