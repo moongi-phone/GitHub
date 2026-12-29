@@ -153,7 +153,8 @@
   .stage.is-open .env-seal{opacity:0; transform:translate(-50%,-50%) translateZ(5px) scale(.45)}
   .stage.is-rising .envelope{
     opacity:0;
-    transform:translate(-50%, calc(-50% + 54px)) scale(.9);
+    transform:translate(-50%, calc(-50% + 90px)) scale(.9);
+    transition:opacity .5s ease .4s, transform .7s cubic-bezier(.4,0,.2,1) .1s;
   }
 
   /* ---------- 카드 ---------- */
@@ -169,7 +170,7 @@
       inset 0 0 0 1px rgba(204,166,102,.50);
     transform-origin:50% 100%;
     opacity:0;
-    transform:translateY(132px) rotateX(-74deg) scale(.82);
+    transform:translateY(110px) rotateX(74deg) scale(.86);
     backface-visibility:hidden;
     will-change:transform, opacity;
   }
@@ -180,11 +181,11 @@
   .card-inner{position:relative}
 
   .stage.is-rising .card{
-    animation:card-unfold .98s cubic-bezier(.18,.78,.24,1) forwards;
+    animation:card-unfold 1.05s cubic-bezier(.22,.72,.22,1) forwards;
   }
   @keyframes card-unfold{
-    0%   {opacity:0; transform:translateY(136px) rotateX(-76deg) scale(.80)}
-    22%  {opacity:1}
+    0%   {opacity:0; transform:translateY(120px) rotateX(74deg) scale(.86)}
+    20%  {opacity:1}
     100% {opacity:1; transform:translateY(0) rotateX(0deg) scale(1)}
   }
   .stage.is-instant .envelope{opacity:0; transition:none}
