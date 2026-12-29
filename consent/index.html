@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>선불폰 본인 사용 안내 · 명의도용·불법 대포폰 양도 금지 | 뭉이선불폰 앤텔레콤</title>
-<meta name="description" content="개통 전 꼭 확인해 주세요 · 선불폰 본인 사용 동의 및 명의도용·불법 대포폰 양도 금지 · 전기통신사업법 처벌 기준 안내. 확인 체크 후 10초 만에 문자·카톡으로 동의 답장을 보내세요.">
+<meta name="description" content="개통 전 꼭 확인해 주세요 · 선불폰 본인 사용 동의 및 명의도용·불법 대포폰 양도 금지 · 전기통신사업법 처벌 기준 안내. 확인 체크 후 10초 만에 카톡으로 동의 답장을 보내세요.">
 <link rel="canonical" href="https://moongi-phone.github.io/GitHub/consent/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="뭉이선불폰 앤텔레콤">
@@ -138,14 +138,14 @@ a{color:inherit}
 .btn-primary{background:#FEE500;color:#191919;border:1.5px solid #E6CE00;box-shadow:0 6px 16px rgba(230,206,0,.28)}
 .btn-primary:hover{background:#F2D900}
 .btn-primary:active{background:#F2D900}
-.btn-primary.locked:hover,.btn-primary.locked:active{background:#FEE500}
+.btn-primary.locked{opacity:1;filter:none}
 .btn-secondary{background:#fff;color:var(--navy);border:1.5px solid #c3d0e0}
 .btn-secondary:active{background:var(--navy-soft)}
 .btn-ghost{background:var(--navy-soft);color:var(--navy)}
 .btn-ghost:active{background:#dfe7f1}
 .btn-line{background:transparent;color:#5c6879;border:1.5px dashed #c7d1df;font-size:14.5px;padding:12px 12px;font-weight:800}
 .btn-line:active{background:#eef2f7}
-.btn.locked{opacity:.5;filter:grayscale(.35)}
+.btn.locked:not(.btn-primary){opacity:.5;filter:grayscale(.35)}
 .lock-hint{
   margin:8px 0 0;font-size:12.5px;font-weight:700;line-height:1.55;color:var(--navy);
   background:var(--navy-soft);border:1px solid #d3ddea;border-radius:12px;padding:8px 12px;word-break:keep-all;
@@ -220,7 +220,7 @@ a{color:inherit}
       <span class="txt">확인했습니다. 본인만 사용하며 <em>명의도용·불법 대포폰 양도</em> 및 불법 용도로 절대 사용하지 않겠습니다. <i>필수</i></span>
     </label>
 
-    <p class="lock-hint" id="lockHint">체크하면 문자·카톡 동의 답장 버튼이 활성화됩니다.</p>
+    <p class="lock-hint" id="lockHint">체크하면 카톡 복사 버튼이 활성화됩니다.</p>
 
     <label class="field" for="fName">
       <span>이름 <i>선택 · 입력하면 답장에 자동으로 들어갑니다</i></span>
@@ -241,10 +241,6 @@ a{color:inherit}
         문구 복사 (상담 카톡방에 붙여넣기)
       </button>
       <p class="btn-note">복사한 문구를 카톡방에 붙여넣어 보내 주세요.</p>
-      <a class="btn btn-secondary locked" id="smsBtn" href="sms:01029541685" aria-disabled="true">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 20.5l1.6-4.8A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg>
-        문자로 동의 답장 보내기
-      </a>
       <a class="btn btn-ghost" href="tel:01029541685">
         전화 상담 010-2954-1685
       </a>
@@ -258,13 +254,11 @@ a{color:inherit}
 <script>
 (function () {
   'use strict';
-  var PHONE = '01029541685';
   var $ = function (s, r) { return (r || document).querySelector(s); };
 
   var agree = $('#agree');
   var fName = $('#fName');
   var msgOut = $('#msgOut');
-  var smsBtn = $('#smsBtn');
   var copyBtn = $('#copyBtn');
   var lockHint = $('#lockHint');
   var toastEl = $('#toast');
@@ -314,20 +308,9 @@ a{color:inherit}
     return lines.join('\n');
   }
 
-  function isIOS() {
-    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  }
-
-  function smsHref(text) {
-    var sep = isIOS() ? '&' : '?';
-    return 'sms:' + PHONE + sep + 'body=' + encodeURIComponent(text);
-  }
-
   function updateMessage() {
     var text = buildMessage();
     if (msgOut) { msgOut.textContent = text; }
-    if (smsBtn) { smsBtn.setAttribute('href', smsHref(text)); }
     return text;
   }
 
@@ -335,16 +318,15 @@ a{color:inherit}
 
   function updateLock() {
     var on = isChecked();
-    [smsBtn, copyBtn].forEach(function (el) {
-      if (!el) { return; }
-      el.classList.toggle('locked', !on);
-      el.setAttribute('aria-disabled', on ? 'false' : 'true');
-    });
+    if (copyBtn) {
+      copyBtn.classList.toggle('locked', !on);
+      copyBtn.setAttribute('aria-disabled', on ? 'false' : 'true');
+    }
     if (lockHint) {
       lockHint.classList.toggle('ok', on);
       lockHint.textContent = on
-        ? '확인 완료! 이제 문자나 카톡으로 보내실 수 있습니다.'
-        : '체크하면 문자·카톡 동의 답장 버튼이 활성화됩니다.';
+        ? '확인 완료! 이제 카톡으로 보내실 수 있습니다.'
+        : '체크하면 카톡 복사 버튼이 활성화됩니다.';
     }
   }
 
@@ -358,13 +340,6 @@ a{color:inherit}
 
   if (agree) { agree.addEventListener('change', updateLock); }
   if (fName) { fName.addEventListener('input', updateMessage); }
-
-  if (smsBtn) {
-    smsBtn.addEventListener('click', function (e) {
-      if (!isChecked()) { e.preventDefault(); needCheck(); return; }
-      updateMessage();
-    });
-  }
 
   if (copyBtn) {
     copyBtn.addEventListener('click', function () {
