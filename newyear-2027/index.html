@@ -78,16 +78,20 @@
   .scene{
     position:relative; width:100%;
     display:flex; justify-content:center; align-items:center;
-    perspective:1100px; perspective-origin:50% 38%;
+    -webkit-perspective:1100px; perspective:1100px;
+    -webkit-perspective-origin:50% 38%; perspective-origin:50% 38%;
   }
 
   .envelope{
     position:absolute; left:50%; top:50%;
     width:min(286px, 78vw); aspect-ratio:1.6 / 1;
+    -webkit-transform:translate(-50%,-50%);
     transform:translate(-50%,-50%);
+    -webkit-transform-style:preserve-3d;
     transform-style:preserve-3d;
     z-index:1; pointer-events:none;
-    transition:opacity .55s ease .22s, transform .65s cubic-bezier(.4,0,.2,1) .22s;
+    transition:opacity .6s ease .35s, transform .8s cubic-bezier(.4,0,.2,1) .05s;
+    -webkit-transition:opacity .6s ease .35s, -webkit-transform .8s cubic-bezier(.4,0,.2,1) .05s;
     will-change:transform, opacity;
   }
   .env-body{
@@ -127,15 +131,19 @@
     position:absolute; top:0; left:0; width:100%; height:62%;
     clip-path:polygon(0 0, 100% 0, 50% 100%);
     background:linear-gradient(180deg,#FDF6E7 0%, #F3E1BC 62%, #E7CB99 100%);
+    -webkit-transform-origin:50% 0%;
     transform-origin:50% 0%;
+    -webkit-transform:rotateX(0deg) translateZ(4px);
     transform:rotateX(0deg) translateZ(4px);
-    transition:transform .78s cubic-bezier(.55,.06,.28,1);
+    transition:transform .9s cubic-bezier(.55,.06,.28,1);
+    -webkit-transition:-webkit-transform .9s cubic-bezier(.55,.06,.28,1);
     will-change:transform;
     filter:drop-shadow(0 2px 3px rgba(120,88,38,.16));
   }
   .env-seal{
     position:absolute; left:50%; top:56%;
     width:48px; height:48px; border-radius:50%;
+    -webkit-transform:translate(-50%,-50%) translateZ(5px);
     transform:translate(-50%,-50%) translateZ(5px);
     background:radial-gradient(circle at 34% 28%, #F7E3B6 0%, #E1BE7C 46%, #C3974C 78%, #A87A34 100%);
     box-shadow:
@@ -145,16 +153,27 @@
     display:flex; align-items:center; justify-content:center;
     color:#5B4019; font-family:var(--serif); font-weight:700;
     font-size:12.5px; letter-spacing:.03em;
-    transition:transform .38s ease, opacity .38s ease;
+    transition:transform .45s ease, opacity .45s ease;
+    -webkit-transition:-webkit-transform .45s ease, opacity .45s ease;
+    will-change:transform, opacity;
   }
 
-  .stage.is-open .env-flap{transform:rotateX(-168deg) translateZ(4px)}
+  .stage.is-open .env-flap{
+    -webkit-transform:rotateX(-168deg) translateZ(4px);
+    transform:rotateX(-168deg) translateZ(4px);
+  }
   .stage.is-open .env-inner{opacity:1}
-  .stage.is-open .env-seal{opacity:0; transform:translate(-50%,-50%) translateZ(5px) scale(.45)}
+  .stage.is-open .env-seal{
+    opacity:0;
+    -webkit-transform:translate(-50%,-50%) translateZ(5px) scale(.45);
+    transform:translate(-50%,-50%) translateZ(5px) scale(.45);
+  }
   .stage.is-rising .envelope{
     opacity:0;
+    -webkit-transform:translate(-50%, calc(-50% + 90px)) scale(.9);
     transform:translate(-50%, calc(-50% + 90px)) scale(.9);
-    transition:opacity .5s ease .4s, transform .7s cubic-bezier(.4,0,.2,1) .1s;
+    transition:opacity .6s ease .35s, transform .8s cubic-bezier(.4,0,.2,1) .05s;
+    -webkit-transition:opacity .6s ease .35s, -webkit-transform .8s cubic-bezier(.4,0,.2,1) .05s;
   }
 
   /* ---------- 카드 ---------- */
@@ -168,9 +187,12 @@
       0 28px 60px rgba(124,91,42,.20),
       0 6px 16px rgba(124,91,42,.10),
       inset 0 0 0 1px rgba(204,166,102,.50);
+    -webkit-transform-origin:50% 100%;
     transform-origin:50% 100%;
     opacity:0;
-    transform:translateY(110px) rotateX(74deg) scale(.86);
+    -webkit-transform:translateY(120px) rotateX(74deg) scale(.86);
+    transform:translateY(120px) rotateX(74deg) scale(.86);
+    -webkit-backface-visibility:hidden;
     backface-visibility:hidden;
     will-change:transform, opacity;
   }
@@ -181,15 +203,33 @@
   .card-inner{position:relative}
 
   .stage.is-rising .card{
-    animation:card-unfold 1.05s cubic-bezier(.22,.72,.22,1) forwards;
+    -webkit-animation:card-unfold 1.5s cubic-bezier(.3,.1,.25,1) forwards;
+    animation:card-unfold 1.5s cubic-bezier(.3,.1,.25,1) forwards;
+  }
+  @-webkit-keyframes card-unfold{
+    0%   {opacity:0; -webkit-transform:translateY(120px) rotateX(74deg) scale(.86)}
+    20%  {opacity:1}
+    100% {opacity:1; -webkit-transform:translateY(0) rotateX(0deg) scale(1)}
   }
   @keyframes card-unfold{
-    0%   {opacity:0; transform:translateY(120px) rotateX(74deg) scale(.86)}
+    0%   {opacity:0; -webkit-transform:translateY(120px) rotateX(74deg) scale(.86); transform:translateY(120px) rotateX(74deg) scale(.86)}
     20%  {opacity:1}
-    100% {opacity:1; transform:translateY(0) rotateX(0deg) scale(1)}
+    100% {opacity:1; -webkit-transform:translateY(0) rotateX(0deg) scale(1); transform:translateY(0) rotateX(0deg) scale(1)}
   }
-  .stage.is-instant .envelope{opacity:0; transition:none}
-  .stage.is-instant .card{animation:none; opacity:1; transform:none}
+  .stage.is-instant .envelope{opacity:0; transition:none; -webkit-transition:none}
+  .stage.is-instant .card{-webkit-animation:none; animation:none; opacity:1; -webkit-transform:none; transform:none}
+  /* 다시 보기: 닫힌 봉투 상태로 즉시 되돌릴 때 전환 효과를 잠시 끔 */
+  .stage.is-resetting .envelope,
+  .stage.is-resetting .env-flap,
+  .stage.is-resetting .env-seal,
+  .stage.is-resetting .env-inner,
+  .stage.is-resetting .card,
+  .stage.is-resetting .sign{
+    transition:none !important;
+    -webkit-transition:none !important;
+    -webkit-animation:none !important;
+    animation:none !important;
+  }
 
   .eyebrow{
     margin:0 0 12px; padding-left:.34em;
@@ -262,12 +302,14 @@
     border-top:1px solid rgba(198,160,98,.34);
     display:flex; flex-direction:column; align-items:center; gap:4px;
     text-align:center;
-    opacity:0; transform:translateY(6px);
+    opacity:0;
+    -webkit-transform:translateY(6px); transform:translateY(6px);
     transition:opacity .7s ease, transform .7s ease;
+    -webkit-transition:opacity .7s ease, -webkit-transform .7s ease;
   }
   .sign.is-off{display:none}
-  .stage.is-done .sign{opacity:1; transform:none}
-  .stage.is-instant .sign{transition:none}
+  .stage.is-done .sign{opacity:1; -webkit-transform:none; transform:none}
+  .stage.is-instant .sign{transition:none; -webkit-transition:none}
   .sign-label{
     font-size:10.5px; font-weight:700; letter-spacing:.24em; padding-left:.24em;
     color:var(--gold-text);
@@ -320,14 +362,8 @@
     .card{padding:38px 26px 30px}
   }
 
-  @media (prefers-reduced-motion: reduce){
-    .envelope{display:none !important}
-    .card{opacity:1 !important; transform:none !important; animation:none !important}
-    .sign{opacity:1 !important; transform:none !important; transition:none !important}
-    .caret{display:none !important}
-    .env-flap,.env-seal,.env-inner,.envelope{transition:none !important}
-    .mini-btn{transition:none !important}
-  }
+  /* 참고: 안드로이드·갤럭시·카톡 인앱 웹뷰에서 prefers-reduced-motion이 켜져 있어도
+     봉투 열림·카드 펼침·타이핑은 항상 재생한다(전체 글 바로 보기 버튼 제공). */
 </style>
 </head>
 <body>
@@ -429,31 +465,77 @@
     card.setAttribute("aria-label", ariaText);
   }
 
+  // prefers-reduced-motion은 배경 입자에만 적용한다.
+  // 카드의 봉투 열림·3D 펼침·한 글자씩 타이핑은 어떤 설정에서도 항상 재생한다.
   var reduceMotion = false;
   try {
     reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   } catch (e) { reduceMotion = false; }
 
   // ---------- 타임라인 ----------
-  var T_FLAP = 400;    // 봉투 뚜껑 열림
-  var T_RISE = 880;    // 카드가 떠오르며 3D로 펼쳐짐
-  var T_TYPE = 1320;   // 타이핑 시작
-  var timers = [];
+  var T_FLAP = 650;      // 처음 약 0.65초: 닫힌 봉투(금박 2027 씰) 유지 후 뚜껑이 0.9초 동안 열림
+  var T_RISE = 1250;     // 뚜껑이 열리는 도중 카드가 떠오르며 펼침 시작(1.5초)
+  var T_TYPE = 2820;     // 펼침 종료(2.75초) 직후 타이핑 시작
+  var TITLE_SPEED = 75;  // 제목 75ms/자
+  var BODY_SPEED = 45;   // 본문 45ms/자
   var state = "closed";
   var typeToken = 0;
+  var runId = 0;
 
+  // setTimeout + requestAnimationFrame 이중 보강 스케줄러
+  // (카톡 인앱 웹뷰에서 타이머가 지연·생략되어도 rAF가 같은 시각에 실행)
+  var queue = [];
+  var timerIds = [];
+  var rafId = 0;
+
+  function nowMs() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+  function fireItem(item) {
+    if (item.done || item.run !== runId) return;
+    item.done = true;
+    item.fn();
+  }
+  function ensureRaf() {
+    if (rafId || !window.requestAnimationFrame) return;
+    rafId = window.requestAnimationFrame(rafTick);
+  }
+  function rafTick() {
+    rafId = 0;
+    var t = nowMs();
+    var snapshot = queue.slice();
+    for (var i = 0; i < snapshot.length; i++) {
+      var item = snapshot[i];
+      if (!item.done && item.run === runId && t + 0.5 >= item.due) fireItem(item);
+    }
+    var pending = [];
+    for (var j = 0; j < queue.length; j++) {
+      var it = queue[j];
+      if (!it.done && it.run === runId) pending.push(it);
+    }
+    queue = pending;
+    if (queue.length) ensureRaf();
+  }
+  function schedule(fn, delay) {
+    delay = Math.max(0, delay || 0);
+    var item = { due: nowMs() + delay, fn: fn, done: false, run: runId };
+    queue.push(item);
+    timerIds.push(setTimeout(function () { fireItem(item); }, delay));
+    ensureRaf();
+    return item;
+  }
+  function clearTimers() {
+    while (timerIds.length) clearTimeout(timerIds.pop());
+    if (rafId) {
+      if (window.cancelAnimationFrame) cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    queue = [];
+    typeToken++;
+  }
   function setState(s) {
     state = s;
     document.documentElement.setAttribute("data-card-state", s);
-  }
-  function later(fn, ms) {
-    var id = setTimeout(fn, ms);
-    timers.push(id);
-    return id;
-  }
-  function clearTimers() {
-    while (timers.length) clearTimeout(timers.pop());
-    typeToken++;
   }
   function hideCarets() {
     titleCaret.classList.add("is-hidden");
@@ -476,7 +558,7 @@
       if (ch === "." || ch === "!" || ch === "?") delay += 190;
       else if (ch === ",") delay += 70;
       else if (ch === "\n") delay += 55;
-      later(step, delay);
+      schedule(step, delay);
     }
     step();
   }
@@ -484,15 +566,15 @@
   function startTyping() {
     setState("typing");
     var token = typeToken;
-    typeOut(titleText, msg.title, titleCaret, 68, token, function () {
+    typeOut(titleText, msg.title, titleCaret, TITLE_SPEED, token, function () {
       if (token !== typeToken) return;
-      later(function () {
+      schedule(function () {
         if (token !== typeToken) return;
-        typeOut(bodyText, msg.body, bodyCaret, 38, token, function () {
+        typeOut(bodyText, msg.body, bodyCaret, BODY_SPEED, token, function () {
           if (token !== typeToken) return;
           finish();
         });
-      }, 300);
+      }, 320);
     });
   }
 
@@ -504,38 +586,59 @@
   }
 
   function run() {
+    runId++;
     clearTimers();
+    // 닫힌 봉투 상태로 즉시 초기화(되돌릴 때 전환 효과를 잠시 끔)
+    stage.classList.add("is-resetting");
     stage.classList.remove("is-open", "is-rising", "is-instant", "is-done");
     titleText.textContent = "";
     bodyText.textContent = "";
     hideCarets();
     setState("closed");
     void stage.offsetWidth; // 리플로우 강제
+    void card.offsetWidth;
 
-    if (reduceMotion) {
-      titleText.textContent = msg.title;
-      bodyText.textContent = msg.body;
-      stage.classList.add("is-instant", "is-done");
-      setState("done");
-      return;
+    var my = runId;
+    var begun = false;
+    function begin() {
+      if (begun || my !== runId) return;
+      begun = true;
+      stage.classList.remove("is-resetting");
+      schedule(function () {
+        stage.classList.add("is-open");
+        setState("opening");
+      }, T_FLAP);
+      schedule(function () {
+        stage.classList.add("is-rising");
+        setState("unfolding");
+      }, T_RISE);
+      schedule(function () {
+        startTyping();
+      }, T_TYPE);
     }
 
-    later(function () {
-      stage.classList.add("is-open");
-      setState("opening");
-    }, T_FLAP);
-    later(function () {
-      stage.classList.add("is-rising");
-      setState("unfolding");
-    }, T_RISE);
-    later(function () {
-      startTyping();
-    }, T_TYPE);
+    // 첫 화면(닫힌 봉투)이 실제로 그려진 뒤 타임라인 시작
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          if (my !== runId) return;
+          begin();
+        });
+      });
+      // rAF가 오지 않는 환경을 위한 타이머 보강(화면이 보일 때만)
+      timerIds.push(setTimeout(function () {
+        if (my !== runId) return;
+        if (!document.hidden) begin();
+      }, 320));
+    } else {
+      timerIds.push(setTimeout(function () { begin(); }, 60));
+    }
   }
 
   function showAll() {
+    runId++;
     clearTimers();
-    stage.classList.remove("is-open", "is-rising");
+    stage.classList.remove("is-resetting", "is-open", "is-rising");
     stage.classList.add("is-instant", "is-done");
     titleText.textContent = msg.title;
     bodyText.textContent = msg.body;
@@ -558,6 +661,7 @@
     signName: signName || null,
     hasSign: !!signName,
     message: msg,
+    timeline: { flap: T_FLAP, rise: T_RISE, type: T_TYPE, titleSpeed: TITLE_SPEED, bodySpeed: BODY_SPEED },
     getState: function () { return state; },
     replay: replay,
     skip: showAll
