@@ -216,21 +216,6 @@
     20%  {opacity:1}
     100% {opacity:1; -webkit-transform:translateY(0) rotateX(0deg) scale(1); transform:translateY(0) rotateX(0deg) scale(1)}
   }
-  .stage.is-instant .envelope{opacity:0; transition:none; -webkit-transition:none}
-  .stage.is-instant .card{-webkit-animation:none; animation:none; opacity:1; -webkit-transform:none; transform:none}
-  /* 다시 보기: 닫힌 봉투 상태로 즉시 되돌릴 때 전환 효과를 잠시 끔 */
-  .stage.is-resetting .envelope,
-  .stage.is-resetting .env-flap,
-  .stage.is-resetting .env-seal,
-  .stage.is-resetting .env-inner,
-  .stage.is-resetting .card,
-  .stage.is-resetting .sign{
-    transition:none !important;
-    -webkit-transition:none !important;
-    -webkit-animation:none !important;
-    animation:none !important;
-  }
-
   .eyebrow{
     margin:0 0 12px; padding-left:.34em;
     text-align:center;
@@ -309,7 +294,6 @@
   }
   .sign.is-off{display:none}
   .stage.is-done .sign{opacity:1; -webkit-transform:none; transform:none}
-  .stage.is-instant .sign{transition:none; -webkit-transition:none}
   .sign-label{
     font-size:10.5px; font-weight:700; letter-spacing:.24em; padding-left:.24em;
     color:var(--gold-text);
@@ -322,28 +306,111 @@
     word-break:keep-all;
   }
 
-  /* ---------- 미니 버튼 ---------- */
-  .actions{
-    margin-top:18px;
-    display:flex; justify-content:center; flex-wrap:wrap; gap:8px;
+  /* ---------- 첫 터치 안내 문구 (봉투 바로 아래) ---------- */
+  .open-hint{
+    position:absolute; left:50%;
+    top:calc(50% + min(286px, 78vw) * 0.3125 + 20px);
+    width:max-content; max-width:92vw;
+    -webkit-transform:translateX(-50%); transform:translateX(-50%);
+    padding:5px 12px; padding-left:calc(12px + .18em);
+    font-family:var(--sans);
+    font-size:12.5px; font-weight:600;
+    letter-spacing:.18em;
+    color:var(--gold-text);
+    white-space:nowrap;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity .45s ease;
+    -webkit-transition:opacity .45s ease;
   }
-  .mini-btn{
-    appearance:none;
-    font-family:inherit;
-    font-size:12.8px; font-weight:700; letter-spacing:-.2px;
-    color:var(--navy);
-    background:rgba(255,255,255,.66);
-    border:1px solid rgba(196,158,94,.55);
-    border-radius:999px;
-    padding:9px 15px;
-    cursor:pointer;
-    backdrop-filter:blur(4px);
-    -webkit-backdrop-filter:blur(4px);
-    transition:transform .15s ease, background .2s ease, box-shadow .2s ease;
+  .stage.is-waiting .open-hint{
+    opacity:.9;
+    -webkit-animation:hint-pulse 2.6s ease-in-out infinite;
+    animation:hint-pulse 2.6s ease-in-out infinite;
   }
-  .mini-btn:hover{background:rgba(255,255,255,.9)}
-  .mini-btn:active{transform:scale(.96); background:#fff; box-shadow:0 2px 8px rgba(124,91,42,.12)}
-  .mini-btn:focus-visible{outline:2px solid rgba(201,162,90,.85); outline-offset:2px}
+  @-webkit-keyframes hint-pulse{0%,100%{opacity:.42}50%{opacity:1}}
+  @keyframes hint-pulse{0%,100%{opacity:.42}50%{opacity:1}}
+
+  /* ---------- 첫 터치 전: 닫힌 봉투가 숨쉬듯 떠 있는 대기 상태 ---------- */
+  @-webkit-keyframes env-float{
+    0%,100%{-webkit-transform:translate(-50%,-50%); transform:translate(-50%,-50%)}
+    50%{-webkit-transform:translate(-50%, calc(-50% - 7px)); transform:translate(-50%, calc(-50% - 7px))}
+  }
+  @keyframes env-float{
+    0%,100%{-webkit-transform:translate(-50%,-50%); transform:translate(-50%,-50%)}
+    50%{-webkit-transform:translate(-50%, calc(-50% - 7px)); transform:translate(-50%, calc(-50% - 7px))}
+  }
+  @-webkit-keyframes seal-glow{
+    0%,100%{box-shadow:0 4px 10px rgba(108,74,20,.36), inset 0 0 0 2px rgba(255,246,219,.6), inset 0 0 0 4.5px rgba(158,113,42,.32), 0 0 0 0 rgba(232,201,142,0)}
+    50%{box-shadow:0 4px 12px rgba(108,74,20,.42), inset 0 0 0 2px rgba(255,246,219,.72), inset 0 0 0 4.5px rgba(158,113,42,.32), 0 0 18px 6px rgba(232,201,142,.55)}
+  }
+  @keyframes seal-glow{
+    0%,100%{box-shadow:0 4px 10px rgba(108,74,20,.36), inset 0 0 0 2px rgba(255,246,219,.6), inset 0 0 0 4.5px rgba(158,113,42,.32), 0 0 0 0 rgba(232,201,142,0)}
+    50%{box-shadow:0 4px 12px rgba(108,74,20,.42), inset 0 0 0 2px rgba(255,246,219,.72), inset 0 0 0 4.5px rgba(158,113,42,.32), 0 0 18px 6px rgba(232,201,142,.55)}
+  }
+  .stage.is-waiting .envelope{
+    -webkit-animation:env-float 4.2s ease-in-out infinite;
+    animation:env-float 4.2s ease-in-out infinite;
+  }
+  .stage.is-waiting .env-seal{
+    -webkit-animation:seal-glow 3.2s ease-in-out infinite;
+    animation:seal-glow 3.2s ease-in-out infinite;
+  }
+
+  /* ---------- 배경 음악 토글 (우측 상단 ♪) ---------- */
+  .bgm-toggle{
+    position:fixed; z-index:20;
+    top:max(12px, env(safe-area-inset-top));
+    right:max(12px, env(safe-area-inset-right));
+    width:40px; height:40px; padding:0;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:50%;
+    border:1px solid rgba(201,162,90,.52);
+    background:rgba(255,250,238,.55);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    box-shadow:0 4px 14px rgba(124,91,42,.14), inset 0 0 0 1px rgba(255,255,255,.38);
+    color:#A9823F;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:18px; line-height:1;
+    cursor:pointer; -webkit-appearance:none; appearance:none;
+    -webkit-tap-highlight-color:transparent;
+    opacity:.72;
+    transition:opacity .35s ease, transform .18s ease, background .3s ease, color .3s ease, box-shadow .3s ease;
+  }
+  .bgm-toggle .note{display:block; -webkit-transform:translateY(-.5px); transform:translateY(-.5px)}
+  .bgm-toggle::after{
+    content:""; position:absolute; left:50%; top:50%;
+    width:23px; height:1.5px; border-radius:2px;
+    background:linear-gradient(90deg, rgba(169,130,63,0), rgba(169,130,63,.8) 18%, rgba(169,130,63,.8) 82%, rgba(169,130,63,0));
+    -webkit-transform:translate(-50%,-50%) rotate(-45deg) scaleX(0);
+    transform:translate(-50%,-50%) rotate(-45deg) scaleX(0);
+    opacity:0; transition:opacity .3s ease, transform .35s ease;
+  }
+  .bgm-toggle.is-off{
+    opacity:.44; color:#B49B72;
+    background:rgba(255,250,238,.4);
+    box-shadow:0 3px 10px rgba(124,91,42,.1), inset 0 0 0 1px rgba(255,255,255,.25);
+  }
+  .bgm-toggle.is-off::after{
+    opacity:1;
+    -webkit-transform:translate(-50%,-50%) rotate(-45deg) scaleX(1);
+    transform:translate(-50%,-50%) rotate(-45deg) scaleX(1);
+  }
+  .bgm-toggle.is-playing{
+    opacity:.96;
+    -webkit-animation:bgm-breathe 2.9s ease-in-out infinite;
+    animation:bgm-breathe 2.9s ease-in-out infinite;
+  }
+  @-webkit-keyframes bgm-breathe{
+    0%,100%{box-shadow:0 4px 14px rgba(124,91,42,.14), 0 0 0 0 rgba(227,193,131,0), inset 0 0 0 1px rgba(255,255,255,.38); color:#A9823F}
+    50%{box-shadow:0 4px 18px rgba(124,91,42,.18), 0 0 15px 3px rgba(227,193,131,.46), inset 0 0 0 1px rgba(255,255,255,.58); color:#B98C46}
+  }
+  @keyframes bgm-breathe{
+    0%,100%{box-shadow:0 4px 14px rgba(124,91,42,.14), 0 0 0 0 rgba(227,193,131,0), inset 0 0 0 1px rgba(255,255,255,.38); color:#A9823F}
+    50%{box-shadow:0 4px 18px rgba(124,91,42,.18), 0 0 15px 3px rgba(227,193,131,.46), inset 0 0 0 1px rgba(255,255,255,.58); color:#B98C46}
+  }
+  .bgm-toggle:active{-webkit-transform:scale(.93); transform:scale(.93)}
+  .bgm-toggle:focus-visible{outline:2px solid rgba(201,162,90,.85); outline-offset:2px}
 
   @media (max-width:380px){
     .card{padding:30px 15px 24px}
@@ -356,21 +423,23 @@
     .ornament{margin:10px auto 12px}
     .message{line-height:1.86}
     .sign{margin-top:14px; padding-top:12px}
-    .actions{margin-top:12px}
   }
   @media (min-width:440px){
     .card{padding:38px 26px 30px}
   }
 
   /* 참고: 안드로이드·갤럭시·카톡 인앱 웹뷰에서 prefers-reduced-motion이 켜져 있어도
-     봉투 열림·카드 펼침·타이핑은 항상 재생한다(전체 글 바로 보기 버튼 제공). */
+     봉투 열림·카드 펼침·타이핑은 항상 재생한다. */
 </style>
 </head>
 <body>
 <div class="sunrise" aria-hidden="true"></div>
 <canvas id="sparkle" aria-hidden="true"></canvas>
 
-<main class="stage" id="stage">
+<audio id="bgm" src="bgm.mp3?v=1" loop preload="auto" playsinline></audio>
+<button type="button" class="bgm-toggle is-off" id="bgmToggle" aria-label="배경 음악 켜기" aria-pressed="false"><span class="note" aria-hidden="true">♪</span></button>
+
+<main class="stage is-waiting" id="stage">
   <div class="stage-inner">
     <div class="scene">
       <div class="envelope" id="envelope" aria-hidden="true">
@@ -380,6 +449,7 @@
         <div class="env-flap"></div>
         <div class="env-seal">2027</div>
       </div>
+      <div class="open-hint" id="openHint" aria-hidden="true">터치해서 열어 보세요</div>
 
       <article class="card" id="card" aria-label="2027년 새해 인사 카드">
         <div class="card-inner">
@@ -401,11 +471,6 @@
           </div>
         </div>
       </article>
-    </div>
-
-    <div class="actions">
-      <button type="button" class="mini-btn" id="replayBtn">다시 보기</button>
-      <button type="button" class="mini-btn" id="skipBtn">전체 글 바로 보기</button>
     </div>
   </div>
 </main>
@@ -448,8 +513,6 @@
   var bodyCaret = document.getElementById("bodyCaret");
   var signEl = document.getElementById("sign");
   var signNameEl = document.getElementById("signName");
-  var replayBtn = document.getElementById("replayBtn");
-  var skipBtn = document.getElementById("skipBtn");
 
   // 카드 내용/보내는 사람 반영 (미리보기·접근성 라벨 포함)
   titleGhost.textContent = msg.title;
@@ -588,9 +651,7 @@
   function run() {
     runId++;
     clearTimers();
-    // 닫힌 봉투 상태로 즉시 초기화(되돌릴 때 전환 효과를 잠시 끔)
-    stage.classList.add("is-resetting");
-    stage.classList.remove("is-open", "is-rising", "is-instant", "is-done");
+    stage.classList.remove("is-waiting", "is-open", "is-rising", "is-done");
     titleText.textContent = "";
     bodyText.textContent = "";
     hideCarets();
@@ -603,7 +664,6 @@
     function begin() {
       if (begun || my !== runId) return;
       begun = true;
-      stage.classList.remove("is-resetting");
       schedule(function () {
         stage.classList.add("is-open");
         setState("opening");
@@ -635,24 +695,130 @@
     }
   }
 
-  function showAll() {
-    runId++;
-    clearTimers();
-    stage.classList.remove("is-resetting", "is-open", "is-rising");
-    stage.classList.add("is-instant", "is-done");
-    titleText.textContent = msg.title;
-    bodyText.textContent = msg.body;
-    hideCarets();
-    setState("done");
+  // ---------- 배경 음악 (잔잔한 피아노) ----------
+  var bgm = document.getElementById("bgm");
+  var bgmToggle = document.getElementById("bgmToggle");
+  var BGM_VOLUME = 0.42;
+  var bgmWanted = true;   // 음악을 틀어 둘 의사 (♪ 버튼으로 끄면 false)
+  var bgmPlaying = false; // 실제로 소리가 나고 있는지
+  var bgmFade = 0;
+  var opened = false;     // 카드가 열렸는지 (첫 터치 전에는 닫힌 봉투만)
+
+  bgm.volume = 0;
+  if ("playsInline" in bgm) bgm.playsInline = true;
+
+  function setBgmUi() {
+    var on = bgmPlaying;
+    bgmToggle.classList.toggle("is-playing", on);
+    bgmToggle.classList.toggle("is-off", !on);
+    bgmToggle.setAttribute("aria-pressed", on ? "true" : "false");
+    bgmToggle.setAttribute("aria-label", on ? "배경 음악 끄기" : "배경 음악 켜기");
   }
 
-  function replay() {
-    window.scrollTo(0, 0);
-    run();
+  function stopBgmFade() {
+    if (bgmFade) { clearInterval(bgmFade); bgmFade = 0; }
   }
 
-  replayBtn.addEventListener("click", replay);
-  skipBtn.addEventListener("click", showAll);
+  function fadeBgm(target, ms, done) {
+    stopBgmFade();
+    var from = bgm.volume;
+    var start = Date.now();
+    if (!ms) {
+      try { bgm.volume = target; } catch (e) {}
+      if (done) done();
+      return;
+    }
+    bgmFade = setInterval(function () {
+      var t = Math.min(1, (Date.now() - start) / ms);
+      var v = from + (target - from) * t;
+      try { bgm.volume = Math.max(0, Math.min(1, v)); } catch (e) {}
+      if (t >= 1) {
+        stopBgmFade();
+        if (done) done();
+      }
+    }, 30);
+  }
+
+  function playBgm() {
+    if (!bgmWanted || bgmPlaying) return;
+    stopBgmFade();
+    try { bgm.volume = 0; } catch (e) {}
+    var p = null;
+    try { p = bgm.play(); } catch (e) { p = null; }
+    if (p && typeof p.then === "function") {
+      p.then(function () {
+        if (!bgmWanted) { try { bgm.pause(); } catch (e) {} return; }
+        bgmPlaying = true;
+        setBgmUi();
+        fadeBgm(BGM_VOLUME, 1500);
+      }, function () {
+        bgmPlaying = false;
+        setBgmUi();
+      });
+    } else {
+      bgmPlaying = !bgm.paused;
+      setBgmUi();
+      if (bgmPlaying) fadeBgm(BGM_VOLUME, 1500);
+    }
+  }
+
+  function pauseBgm() {
+    if (!bgmPlaying && bgm.paused) { setBgmUi(); return; }
+    bgmPlaying = false;
+    setBgmUi();
+    fadeBgm(0, 450, function () { try { bgm.pause(); } catch (e) {} });
+  }
+
+  function toggleBgm() {
+    if (bgmPlaying) {
+      bgmWanted = false;
+      pauseBgm();
+    } else {
+      bgmWanted = true;
+      playBgm();
+    }
+  }
+
+  bgmToggle.addEventListener("click", function (e) {
+    e.stopPropagation();
+    toggleBgm();
+  });
+
+  bgm.addEventListener("ended", function () {
+    if (!bgmWanted) return;
+    try { bgm.currentTime = 0; bgm.play(); } catch (e) {}
+  });
+
+  // ---------- 첫 터치로 초대장 열기 ----------
+  function openCard() {
+    if (opened) return;
+    opened = true;
+    run();       // 봉투 열림 → 3D 펼침 → 타이핑
+    playBgm();   // 같은 터치(사용자 제스처) 안에서 음악 재생 허용
+  }
+
+  function onTouchStart(e) {
+    if (e && e.target && e.target.closest && e.target.closest("#bgmToggle")) return;
+    openCard();
+  }
+  function onTouchEnd(e) {
+    if (e && e.target && e.target.closest && e.target.closest("#bgmToggle")) return;
+    // 터치 시작에서 오디오가 막힌 환경(일부 iOS)을 위해 touchend/click에서도 한 번 더 시도
+    if (opened && !bgmPlaying && bgmWanted) playBgm();
+  }
+  var passiveOpt = false;
+  try { passiveOpt = { passive: true }; } catch (e) { passiveOpt = false; }
+  document.addEventListener("pointerdown", onTouchStart, passiveOpt);
+  document.addEventListener("touchstart", onTouchStart, passiveOpt);
+  document.addEventListener("touchend", onTouchEnd, passiveOpt);
+  document.addEventListener("click", onTouchEnd, passiveOpt);
+  document.addEventListener("keydown", function (e) {
+    if (e.target && e.target.closest && e.target.closest("#bgmToggle")) return;
+    if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") openCard();
+  });
+
+  setState("waiting");
+  setBgmUi();
 
   // 상태 노출 (검증용)
   window.__newyear = {
@@ -663,11 +829,16 @@
     message: msg,
     timeline: { flap: T_FLAP, rise: T_RISE, type: T_TYPE, titleSpeed: TITLE_SPEED, bodySpeed: BODY_SPEED },
     getState: function () { return state; },
-    replay: replay,
-    skip: showAll
+    open: openCard,
+    bgm: {
+      el: bgm,
+      toggle: toggleBgm,
+      isPlaying: function () { return bgmPlaying; },
+      isWanted: function () { return bgmWanted; },
+      getVolume: function () { return bgm.volume; },
+      isOpened: function () { return opened; }
+    }
   };
-
-  run();
 
   // ---------- 금빛 입자 / 별빛 배경 ----------
   (function sparkles() {
