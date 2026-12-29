@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027년 새해 복 많이 받으세요 | 새해 인사 카드</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FDF8F0">
+<meta name="description" content="따뜻한 마음을 담아 전하는 2027년 새해 인사 카드">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2027 새해 인사 카드">
+<meta property="og:title" content="2027년 새해 복 많이 받으세요">
+<meta property="og:description" content="따뜻한 마음을 담아 전하는 2027년 새해 인사 — 눌러서 카드를 열어 보세요">
+<meta property="og:url" content="https://moongi-phone.github.io/GitHub/newyear-2027/">
+<meta property="og:image" content="https://moongi-phone.github.io/GitHub/newyear-2027/og-newyear.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027년 새해 복 많이 받으세요">
+<meta name="twitter:description" content="따뜻한 마음을 담아 전하는 2027년 새해 인사 카드">
+<meta name="twitter:image" content="https://moongi-phone.github.io/GitHub/newyear-2027/og-newyear.jpg?v=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FFF8E8'/%3E%3Cstop offset='1' stop-color='%23EFD3A0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='38' r='13' fill='%23D9AE64'/%3E%3Cpath d='M14 44h36' stroke='%231E324D' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --cream:#FDF8F0;
+    --cream-deep:#F6E7CC;
+    --gold:#C9A25A;
+    --gold-soft:#E8C98E;
+    --gold-text:#A9823F;
+    --navy:#1E324D;
+    --navy-soft:#2A3F5A;
+    --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","Noto Serif CJK KR",Georgia,serif;
+    --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{background:#FDF8F0}
+  body{
+    min-height:100svh;
+    color:var(--navy);
+    font-family:var(--sans);
+    background:
+      radial-gradient(110% 58% at 50% 0%, #FFFCF4 0%, rgba(255,252,244,0) 62%),
+      linear-gradient(180deg,#FDF8F0 0%, #FAF0DD 46%, #F3DFBB 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    -webkit-text-size-adjust:100%;
+  }
+
+  /* 은은한 일출 글로우 */
+  .sunrise{
+    position:fixed; left:50%; bottom:-30vh; width:150vw; height:80vh;
+    transform:translateX(-50%);
+    background:radial-gradient(closest-side, rgba(255,225,164,.62) 0%, rgba(255,225,164,.28) 42%, rgba(255,225,164,0) 72%);
+    filter:blur(6px);
+    pointer-events:none; z-index:0;
+  }
+  #sparkle{
+    position:fixed; inset:0; width:100%; height:100%;
+    pointer-events:none; z-index:0;
+  }
+
+  .stage{
+    position:relative; z-index:1;
+    min-height:100svh; min-height:100dvh;
+    display:flex; flex-direction:column; align-items:center;
+    padding:20px 14px 18px;
+    padding-top:max(20px, env(safe-area-inset-top));
+    padding-bottom:max(18px, env(safe-area-inset-bottom));
+  }
+  .stage-inner{
+    margin:auto; width:100%; max-width:420px;
+    display:flex; flex-direction:column; align-items:center;
+  }
+
+  /* ---------- 장면: 봉투 + 카드 ---------- */
+  .scene{
+    position:relative; width:100%;
+    display:flex; justify-content:center; align-items:center;
+    perspective:1100px; perspective-origin:50% 38%;
+  }
+
+  .envelope{
+    position:absolute; left:50%; top:50%;
+    width:min(286px, 78vw); aspect-ratio:1.6 / 1;
+    transform:translate(-50%,-50%);
+    transform-style:preserve-3d;
+    z-index:1; pointer-events:none;
+    transition:opacity .55s ease .22s, transform .65s cubic-bezier(.4,0,.2,1) .22s;
+    will-change:transform, opacity;
+  }
+  .env-body{
+    position:absolute; inset:0; border-radius:12px;
+    background:linear-gradient(155deg,#FFFDF8 0%, #FBF1DD 46%, #F0DCB6 100%);
+    box-shadow:
+      0 22px 46px rgba(128,92,38,.24),
+      0 2px 6px rgba(128,92,38,.10),
+      inset 0 0 0 1px rgba(204,166,102,.55);
+    transform:translateZ(2px);
+    overflow:hidden;
+  }
+  .env-body::before,
+  .env-body::after{
+    content:""; position:absolute; top:0; bottom:0; width:52%;
+    background:rgba(214,178,116,.14);
+  }
+  .env-body::before{left:0; clip-path:polygon(0 0, 100% 52%, 0 100%)}
+  .env-body::after{right:0; clip-path:polygon(100% 0, 0 52%, 100% 100%)}
+  .env-inner{
+    position:absolute; left:7px; right:7px; top:7px; bottom:26%;
+    border-radius:8px;
+    background:linear-gradient(180deg,#E9D2A8 0%, #F5E6C9 100%);
+    box-shadow:inset 0 5px 12px rgba(116,82,32,.20);
+    opacity:0; transition:opacity .35s ease .08s;
+    transform:translateZ(2.4px);
+  }
+  .env-fold{
+    position:absolute; inset:0;
+    clip-path:polygon(0 100%, 50% 32%, 100% 100%);
+    background:linear-gradient(180deg,#FCF3E1 0%, #F4E4C3 55%, #EBD3A6 100%);
+    border-radius:0 0 12px 12px;
+    transform:translateZ(3px);
+    filter:drop-shadow(0 -1px 0 rgba(184,143,78,.35));
+  }
+  .env-flap{
+    position:absolute; top:0; left:0; width:100%; height:62%;
+    clip-path:polygon(0 0, 100% 0, 50% 100%);
+    background:linear-gradient(180deg,#FDF6E7 0%, #F3E1BC 62%, #E7CB99 100%);
+    transform-origin:50% 0%;
+    transform:rotateX(0deg) translateZ(4px);
+    transition:transform .78s cubic-bezier(.55,.06,.28,1);
+    will-change:transform;
+    filter:drop-shadow(0 2px 3px rgba(120,88,38,.16));
+  }
+  .env-seal{
+    position:absolute; left:50%; top:56%;
+    width:48px; height:48px; border-radius:50%;
+    transform:translate(-50%,-50%) translateZ(5px);
+    background:radial-gradient(circle at 34% 28%, #F7E3B6 0%, #E1BE7C 46%, #C3974C 78%, #A87A34 100%);
+    box-shadow:
+      0 4px 10px rgba(108,74,20,.36),
+      inset 0 0 0 2px rgba(255,246,219,.6),
+      inset 0 0 0 4.5px rgba(158,113,42,.32);
+    display:flex; align-items:center; justify-content:center;
+    color:#5B4019; font-family:var(--serif); font-weight:700;
+    font-size:12.5px; letter-spacing:.03em;
+    transition:transform .38s ease, opacity .38s ease;
+  }
+
+  .stage.is-open .env-flap{transform:rotateX(-168deg) translateZ(4px)}
+  .stage.is-open .env-inner{opacity:1}
+  .stage.is-open .env-seal{opacity:0; transform:translate(-50%,-50%) translateZ(5px) scale(.45)}
+  .stage.is-rising .envelope{
+    opacity:0;
+    transform:translate(-50%, calc(-50% + 54px)) scale(.9);
+  }
+
+  /* ---------- 카드 ---------- */
+  .card{
+    position:relative; z-index:2; width:100%;
+    margin:0;
+    padding:34px 16px 26px;
+    border-radius:22px;
+    background:linear-gradient(168deg,#FFFEFA 0%, #FFFBF2 46%, #FBF2DF 100%);
+    box-shadow:
+      0 28px 60px rgba(124,91,42,.20),
+      0 6px 16px rgba(124,91,42,.10),
+      inset 0 0 0 1px rgba(204,166,102,.50);
+    transform-origin:50% 100%;
+    opacity:0;
+    transform:translateY(132px) rotateX(-74deg) scale(.82);
+    backface-visibility:hidden;
+    will-change:transform, opacity;
+  }
+  .card::before{
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:radial-gradient(86% 42% at 50% 0%, rgba(255,226,160,.38) 0%, rgba(255,226,160,0) 70%);
+  }
+  .card-inner{position:relative}
+
+  .stage.is-rising .card{
+    animation:card-unfold .98s cubic-bezier(.18,.78,.24,1) forwards;
+  }
+  @keyframes card-unfold{
+    0%   {opacity:0; transform:translateY(136px) rotateX(-76deg) scale(.80)}
+    22%  {opacity:1}
+    100% {opacity:1; transform:translateY(0) rotateX(0deg) scale(1)}
+  }
+  .stage.is-instant .envelope{opacity:0; transition:none}
+  .stage.is-instant .card{animation:none; opacity:1; transform:none}
+
+  .eyebrow{
+    margin:0 0 12px; padding-left:.34em;
+    text-align:center;
+    font-size:clamp(9.5px, 2.65vw, 11px);
+    font-weight:700; letter-spacing:.34em;
+    color:var(--gold-text);
+  }
+  .title{
+    position:relative;
+    margin:0;
+    text-align:center;
+    font-family:var(--serif);
+    font-weight:800;
+    font-size:clamp(23px, 6.9vw, 29px);
+    line-height:1.44;
+    letter-spacing:-.6px;
+    color:var(--navy);
+    word-break:keep-all;
+  }
+  .title .ghost{visibility:hidden}
+  .title .typed{position:absolute; inset:0; display:block}
+
+  .ornament{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin:14px auto 16px;
+  }
+  .ornament .line{
+    width:46px; height:1px;
+    background:linear-gradient(90deg, rgba(201,162,90,0), rgba(201,162,90,.85));
+  }
+  .ornament .line:last-child{
+    background:linear-gradient(90deg, rgba(201,162,90,.85), rgba(201,162,90,0));
+  }
+  .ornament .gem{
+    width:6px; height:6px; transform:rotate(45deg);
+    background:linear-gradient(135deg,#E3C183,#B98C46);
+    box-shadow:0 0 0 2.5px rgba(201,162,90,.14);
+  }
+
+  .message{
+    position:relative;
+    text-align:center;
+    font-family:var(--sans);
+    font-size:clamp(14px, 3.95vw, 16px);
+    line-height:1.95;
+    letter-spacing:-.2px;
+    color:var(--navy-soft);
+    white-space:pre-wrap;
+    word-break:keep-all;
+    overflow-wrap:normal;
+  }
+  .message .ghost{visibility:hidden; display:block}
+  .message .typed{position:absolute; inset:0; display:block}
+
+  .caret{
+    display:inline-block;
+    width:2px; height:.95em;
+    margin-left:3px;
+    vertical-align:-.12em;
+    border-radius:2px;
+    background:linear-gradient(180deg,#D9B26A,#B98C46);
+    animation:caret-blink .9s steps(2, start) infinite;
+  }
+  .caret.is-hidden{display:none}
+  @keyframes caret-blink{0%,100%{opacity:1} 50%{opacity:0}}
+
+  .sign{
+    margin-top:22px; padding-top:16px;
+    border-top:1px solid rgba(198,160,98,.34);
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+    text-align:center;
+    opacity:0; transform:translateY(6px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .stage.is-done .sign{opacity:1; transform:none}
+  .sign-label{
+    font-size:10.5px; font-weight:700; letter-spacing:.24em; padding-left:.24em;
+    color:var(--gold-text);
+  }
+  .sign-name{
+    font-family:var(--serif); font-weight:700;
+    font-size:clamp(17px, 4.7vw, 20px);
+    letter-spacing:-.3px;
+    color:var(--navy);
+    word-break:keep-all;
+  }
+
+  /* ---------- 미니 버튼 ---------- */
+  .actions{
+    margin-top:18px;
+    display:flex; justify-content:center; flex-wrap:wrap; gap:8px;
+  }
+  .mini-btn{
+    appearance:none;
+    font-family:inherit;
+    font-size:12.8px; font-weight:700; letter-spacing:-.2px;
+    color:var(--navy);
+    background:rgba(255,255,255,.66);
+    border:1px solid rgba(196,158,94,.55);
+    border-radius:999px;
+    padding:9px 15px;
+    cursor:pointer;
+    backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px);
+    transition:transform .15s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .mini-btn:hover{background:rgba(255,255,255,.9)}
+  .mini-btn:active{transform:scale(.96); background:#fff; box-shadow:0 2px 8px rgba(124,91,42,.12)}
+  .mini-btn:focus-visible{outline:2px solid rgba(201,162,90,.85); outline-offset:2px}
+
+  @media (max-width:380px){
+    .card{padding:30px 15px 24px}
+    .sign{margin-top:18px; padding-top:14px}
+  }
+  @media (min-width:440px){
+    .card{padding:38px 26px 30px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .envelope{display:none !important}
+    .card{opacity:1 !important; transform:none !important; animation:none !important}
+    .sign{opacity:1 !important; transform:none !important; transition:none !important}
+    .caret{display:none !important}
+    .env-flap,.env-seal,.env-inner,.envelope{transition:none !important}
+    .mini-btn{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="sunrise" aria-hidden="true"></div>
+<canvas id="sparkle" aria-hidden="true"></canvas>
+
+<main class="stage" id="stage">
+  <div class="stage-inner">
+    <div class="scene">
+      <div class="envelope" id="envelope" aria-hidden="true">
+        <div class="env-body"></div>
+        <div class="env-inner"></div>
+        <div class="env-fold"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal">2027</div>
+      </div>
+
+      <article class="card" id="card" aria-label="2027년 새해 인사 카드">
+        <div class="card-inner">
+          <p class="eyebrow">HAPPY NEW YEAR 2027</p>
+          <h1 class="title">
+            <span class="ghost" id="titleGhost" aria-hidden="true">2027년 새해 복 많이 받으세요</span>
+            <span class="typed" aria-hidden="true"><span id="titleText"></span><span class="caret is-hidden" id="titleCaret"></span></span>
+          </h1>
+          <div class="ornament" aria-hidden="true">
+            <span class="line"></span><span class="gem"></span><span class="line"></span>
+          </div>
+          <div class="message">
+            <span class="ghost" id="bodyGhost" aria-hidden="true"></span>
+            <span class="typed" aria-hidden="true"><span id="bodyText"></span><span class="caret is-hidden" id="bodyCaret"></span></span>
+          </div>
+          <div class="sign" id="sign">
+            <span class="sign-label">보내는 사람</span>
+            <span class="sign-name" id="signName">소중한 마음을 담아 드림</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="mini-btn" id="replayBtn">다시 보기</button>
+      <button type="button" class="mini-btn" id="skipBtn">전체 글 바로 보기</button>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var params = new URLSearchParams(window.location.search);
+  var toKey = (params.get("to") || "").toLowerCase();
+  var variant = (toKey === "church" || toKey === "family") ? toKey : "general";
+
+  var MESSAGES = {
+    general: {
+      title: "2027년 새해 복 많이 받으세요",
+      body: "2027년 새해가 밝았습니다.\n\n지난 한 해 함께해 주시고\n마음 나눠 주셔서 진심으로 감사합니다.\n\n새해에는 근심은 가벼워지고\n웃음과 평안이 집안 가득 머무시길 바랍니다.\n\n소망하시는 모든 일 순조롭게 이루어지시고\n늘 건강하고 행복한 한 해 되세요."
+    },
+    church: {
+      title: "2027년 새해 복 많이 받으세요",
+      body: "2027년 새해가 밝았습니다.\n\n지난 한 해 기도와 사랑으로\n함께해 주셔서 진심으로 감사합니다.\n\n맞이하는 새해에도 하나님의 사랑과 축복이\n함께 하시길 기도합니다 🙏\n\n늘 영육 간에 강건하시고\n평강과 기쁨이 넘치는 복된 한 해 되세요."
+    },
+    family: {
+      title: "2027년 새해 복 많이 받으세요",
+      body: "2027년 새해가 밝았습니다.\n\n지난 한 해 서로 아껴 주고\n곁을 지켜 줘서 정말 고마워요.\n\n새해에는 걱정보다 웃을 일이 훨씬 많고\n우리 가족 모두 건강하고 평안하길 바랍니다.\n\n올 한 해도 함께 행복하게 보내요.\n사랑합니다."
+    }
+  };
+
+  var msg = MESSAGES[variant];
+
+  var rawFrom = (params.get("from") || "").replace(/\s+/g, " ").trim().slice(0, 26);
+  var signName = "소중한 마음을 담아 드림";
+  if (rawFrom) signName = /(드림|올림)$/.test(rawFrom) ? rawFrom : rawFrom + " 드림";
+
+  var stage = document.getElementById("stage");
+  var card = document.getElementById("card");
+  var titleGhost = document.getElementById("titleGhost");
+  var bodyGhost = document.getElementById("bodyGhost");
+  var titleText = document.getElementById("titleText");
+  var bodyText = document.getElementById("bodyText");
+  var titleCaret = document.getElementById("titleCaret");
+  var bodyCaret = document.getElementById("bodyCaret");
+  var signNameEl = document.getElementById("signName");
+  var replayBtn = document.getElementById("replayBtn");
+  var skipBtn = document.getElementById("skipBtn");
+
+  // 카드 내용/보내는 사람 반영 (미리보기·접근성 라벨 포함)
+  titleGhost.textContent = msg.title;
+  bodyGhost.textContent = msg.body;
+  signNameEl.textContent = signName;
+  document.title = msg.title + " | 새해 인사 카드";
+  card.setAttribute("aria-label",
+    msg.title + ". " + msg.body.replace(/\s*\n+\s*/g, " ") + ". 보내는 사람 " + signName);
+
+  var reduceMotion = false;
+  try {
+    reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) { reduceMotion = false; }
+
+  // ---------- 타임라인 ----------
+  var T_FLAP = 400;    // 봉투 뚜껑 열림
+  var T_RISE = 880;    // 카드가 떠오르며 3D로 펼쳐짐
+  var T_TYPE = 1320;   // 타이핑 시작
+  var timers = [];
+  var state = "closed";
+  var typeToken = 0;
+
+  function setState(s) {
+    state = s;
+    document.documentElement.setAttribute("data-card-state", s);
+  }
+  function later(fn, ms) {
+    var id = setTimeout(fn, ms);
+    timers.push(id);
+    return id;
+  }
+  function clearTimers() {
+    while (timers.length) clearTimeout(timers.pop());
+    typeToken++;
+  }
+  function hideCarets() {
+    titleCaret.classList.add("is-hidden");
+    bodyCaret.classList.add("is-hidden");
+  }
+
+  function typeOut(el, text, caret, speed, token, done) {
+    var i = 0;
+    caret.classList.remove("is-hidden");
+    function step() {
+      if (token !== typeToken) return;
+      if (i >= text.length) {
+        caret.classList.add("is-hidden");
+        if (done) done();
+        return;
+      }
+      var ch = text.charAt(i++);
+      el.textContent += ch;
+      var delay = speed;
+      if (ch === "." || ch === "!" || ch === "?") delay += 190;
+      else if (ch === ",") delay += 70;
+      else if (ch === "\n") delay += 55;
+      later(step, delay);
+    }
+    step();
+  }
+
+  function startTyping() {
+    setState("typing");
+    var token = typeToken;
+    typeOut(titleText, msg.title, titleCaret, 68, token, function () {
+      if (token !== typeToken) return;
+      later(function () {
+        if (token !== typeToken) return;
+        typeOut(bodyText, msg.body, bodyCaret, 38, token, function () {
+          if (token !== typeToken) return;
+          finish();
+        });
+      }, 300);
+    });
+  }
+
+  function finish() {
+    hideCarets();
+    stage.classList.remove("is-typing");
+    stage.classList.add("is-done");
+    setState("done");
+  }
+
+  function run() {
+    clearTimers();
+    stage.classList.remove("is-open", "is-rising", "is-instant", "is-done");
+    titleText.textContent = "";
+    bodyText.textContent = "";
+    hideCarets();
+    setState("closed");
+    void stage.offsetWidth; // 리플로우 강제
+
+    if (reduceMotion) {
+      titleText.textContent = msg.title;
+      bodyText.textContent = msg.body;
+      stage.classList.add("is-instant", "is-done");
+      setState("done");
+      return;
+    }
+
+    later(function () {
+      stage.classList.add("is-open");
+      setState("opening");
+    }, T_FLAP);
+    later(function () {
+      stage.classList.add("is-rising");
+      setState("unfolding");
+    }, T_RISE);
+    later(function () {
+      startTyping();
+    }, T_TYPE);
+  }
+
+  function showAll() {
+    clearTimers();
+    stage.classList.remove("is-open", "is-rising");
+    stage.classList.add("is-instant", "is-done");
+    titleText.textContent = msg.title;
+    bodyText.textContent = msg.body;
+    hideCarets();
+    setState("done");
+  }
+
+  function replay() {
+    window.scrollTo(0, 0);
+    run();
+  }
+
+  replayBtn.addEventListener("click", replay);
+  skipBtn.addEventListener("click", showAll);
+
+  // 상태 노출 (검증용)
+  window.__newyear = {
+    variant: variant,
+    from: rawFrom || null,
+    signName: signName,
+    message: msg,
+    getState: function () { return state; },
+    replay: replay,
+    skip: showAll
+  };
+
+  run();
+
+  // ---------- 금빛 입자 / 별빛 배경 ----------
+  (function sparkles() {
+    var canvas = document.getElementById("sparkle");
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    var w = 0, h = 0, dpr = 1, particles = [];
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function make() {
+      particles = [];
+      var count = Math.max(26, Math.min(48, Math.round(w * h / 11000)));
+      for (var i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.6 + 0.7,
+          vy: -(Math.random() * 0.16 + 0.05),
+          vx: (Math.random() - 0.5) * 0.07,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.014 + 0.005,
+          base: Math.random() * 0.28 + 0.16,
+          star: Math.random() < 0.24
+        });
+      }
+    }
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        if (!reduceMotion) {
+          p.phase += p.speed;
+          p.y += p.vy;
+          p.x += p.vx;
+          if (p.y < -12) { p.y = h + 12; p.x = Math.random() * w; }
+          if (p.x < -12) p.x = w + 12;
+          if (p.x > w + 12) p.x = -12;
+        }
+        var alpha = p.base * (0.55 + 0.45 * Math.sin(p.phase));
+        if (p.star) {
+          var s = p.r * 3.1;
+          ctx.fillStyle = "rgba(196, 150, 76, " + alpha.toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y - s);
+          ctx.quadraticCurveTo(p.x, p.y, p.x + s, p.y);
+          ctx.quadraticCurveTo(p.x, p.y, p.x, p.y + s);
+          ctx.quadraticCurveTo(p.x, p.y, p.x - s, p.y);
+          ctx.quadraticCurveTo(p.x, p.y, p.x, p.y - s);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = "rgba(206, 160, 86, " + alpha.toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+    function loop() {
+      draw();
+      if (!reduceMotion) requestAnimationFrame(loop);
+    }
+    resize();
+    make();
+    loop();
+    window.addEventListener("resize", function () {
+      resize();
+      make();
+      if (reduceMotion) draw();
+    });
+  })();
+})();
+</script>
+</body>
+</html>
