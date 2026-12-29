@@ -265,6 +265,7 @@
     opacity:0; transform:translateY(6px);
     transition:opacity .7s ease, transform .7s ease;
   }
+  .sign.is-off{display:none}
   .stage.is-done .sign{opacity:1; transform:none}
   .stage.is-instant .sign{transition:none}
   .sign-label{
@@ -399,8 +400,7 @@
   var msg = MESSAGES[variant];
 
   var rawFrom = (params.get("from") || "").replace(/\s+/g, " ").trim().slice(0, 26);
-  var signName = "소중한 마음을 담아 드림";
-  if (rawFrom) signName = /(드림|올림)$/.test(rawFrom) ? rawFrom : rawFrom + " 드림";
+  var signName = rawFrom ? (/(드림|올림)$/.test(rawFrom) ? rawFrom : rawFrom + " 드림") : "";
 
   var stage = document.getElementById("stage");
   var card = document.getElementById("card");
@@ -410,6 +410,7 @@
   var bodyText = document.getElementById("bodyText");
   var titleCaret = document.getElementById("titleCaret");
   var bodyCaret = document.getElementById("bodyCaret");
+  var signEl = document.getElementById("sign");
   var signNameEl = document.getElementById("signName");
   var replayBtn = document.getElementById("replayBtn");
   var skipBtn = document.getElementById("skipBtn");
@@ -417,10 +418,16 @@
   // 카드 내용/보내는 사람 반영 (미리보기·접근성 라벨 포함)
   titleGhost.textContent = msg.title;
   bodyGhost.textContent = msg.body;
-  signNameEl.textContent = signName;
   document.title = msg.title + " | 새해 인사 카드";
-  card.setAttribute("aria-label",
-    msg.title + ". " + msg.body.replace(/\s*\n+\s*/g, " ") + ". 보내는 사람 " + signName);
+  var ariaText = msg.title + ". " + msg.body.replace(/\s*\n+\s*/g, " ");
+  if (signName) {
+    signNameEl.textContent = signName;
+    card.setAttribute("aria-label", ariaText + ". 보내는 사람 " + signName);
+  } else {
+    // 이름이 없으면(단톡방 발송 등) 서명 없이 인사말만 깔끔하게
+    signEl.classList.add("is-off");
+    card.setAttribute("aria-label", ariaText);
+  }
 
   var reduceMotion = false;
   try {
@@ -548,7 +555,8 @@
   window.__newyear = {
     variant: variant,
     from: rawFrom || null,
-    signName: signName,
+    signName: signName || null,
+    hasSign: !!signName,
     message: msg,
     getState: function () { return state; },
     replay: replay,
