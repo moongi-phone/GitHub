@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027년 새해 인사 카드 보내기 (보내는 분용) | 새해 인사 카드</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FDF8F0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027년 새해 복 많이 받으세요">
+<meta property="og:description" content="따뜻한 마음을 담아 전하는 2027년 새해 인사 — 눌러서 카드를 열어 보세요">
+<meta property="og:image" content="https://moongi-phone.github.io/GitHub/newyear-2027/og-newyear.jpg?v=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FFF8E8'/%3E%3Cstop offset='1' stop-color='%23EFD3A0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='38' r='13' fill='%23D9AE64'/%3E%3Cpath d='M14 44h36' stroke='%231E324D' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --cream:#FDF8F0;
+    --gold:#C9A25A;
+    --gold-text:#A9823F;
+    --navy:#1E324D;
+    --navy-soft:#2A3F5A;
+    --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","Noto Serif CJK KR",Georgia,serif;
+    --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--sans);
+    color:var(--navy);
+    background:
+      radial-gradient(110% 55% at 50% 0%, #FFFCF4 0%, rgba(255,252,244,0) 62%),
+      linear-gradient(180deg,#FDF8F0 0%, #FAF0DD 46%, #F3DFBB 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    -webkit-text-size-adjust:100%;
+    padding:18px 14px 44px;
+  }
+  .wrap{max-width:520px;margin:0 auto}
+
+  .brand{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--gold-text);letter-spacing:.04em;margin-bottom:14px}
+  .brand .mark{color:var(--gold);font-size:13px}
+
+  .nav{display:flex;align-items:center;gap:6px;margin:0 0 14px;font-size:12.5px;font-weight:800;flex-wrap:wrap;justify-content:center}
+  .nav a{color:var(--navy);text-decoration:none;background:rgba(255,255,255,.72);border:1px solid rgba(196,158,94,.5);border-radius:999px;padding:7px 13px;display:inline-block}
+  .nav a:active{background:#fff}
+  .nav.bottom{margin:18px 0 0}
+
+  .card{
+    background:linear-gradient(168deg,#FFFEFA 0%, #FFFBF2 48%, #FCF3E2 100%);
+    border-radius:22px;padding:24px 17px 22px;
+    box-shadow:0 22px 48px rgba(124,91,42,.16), 0 4px 12px rgba(124,91,42,.08), inset 0 0 0 1px rgba(204,166,102,.5);
+  }
+  .badge{display:inline-block;background:rgba(201,162,90,.14);color:var(--gold-text);font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 11px;letter-spacing:-.1px}
+  h1{font-family:var(--serif);font-size:22px;line-height:1.36;margin:11px 0 5px;letter-spacing:-.7px;font-weight:800;color:var(--navy);word-break:keep-all}
+  .sub{font-size:13.4px;color:#6B665A;margin:0;line-height:1.62;word-break:keep-all}
+  .sub b{color:var(--navy);font-weight:800}
+
+  /* 대상 선택 탭 */
+  .section-label{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#7A6E5A;margin:20px 0 8px;letter-spacing:-.1px}
+  .tabs{
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;
+    background:rgba(201,162,90,.13);
+    border:1px solid rgba(196,158,94,.35);
+    border-radius:17px;padding:5px;
+  }
+  .tab{
+    appearance:none;border:0;border-radius:12px;background:transparent;
+    font-family:inherit;font-size:15.5px;font-weight:800;letter-spacing:-.3px;
+    color:#86775F;padding:12px 6px;cursor:pointer;
+    transition:background .2s ease, color .2s ease, box-shadow .2s ease;
+  }
+  .tab.is-active{
+    background:#FFFDF8;color:var(--navy);
+    box-shadow:0 3px 10px rgba(124,91,42,.16), inset 0 0 0 1.5px rgba(201,162,90,.68);
+  }
+  .tab:focus-visible{outline:2px solid rgba(201,162,90,.85);outline-offset:2px}
+
+  /* 보내는 분 이름 */
+  .field-label{display:block;font-size:12.5px;font-weight:800;color:#7A6E5A;margin:16px 0 7px}
+  .field{
+    width:100%;font-family:inherit;font-size:17px;font-weight:700;color:var(--navy);
+    background:#FFFDF8;border:1.5px solid rgba(196,158,94,.5);border-radius:13px;
+    padding:13px 14px;outline:none;
+    -webkit-appearance:none;appearance:none;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .field::placeholder{color:#B3A78F;font-weight:600}
+  .field:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,90,.18)}
+  .hint{font-size:12px;color:#8C8372;margin:7px 0 0;line-height:1.55;word-break:keep-all}
+
+  /* 카톡 미리보기 */
+  .preview-label{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#7A6E5A;margin:20px 0 8px;letter-spacing:-.1px}
+  .preview{border:1px solid rgba(204,166,102,.5);border-radius:14px;overflow:hidden;background:#FFFDF8;box-shadow:0 4px 14px rgba(124,91,42,.08)}
+  .preview img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:#FBF1DD}
+  .preview .txtline{padding:11px 13px 10px;border-top:1px solid rgba(204,166,102,.28);background:#FFFCF5}
+  .preview .ttl{display:block;font-size:14.5px;font-weight:900;color:var(--navy);letter-spacing:-.4px;margin-bottom:3px;word-break:keep-all}
+  .preview .dsc{display:block;font-size:12.5px;color:#6B665A;font-weight:600;line-height:1.5;word-break:keep-all}
+  .preview .btnline{padding:10px 12px;border-top:1px solid rgba(204,166,102,.28);display:flex;justify-content:flex-end;background:#FFFCF5}
+  .preview .fake-btn{font-size:12.5px;font-weight:800;color:var(--navy);border:1.2px solid rgba(196,158,94,.7);border-radius:9px;padding:7px 12px;background:#FFFDF8}
+  .appname{font-size:11.5px;color:#93897A;font-weight:600;margin:7px 0 0;letter-spacing:-.1px}
+  .appname b{color:#5F5A50;font-weight:800}
+
+  /* 보내기 버튼 */
+  .share{margin:18px 0 0}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    text-decoration:none;border-radius:16px;padding:18px 14px;
+    font-size:18px;font-weight:900;letter-spacing:-.6px;
+    border:0;width:100%;cursor:pointer;font-family:inherit;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-main{
+    background:linear-gradient(135deg,#2A4263 0%, #1E324D 100%);
+    color:#FFF9EC;
+    box-shadow:0 10px 24px rgba(30,50,77,.28), inset 0 0 0 1px rgba(255,235,196,.18);
+  }
+  .btn-main:active{background:#182A41}
+  .btn-sub{
+    background:rgba(255,255,255,.7);color:var(--navy);
+    border:1.5px solid rgba(196,158,94,.55);margin-top:10px;
+    font-size:15.5px;padding:15px 14px;
+  }
+  .btn-sub:active{background:#fff}
+  .guide{margin:13px 0 0;background:rgba(201,162,90,.10);border:1px solid rgba(196,158,94,.32);border-radius:13px;padding:12px 14px;font-size:13.4px;line-height:1.68;color:#4E4C43;font-weight:600;word-break:keep-all}
+  .status{margin-top:13px;font-size:12.5px;line-height:1.6;border-radius:11px;padding:10px 12px;display:none}
+  .status.ok{display:block;background:#F1F8F0;border:1px solid #BFE0B8;color:#2E6A2B;font-weight:700}
+  .status.err{display:block;background:#FDF2F1;border:1px solid #F0C9C4;color:#9B3A2E;font-weight:700;word-break:break-all}
+
+  .divider{height:1px;background:rgba(204,166,102,.28);margin:20px 0 16px}
+  h2{font-size:13.5px;font-weight:900;margin:0 0 10px;color:var(--navy);letter-spacing:-.2px}
+  .tips{margin:0;padding:0;list-style:none;counter-reset:t}
+  .tips li{counter-increment:t;position:relative;padding:0 0 0 29px;margin:0 0 10px;font-size:13.4px;line-height:1.62;color:#57524A;word-break:keep-all}
+  .tips li::before{content:counter(t);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:rgba(201,162,90,.16);color:var(--gold-text);font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .tips b{color:var(--navy)}
+  .small{font-size:12px;color:#9A9081;text-align:center;margin-top:14px;line-height:1.65}
+  .foot{font-size:12px;color:#9A9081;text-align:center;margin-top:16px;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="mark">✦</span>2027 새해 인사 카드 · 보내는 분용</div>
+
+  <div class="card">
+    <span class="badge">보내는 분 전용 · 발송용 페이지</span>
+    <h1>2027년 새해 인사 카드 보내기</h1>
+    <p class="sub">받는 대상을 고르고 아래 버튼을 누르면, <b>카톡으로 보낼 곳을 고르는 화면</b>이 뜹니다.<br>받는 분이 카드를 누르면 봉투가 열리며 인사말이 한 글자씩 나타나요.</p>
+
+    <div class="section-label">받는 대상</div>
+    <div class="tabs" role="tablist" aria-label="받는 대상 선택">
+      <button type="button" class="tab" id="tabChurch" role="tab" aria-selected="false" data-to="church">⛪ 교회 모임</button>
+      <button type="button" class="tab is-active" id="tabFamily" role="tab" aria-selected="true" data-to="family">💛 가족</button>
+    </div>
+
+    <label class="field-label" for="senderName">보내는 분 이름</label>
+    <input class="field" id="senderName" type="text" value="나경자" placeholder="이름 (비워도 돼요)" maxlength="20" autocomplete="name" enterkeyhint="done">
+    <p class="hint">비우면 카드에 ‘소중한 마음을 담아 드림’으로 표시돼요.</p>
+
+    <div class="preview-label">📱 카톡에 이렇게 도착합니다</div>
+    <div class="preview" id="previewBox">
+      <img src="../../newyear-2027/og-newyear.jpg?v=1" alt="2027년 새해 복 많이 받으세요 카드 미리보기" width="1200" height="630">
+      <div class="txtline">
+        <span class="ttl">2027년 새해 복 많이 받으세요</span>
+        <span class="dsc" id="previewDesc">사랑하는 가족에게 전하는 새해 인사, 눌러서 카드를 열어 보세요</span>
+      </div>
+      <div class="btnline"><span class="fake-btn">새해 인사 카드 열기</span></div>
+    </div>
+    <div class="appname">카드 맨 아래 표기 · <b>SKT KT LG 3사 비대면 개통</b></div>
+
+    <div class="share">
+      <button type="button" id="shareBtn" class="btn btn-main">💬 카톡 카드 보내기</button>
+      <div class="guide">버튼을 누르면 카톡 친구·채팅방 선택 창이 뜹니다. 먼저 <b>‘나와의 채팅’</b>으로 보내 보면 받는 분께 가기 전에 카드 모양을 바로 확인할 수 있어요.</div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <a class="btn btn-sub" id="previewLink" href="../../newyear-2027/?to=family&amp;from=%EB%82%98%EA%B2%BD%EC%9E%90">미리 보기 →</a>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2>이렇게 보내시면 돼요</h2>
+    <ol class="tips">
+      <li>받는 대상을 고르고 <b>보내는 분 이름</b>을 확인하세요. 고른 대상에 맞는 인사말로 카드가 연결돼요.</li>
+      <li><b>카톡 카드 보내기</b>를 누르면 카카오톡에서 보낼 사람·채팅방을 고르는 화면이 나옵니다.</li>
+      <li>받는 분이 카드를 누르면 <b>봉투가 스스로 열리고 새해 인사말이 한 글자씩</b> 나타나요.</li>
+    </ol>
+
+    <div class="small">이 화면은 보내는 분만 보는 발송용 페이지입니다. (검색 노출 안 됨)</div>
+  </div>
+
+  <div class="nav bottom"><a id="previewLinkBottom" href="../../newyear-2027/?to=family&amp;from=%EB%82%98%EA%B2%BD%EC%9E%90">미리 보기 →</a></div>
+  <div class="foot">HAPPY NEW YEAR 2027</div>
+</div>
+
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" integrity="sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj" crossorigin="anonymous"></script>
+<script>
+(function () {
+  var JS_KEY = "36cf20cf171668c5e654c4d27910c7f8";
+  var BASE_URL = "https://moongi-phone.github.io/GitHub/newyear-2027/";
+  var IMAGE_URL = "https://moongi-phone.github.io/GitHub/newyear-2027/og-newyear.jpg?v=1";
+  var CARD_TITLE = "2027년 새해 복 많이 받으세요";
+  var BUTTON_TITLE = "새해 인사 카드 열기";
+
+  var DESCS = {
+    church: "은혜와 평강이 가득한 새해 되시길, 눌러서 인사말을 확인해 보세요",
+    family: "사랑하는 가족에게 전하는 새해 인사, 눌러서 카드를 열어 보세요"
+  };
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var input = document.getElementById("senderName");
+  var previewDesc = document.getElementById("previewDesc");
+  var previewLink = document.getElementById("previewLink");
+  var previewLinkBottom = document.getElementById("previewLinkBottom");
+  var shareBtn = document.getElementById("shareBtn");
+  var statusEl = document.getElementById("status");
+
+  var target = "family";
+  try {
+    var q = new URLSearchParams(window.location.search).get("to");
+    if (q === "church" || q === "family") target = q;
+  } catch (e) {}
+
+  function getSender() {
+    return (input.value || "").replace(/\s+/g, " ").trim().slice(0, 20);
+  }
+  function getCardUrl() {
+    var url = BASE_URL + "?to=" + target;
+    var sender = getSender();
+    if (sender) url += "&from=" + encodeURIComponent(sender);
+    return url;
+  }
+  function buildTemplate() {
+    var url = getCardUrl();
+    return {
+      "objectType": "feed",
+      "content": {
+        "title": CARD_TITLE,
+        "description": DESCS[target],
+        "imageUrl": IMAGE_URL,
+        "imageWidth": 1200,
+        "imageHeight": 630,
+        "link": {
+          "mobileWebUrl": url,
+          "webUrl": url
+        }
+      },
+      "buttons": [
+        {
+          "title": BUTTON_TITLE,
+          "link": {
+            "mobileWebUrl": url,
+            "webUrl": url
+          }
+        }
+      ]
+    };
+  }
+
+  function render() {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-to") === target;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    previewDesc.textContent = DESCS[target];
+    var url = getCardUrl();
+    previewLink.setAttribute("href", url);
+    if (previewLinkBottom) previewLinkBottom.setAttribute("href", url);
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      var v = t.getAttribute("data-to");
+      if (v !== "church" && v !== "family") return;
+      target = v;
+      render();
+    });
+  });
+  input.addEventListener("input", render);
+  input.addEventListener("change", render);
+
+  window.__shareCard = {
+    key: JS_KEY,
+    getTarget: function () { return target; },
+    getUrl: getCardUrl,
+    getTemplate: buildTemplate,
+    ready: function () {
+      return typeof Kakao !== "undefined" && Kakao && typeof Kakao.isInitialized === "function" && Kakao.isInitialized() === true;
+    }
+  };
+
+  render();
+
+  function say(kind, msg) {
+    if (!statusEl) return;
+    statusEl.className = "status " + kind;
+    statusEl.textContent = msg;
+  }
+
+  function initKakao() {
+    if (typeof Kakao === "undefined" || !Kakao || typeof Kakao.init !== "function") {
+      say("err", "카카오 SDK를 불러오지 못했어요. 새로고침 한 번 해 주세요.");
+      return false;
+    }
+    try {
+      if (!Kakao.isInitialized()) Kakao.init(JS_KEY);
+    } catch (e) {
+      say("err", "카카오 초기화 오류: " + (e && e.message ? e.message : e));
+      return false;
+    }
+    if (!Kakao.Share || typeof Kakao.Share.sendDefault !== "function") {
+      say("err", "카카오 공유 기능을 준비하지 못했어요. 새로고침 한 번 해 주세요.");
+      return false;
+    }
+    return true;
+  }
+
+  var kakaoOk = initKakao();
+
+  shareBtn.addEventListener("click", function () {
+    if (!kakaoOk && !initKakao()) return;
+    say("ok", "카톡 보낼 곳 고르는 화면을 여는 중이에요...");
+    try {
+      var r = Kakao.Share.sendDefault(buildTemplate());
+      if (r && typeof r.then === "function") {
+        r.then(function () {
+          say("ok", "카톡 선택 창이 열렸어요. 보낼 방을 골라 주세요!");
+        })["catch"](function (err) {
+          var code = err && (err.status || err.code);
+          var msg = err && (err.msg || err.message);
+          say("err", "전송 창을 열지 못했어요" + (code ? " (오류 " + code + ")" : "") +
+                    (msg ? ": " + msg : "") + " — 새로고침 후 다시 눌러 주세요.");
+        });
+      } else {
+        say("ok", "카톡 선택 창이 열렸어요. 보낼 방을 골라 주세요!");
+      }
+    } catch (e) {
+      say("err", "전송 창을 열지 못했어요: " + (e && e.message ? e.message : e));
+    }
+  });
+})();
+</script>
+</body>
+</html>
