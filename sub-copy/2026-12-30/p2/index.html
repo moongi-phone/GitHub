@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>복사 전용 · 국세 환급금 은행 앱 조회 5년 안에 찾으세요</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d7a6b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%EB%B3%B5%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(180deg,#eef8f5 0%,#f8fbfd 45%,#ffffff 100%);
+    color:#17233b; min-height:100vh; -webkit-text-size-adjust:100%; padding:0 0 60px;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    -webkit-user-select:none; -moz-user-select:none; user-select:none;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.94); border-bottom:1px solid #c3e0d9;
+    box-shadow:0 6px 18px rgba(13,60,55,.07); padding:12px 14px;
+  }
+  .tbin{max-width:780px;margin:0 auto}
+  .tbrow{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:0; border-radius:12px; padding:14px 16px; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:800; letter-spacing:-0.4px;
+    -webkit-tap-highlight-color:transparent; transition:transform .06s, background .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:#0d7a6b;color:#fff;box-shadow:0 6px 16px rgba(13,122,107,.24);flex:2 1 250px}
+  .btn-primary:active{background:#0a6356}
+  .btn-sub{background:#fff;color:#0d7a6b;border:1.5px solid #c3e0d9;flex:1 1 100px}
+  .btn-sub:active{background:#eef8f5}
+  .dlrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .dl{
+    flex:0 1 auto; display:inline-flex; align-items:center; justify-content:center;
+    background:#fff; color:#8a4b16; border:1px solid #f0d9bd; border-radius:999px;
+    padding:8px 12px; font-size:13px; font-weight:800; letter-spacing:-0.3px;
+    text-decoration:none; -webkit-tap-highlight-color:transparent;
+  }
+  .dl:active{background:#fdf3e7}
+  .howto{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6b85}
+  .howto b{color:#0d7a6b}
+  .howto .tip{display:block;color:#8a97ad;margin-top:2px}
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px}
+  .sheet{background:#fff;border:1px solid #e6efee;border-radius:20px;box-shadow:0 12px 34px rgba(13,60,55,.08);padding:30px 24px 34px;margin-top:22px}
+  #article{font-size:16.5px;line-height:1.85;color:#22304a;word-break:keep-all}
+  #article h1{font-size:26px;line-height:1.38;font-weight:900;letter-spacing:-1px;color:#0b1b3a;margin:0 0 22px;padding:0}
+  #article p{margin:0 0 14px}
+  #article figure{margin:22px 0;text-align:center}
+  #article img{width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0b1b3a;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-0.3px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(11,27,58,.3);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:#b45309}
+  @media (max-width:520px){
+    .sheet{padding:22px 16px 26px;border-radius:16px}
+    #article{font-size:16px;line-height:1.8}
+    #article h1{font-size:22px}
+    .btn{font-size:14.5px;padding:13px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tbin">
+    <div class="tbrow">
+      <button class="btn btn-primary" id="btnAll" type="button">📋 전체 복사 (제목+본문+이미지)</button>
+      <button class="btn btn-sub" id="btnBody" type="button">본문만 복사</button>
+      <button class="btn btn-sub" id="btnTitle" type="button">제목만 복사</button>
+    </div>
+    <div class="dlrow"><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-30/p2/card-1.jpg" download="card-1.jpg">카드 1 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-30/p2/card-2.jpg" download="card-2.jpg">카드 2 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-30/p2/card-3.jpg" download="card-3.jpg">카드 3 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-30/p2/card-4.jpg" download="card-4.jpg">카드 4 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-30/p2/card-5.jpg" download="card-5.jpg">카드 5 저장</a></div>
+    <p class="howto">
+      <b>①</b> 버튼을 누르고 → <b>②</b> 네이버 블로그 에디터 본문에서 <b>Ctrl+V</b>
+      <span class="tip">이미지가 안 들어오면 위의 <b>카드 1~5 저장</b> 버튼으로 하나씩 내려받아 직접 올려 주세요.</span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <div id="article">
+<h1>국세 환급금 은행 앱 조회 5년 안에 찾으세요</h1>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-30/p2/card-1.jpg" alt="국세 환급금 은행 앱 조회 5년 안에 찾으세요 카드뉴스 1" width="1000" height="1000" loading="eager"></figure>
+<p style="margin:0 0 14px;">✔ 홈택스에 들어가지 않아도 평소 쓰는 은행 앱과 네이버페이에서 받지 못한 국세 환급금을 조회할 수 있습니다</p>
+<p style="margin:0 0 14px;">✔ 국세 환급금은 최초 지급요구일부터 5년이 지나면 국고로 들어가니 연말정산 전에 확인하는 게 안전합니다</p>
+<p style="margin:0 0 14px;">✔ 2027년 3월부터는 지방세 환급금도 민간 앱에서 조회할 수 있게 됩니다</p>
+<p style="margin:0 0 14px;">결론부터 말씀드리면, 행정안전부가 2026년 12월 29일 국세청의 국세 미수령 환급금 조회 서비스를 평소 쓰는 은행 앱과 네이버페이 같은 민간 앱에서도 쓸 수 있다고 안내했습니다. KB스타뱅킹, i-ONE Bank, 신한 SOL뱅크, 우리 WON뱅킹, 네이버페이 등에서 해당 메뉴를 누르면 홈택스에 접속하지 않고도 돌려받지 못한 세금이 있는지 확인할 수 있습니다. 확인만으로는 돈이 들어오지 않으니, 미수령 내역이 보이면 지급 신청까지 마쳐야 합니다.</p>
+<p style="margin:0 0 14px;">연말과 새해는 한 해 쓴 돈을 정리하고 세금을 돌려받는 시기입니다. 그런데 계좌가 바뀌었거나 주소를 옮긴 사이에 세무서가 보낸 환급 안내를 놓치면 그 돈은 그대로 잠들어 있게 됩니다. 게다가 이 돈은 일정 기간이 지나면 사라지니 남의 일이 아닙니다. 오늘은 국세 환급금을 은행 앱에서 조회하는 방법과, 찾은 돈을 실제로 받는 절차, 그리고 5년이 지나기 전에 꼭 챙겨야 할 점을 차례로 알려 드리겠습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">1) 은행 앱에서 국세 환급금을 정말 볼 수 있나요?</h2>
+<p style="margin:0 0 14px;">네, 볼 수 있습니다. 행정안전부는 12월 29일 알려드림, 혁신서비스-새해알뜰혜택서비스편을 통해 국세 미수령 환급금 조회 서비스가 민간 앱에 열려 있다고 소개했습니다. 이용할 수 있는 곳은 KB스타뱅킹, i-ONE Bank, 신한 SOL뱅크, 우리 WON뱅킹, 네이버페이 등입니다. 평소 자주 쓰는 앱의 메뉴에서 국세 환급금 조회 항목을 찾으면 됩니다. 홈택스, 손택스, 정부24에서 확인하던 것을 더 익숙한 앱에서도 할 수 있게 된 셈입니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">2) 어떤 돈을 조회할 수 있나요?</h2>
+<p style="margin:0 0 14px;">부가가치세, 종합소득세 같은 세금을 신고했거나 근로장려금, 자녀장려금을 신청해서 환급이 결정됐는데도 계좌 오류 등의 이유로 찾아가지 않은 돈을 볼 수 있습니다. 환급 결정일부터 5년까지의 자료가 조회됩니다. 내가 낸 세금이 잘못 계산돼서 생긴 착오 납부금뿐 아니라, 신청하고도 계좌 문제로 받지 못한 장려금도 함께 확인할 수 있습니다. 반대로 아직 신고하지 않은 세금의 환급금은 조회되지 않습니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-30/p2/card-2.jpg" alt="국세 환급금 은행 앱 조회 5년 안에 찾으세요 카드뉴스 2" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">3) 홈택스에서는 어떻게 조회하나요?</h2>
+<p style="margin:0 0 14px;">PC 홈택스에 로그인한 뒤 전체메뉴에서 납부·고지·환급으로 들어가 환급금 상세조회를 누르면 됩니다. 조회 기간과 조회 구분을 고르면 환급금 내역이 나옵니다. 조회 구분은 전체, 지급완료, 미수령, 1년경과 미수령 가운데 고를 수 있으니, 받지 못한 돈만 보려면 미수령이나 1년경과 미수령을 선택하세요. 손택스에서는 같은 메뉴를 모바일에서 볼 수 있고, 정부24에서도 조회됩니다. 전화로 확인하고 싶다면 국세청 ARS 1544-9944를 이용하면 됩니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">4) 찾은 환급금은 어떻게 받나요?</h2>
+<p style="margin:0 0 14px;">조회 결과에서 지급 구분을 확인한 뒤 지급 신청을 하면 됩니다. 계좌로 받으려면 본인 명의 계좌를 등록하고, 등록한 뒤 3일이 지나면 입금됩니다. 현금으로 받으려면 국세환급금 통지서를 내려받아 신분증과 함께 우체국에 가면 됩니다. 통지서를 받은 지 1년이 지난 경우에는 지급요청을 눌러 세무서가 다시 결정하도록 해야 합니다. 500만 원이 넘는 환급금은 환급계좌 개설 신고를 따로 해야 합니다. 신탁계좌, 가상계좌, 일부 저축은행 계좌로는 받을 수 없으니 계좌를 확인해 주세요.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">5) 5년이 지나면 어떻게 되나요?</h2>
+<p style="margin:0 0 14px;">국세 환급금을 받을 권리는 국세기본법 제54조에 따라 5년 동안 행사하지 않으면 사라집니다. 최초 지급요구일부터 5년이 지나도록 받지 않은 돈은 국고로 귀속됩니다. 세무서가 보낸 안내문을 받았다고 해서 이 기간이 멈추거나 늘어나지는 않습니다. 그래서 안내를 받은 사람도 직접 지급 신청을 해야 합니다. 또 조회 화면에는 최근 5년 이내 내역만 나오므로, 그보다 오래된 환급금이 의심되면 가까운 세무서에 문의해 보세요.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-30/p2/card-3.jpg" alt="국세 환급금 은행 앱 조회 5년 안에 찾으세요 카드뉴스 3" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">6) 세금을 체납하고 있으면 못 받나요?</h2>
+<p style="margin:0 0 14px;">환급금이 있어도 국세 체납액이 남아 있으면 먼저 체납된 세금을 충당하고 남은 금액만 돌려받습니다. 충당 내용은 따로 안내됩니다. 체납액보다 환급금이 적으면 받을 돈이 없을 수도 있습니다. 다만 체납이 정리됐다면 잠들어 있던 환급금을 다시 확인해 볼 수 있으니, 오래된 체납이 있다면 국세청에 납부 내역을 함께 확인해 보시기 바랍니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">7) 지방세 환급금도 조회할 수 있나요?</h2>
+<p style="margin:0 0 14px;">2027년 3월부터는 지방세 환급금도 민간 앱에서 조회할 수 있게 됩니다. 행정안전부가 금융·플랫폼 기업과 협력해 조회 대상을 지방세로 넓히기로 했습니다. 자동차세나 재산세를 잘못 냈거나 지자체가 돌려줄 세금이 있는데 앱에서 바로 확인할 수 있는 날이 3월부터 열리는 셈입니다. 그 전까지는 위택스나 해당 지자체에 문의해 확인하시면 됩니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">8) 연말정산 환급금과는 무엇이 다른가요?</h2>
+<p style="margin:0 0 14px;">연말정산은 회사가 한 해 동안 낸 근로소득세를 정산해 더 낸 세금을 돌려주는 절차입니다. 반면 국세 환급금 조회는 세무서가 이미 환급하기로 결정했는데도 계좌 문제나 주소 변경 등으로 주인이 찾아가지 않은 돈을 찾는 것입니다. 따라서 연말정산을 하지 않아도, 프리랜서로 종합소득세를 냈던 사람이나 장려금을 신청했던 사람이라면 먼저 한 번 조회해 보는 게 좋습니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-30/p2/card-4.jpg" alt="국세 환급금 은행 앱 조회 5년 안에 찾으세요 카드뉴스 4" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">9) 자주 묻는 질문 다섯 가지</h2>
+<p style="margin:0 0 14px;">Q. 조회에 돈이 드나요?</p>
+<p style="margin:0 0 14px;">A. 홈택스, 손택스, 정부24, 민간 앱의 국세 환급금 조회는 무료입니다. 다만 환급금을 대신 찾아주겠다며 수수료를 요구하는 민간 서비스는 따로 있으니 조심하세요.</p>
+<p style="margin:0 0 14px;">Q. 가족 명의의 환급금도 볼 수 있나요?</p>
+<p style="margin:0 0 14px;">A. 본인인증을 거쳐야 하므로 원칙적으로 본인 것만 조회됩니다. 가족 환급금은 그 가족이 직접 확인해야 합니다.</p>
+<p style="margin:0 0 14px;">Q. 계좌를 바꿨는데 환급금이 안 들어옵니다.</p>
+<p style="margin:0 0 14px;">A. 홈택스에서 환급계좌를 새 계좌로 바꿔 신고한 뒤 지급 신청을 해 주세요. 계좌 등록 후 3일 뒤부터 입금됩니다.</p>
+<p style="margin:0 0 14px;">Q. 이미 돌아가신 분의 환급금은 어떻게 하나요?</p>
+<p style="margin:0 0 14px;">A. 사망자 명의 환급금의 지급 대상 변경은 관할 세무서에 문의해야 합니다.</p>
+<p style="margin:0 0 14px;">Q. 조회해도 내역이 없습니다. 연말정산을 놓친 건가요?</p>
+<p style="margin:0 0 14px;">A. 아닙니다. 조회 화면에는 환급이 결정됐는데 받지 않은 돈만 나옵니다. 아직 신고하지 않은 세금은 별도의 신고나 경정청구를 해야 합니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">10) 정리해 드립니다</h2>
+<p style="margin:0 0 14px;">국세 환급금은 국세청 홈택스뿐 아니라 KB스타뱅킹, i-ONE Bank, 신한 SOL뱅크, 우리 WON뱅킹, 네이버페이 같은 민간 앱에서도 조회할 수 있습니다. 환급 결정일부터 5년 안에 찾아야 하고, 최초 지급요구일부터 5년이 지나면 국고로 들어갑니다. 내역이 보이면 지급 신청으로 계좌를 등록하거나 통지서를 받아 우체국에서 받으면 되고, 2027년 3월부터는 지방세 환급금도 민간 앱에서 조회할 수 있습니다. 연말정산을 앞둔 지금, 평소 쓰는 앱에서 한 번쯤 확인해 보시길 권합니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-30/p2/card-5.jpg" alt="국세 환급금 은행 앱 조회 5년 안에 찾으세요 카드뉴스 5" width="1000" height="1000" loading="eager"></figure>
+<p class="tags" style="margin:26px 0 0;color:#0d7a6b;font-weight:600;line-height:1.9;word-break:keep-all;">#국세환급금 #국세환급금조회 #국세미수령환급금 #은행앱조회 #연말정산 #국세청홈택스 #지방세환급금 #숨은환급금 #2027년달라지는것 #세금환급</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var article = document.getElementById('article');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg, warn) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (warn ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = 'toast'; }, 3200);
+  }
+
+  function articleHtml(withTitle) {
+    var clone = article.cloneNode(true);
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('src', img.src);
+      var iw = parseInt(img.getAttribute('width'), 10) || 1000;
+      var ih = parseInt(img.getAttribute('height'), 10) || 1000;
+      var ir = 720 / Math.max(iw, ih);
+      img.setAttribute('width', String(Math.round(iw * ir)));
+      img.setAttribute('height', String(Math.round(ih * ir)));
+      img.removeAttribute('loading');
+    });
+    var h1 = clone.querySelector('h1');
+    if (h1) {
+      if (!withTitle) { h1.remove(); }
+      else { h1.setAttribute('style', 'font-size:26px;font-weight:900;line-height:1.38;margin:0 0 22px;'); }
+    }
+    return clone.innerHTML;
+  }
+
+  function plainText(withTitle) {
+    var clone = article.cloneNode(true);
+    if (!withTitle) {
+      var t = clone.querySelector('h1');
+      if (t) { t.remove(); }
+    }
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.replaceWith(document.createTextNode(''));
+    });
+    return (clone.innerText || clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function fallbackCopy(showCopyHint) {
+    var range = document.createRange();
+    range.selectNodeContents(article);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!showCopyHint) { sel.removeAllRanges(); }
+    return ok;
+  }
+
+  function copyRich(withTitle, okMsg) {
+    var htmlPart = articleHtml(withTitle);
+    var textPart = plainText(withTitle);
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlPart], { type: 'text/html' }),
+          'text/plain': new Blob([textPart], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(false)) { toast(okMsg); }
+          else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+        });
+        return;
+      } catch (e) { }
+    }
+    if (fallbackCopy(false)) { toast(okMsg); }
+    else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+  }
+
+  document.getElementById('btnAll').addEventListener('click', function () {
+    copyRich(true, '복사했어요. 에디터 본문에 그대로 붙여넣으세요.');
+  });
+
+  document.getElementById('btnBody').addEventListener('click', function () {
+    copyRich(false, '본문(이미지 포함)만 복사했어요. 제목은 따로 넣으세요.');
+  });
+
+  document.getElementById('btnTitle').addEventListener('click', function () {
+    var t = (article.querySelector('h1') || {}).innerText || '';
+    t = t.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('제목만 복사했어요.'); })
+        .catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          var ok = false; try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+        });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      var ok = false; try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+    }
+  });
+})();
+</script>
+</body>
+</html>
