@@ -149,10 +149,11 @@ a{color:inherit}
   background:var(--navy-soft);border:1px solid #d3ddea;border-radius:12px;padding:8px 12px;word-break:keep-all;
 }
 .lock-hint.ok{color:#1f6b3a;background:#eef9f1;border-color:#c8e6d0}
+.btn-note{margin:-2px 0 2px;font-size:12px;font-weight:600;line-height:1.55;color:var(--muted);text-align:center;word-break:keep-all}
 .toast{
   position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(14px);
-  max-width:calc(100% - 32px);background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;
-  padding:11px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.22);
+  max-width:calc(100% - 32px);background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;line-height:1.5;
+  padding:11px 16px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.22);
   opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:50;text-align:center;
 }
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -236,14 +237,14 @@ a{color:inherit}
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 20.5l1.6-4.8A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg>
         문자로 동의 답장 보내기
       </a>
-      <button class="btn btn-ink locked" type="button" id="kakaoBtn" aria-disabled="true">
+      <button class="btn btn-ink locked" type="button" id="copyBtn" aria-disabled="true">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-        문구 복사하고 카톡으로 보내기
+        문구 복사 (원래 카톡방에 붙여넣기)
       </button>
+      <p class="btn-note">복사한 문구를 카톡방에 붙여넣어 보내 주세요.</p>
       <a class="btn btn-ghost" href="tel:01029541685">
         전화 상담 010-2954-1685
       </a>
-      <button class="btn btn-line locked" type="button" id="copyOnlyBtn" aria-disabled="true">문구만 복사하기</button>
     </div>
   </div>
 
@@ -255,25 +256,23 @@ a{color:inherit}
 (function () {
   'use strict';
   var PHONE = '01029541685';
-  var KAKAO_URL = 'https://pf.kakao.com/_xccFes/chat';
   var $ = function (s, r) { return (r || document).querySelector(s); };
 
   var agree = $('#agree');
   var fName = $('#fName');
   var msgOut = $('#msgOut');
   var smsBtn = $('#smsBtn');
-  var kakaoBtn = $('#kakaoBtn');
-  var copyOnlyBtn = $('#copyOnlyBtn');
+  var copyBtn = $('#copyBtn');
   var lockHint = $('#lockHint');
   var toastEl = $('#toast');
   var toastTimer = null;
 
-  function toast(msg) {
+  function toast(msg, ms) {
     if (!toastEl) { return; }
     toastEl.textContent = msg;
     toastEl.classList.add('on');
     if (toastTimer) { window.clearTimeout(toastTimer); }
-    toastTimer = window.setTimeout(function () { toastEl.classList.remove('on'); }, 2800);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove('on'); }, ms || 2800);
   }
 
   function legacyCopy(text) {
@@ -333,7 +332,7 @@ a{color:inherit}
 
   function updateLock() {
     var on = isChecked();
-    [smsBtn, kakaoBtn, copyOnlyBtn].forEach(function (el) {
+    [smsBtn, copyBtn].forEach(function (el) {
       if (!el) { return; }
       el.classList.toggle('locked', !on);
       el.setAttribute('aria-disabled', on ? 'false' : 'true');
@@ -364,29 +363,14 @@ a{color:inherit}
     });
   }
 
-  if (kakaoBtn) {
-    kakaoBtn.addEventListener('click', function () {
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
       if (!isChecked()) { needCheck(); return; }
       var text = updateMessage();
-      var w = null;
-      try { w = window.open(KAKAO_URL, '_blank'); } catch (e) { w = null; }
       copyText(text, function (ok) {
         toast(ok
-          ? '동의 문구를 복사했습니다. 카톡 채팅창에 붙여 넣어 보내 주세요'
-          : '복사가 차단되었습니다. 미리보기 문구를 길게 눌러 복사해 주세요');
-        if (!w) {
-          window.setTimeout(function () { window.location.href = KAKAO_URL; }, ok ? 500 : 0);
-        }
-      });
-    });
-  }
-
-  if (copyOnlyBtn) {
-    copyOnlyBtn.addEventListener('click', function () {
-      if (!isChecked()) { needCheck(); return; }
-      var text = updateMessage();
-      copyText(text, function (ok) {
-        toast(ok ? '동의 문구를 복사했습니다' : '복사가 차단되었습니다. 미리보기 문구를 길게 눌러 복사해 주세요');
+          ? '복사 완료! 왼쪽 위 X를 눌러 원래 대화방에 붙여 넣어 보내 주세요.'
+          : '복사가 차단되었습니다. 미리보기 문구를 길게 눌러 복사해 주세요', 4200);
       });
     });
   }
