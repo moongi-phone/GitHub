@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>복사 전용 · 내 명의 휴대폰 조회 방법 선불폰 개통 전 확인</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a56db'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%EB%B3%B5%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(180deg,#eef4ff 0%,#f7fbff 45%,#ffffff 100%);
+    color:#17233b; min-height:100vh; -webkit-text-size-adjust:100%; padding:0 0 60px;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.93); border-bottom:1px solid #e2ebfa;
+    box-shadow:0 6px 18px rgba(23,52,110,.06); padding:12px 14px;
+  }
+  .tbin{max-width:780px;margin:0 auto}
+  .tbrow{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:0; border-radius:12px; padding:14px 16px; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:800; letter-spacing:-0.4px;
+    -webkit-tap-highlight-color:transparent; transition:transform .06s, background .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:#1a56db;color:#fff;box-shadow:0 6px 16px rgba(26,86,219,.26);flex:2 1 250px}
+  .btn-primary:active{background:#1444b0}
+  .btn-sub{background:#fff;color:#1a56db;border:1.5px solid #bcd0f5;flex:1 1 100px}
+  .btn-sub:active{background:#eef4ff}
+  .howto{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6b85}
+  .howto b{color:#1a56db}
+  .howto a{color:#1a56db;font-weight:700;text-decoration:none;border-bottom:1px solid #c7d8f7;margin-right:8px;white-space:nowrap}
+  .howto .tip{display:block;color:#8a97ad;margin-top:2px}
+  .noticeurl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;padding:10px 12px;background:#fffbeb;border:1px solid #f5e3ae;border-radius:12px;font-size:12.5px;color:#6b5a22}
+  .noticeurl .nl{font-weight:800;color:#8a6d1f}
+  .noticeurl code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#fff;border:1px solid #f0e2b6;border-radius:8px;padding:3px 7px;word-break:break-all}
+  .noticeurl .nlbtn{border:0;border-radius:9px;background:#1a56db;color:#fff;font-family:inherit;font-size:12px;font-weight:800;padding:7px 11px;cursor:pointer;text-decoration:none;display:inline-block}
+  .noticeurl .nlbtn.gif{background:#0f766e}
+  .noticeurl .nltip{color:#96824a}
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px}
+  .sheet{background:#fff;border:1px solid #e6eefb;border-radius:20px;box-shadow:0 12px 34px rgba(23,52,110,.09);padding:30px 24px 34px;margin-top:22px}
+  #article{font-size:16.5px;line-height:1.85;color:#22304a;word-break:keep-all}
+  #article h1{font-size:26px;line-height:1.38;font-weight:900;letter-spacing:-1px;color:#0b1b3a;margin:0 0 22px;padding:0}
+  #article p{margin:0 0 14px}
+  #article figure{margin:22px 0;text-align:center}
+  #article img{width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto}
+  #article .q,#article .a{font-size:16px}
+  #article .notice{margin:20px 0 0;padding:16px 18px;background:#f4f8ff;border-left:4px solid #1a56db;border-radius:12px;font-size:15.5px;color:#33456a}
+  #article .notice a{color:#1a56db;font-weight:800;text-decoration:none;border-bottom:1px solid #c7d8f7}
+  #article .tip{margin:18px 0;padding:14px 16px;background:#fff8ec;border-radius:12px;font-size:15.5px;color:#7a5320}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0b1b3a;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-0.3px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(11,27,58,.3);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:#b45309}
+  @media (max-width:520px){
+    .sheet{padding:22px 16px 26px;border-radius:16px}
+    #article{font-size:16px;line-height:1.8}
+    #article h1{font-size:22px}
+    .btn{font-size:14.5px;padding:13px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tbin">
+    <div class="tbrow">
+      <button class="btn btn-primary" id="btnAll" type="button">📋 제목+본문+이미지 전체 복사</button>
+      <button class="btn btn-sub" id="btnBody" type="button">본문만 복사</button>
+      <button class="btn btn-sub" id="btnTitle" type="button">제목만 복사</button>
+    </div>
+    <p class="noticeurl">
+      <span class="nl">대표 공지글</span>
+      <code>https://blog.naver.com/nkj2954/224500879611</code>
+      <button class="nlbtn" id="btnNotice" type="button" data-url="https://blog.naver.com/nkj2954/224500879611">주소 복사</button>
+      <a class="nlbtn gif" href="notice-banner.gif" download="notice-banner.gif">GIF 배너 받기</a>
+      <span class="nltip">배너를 클릭해 링크를 걸 때 이 주소를 붙여 넣으세요.</span>
+    </p>
+    <p class="howto">
+      <b>①</b> 버튼을 누르고 → <b>②</b> 네이버 블로그 에디터 본문에서 <b>Ctrl+V</b>
+      <span class="tip">이미지가 안 들어오면 아래 링크로 카드뉴스를 하나씩 저장해 직접 올려 주세요.
+        <a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-31/p2/card-1.jpg" download>1</a><a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-31/p2/card-2.jpg" download>2</a><a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-31/p2/card-3.jpg" download>3</a><a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-31/p2/card-4.jpg" download>4</a><a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-31/p2/card-5.jpg" download>5</a> <a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-31/p2/notice-banner.jpg" download>배너</a> <a href="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-31/p2/notice-banner.gif" download>배너GIF</a>
+      </span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <div id="article">
+      <h1>내 명의 휴대폰 조회 방법 선불폰 개통 전 확인</h1>
+<p class="sum" style="margin:0 0 16px;font-weight:700;color:#11625a;line-height:1.9;">✔ 내 명의로 개통된 휴대폰은 엠세이퍼(msafer.or.kr) 가입사실현황조회에서 공동인증서나 금융인증서로 무료로 확인합니다<br>✔ 이동통신 3사와 알뜰폰, 인터넷, 유선전화, 유료방송까지 한 번에 나오고 24시간 조회할 수 있습니다<br>✔ 모르는 회선이 나오면 통신사에 명의도용 신고와 이용정지를 요청하고, 선불폰은 미납이 없는 망의 유심으로 본인 명의 개통합니다</p>
+<p style="margin:0 0 14px;">휴대폰을 새로 개통하기 전에 내 이름으로 된 회선이 몇 개인지 확인해 보시는 분들이 늘고 있습니다. 이름과 신분증 사진을 먼저 보냈거나, 오래전에 해지한 번호가 기억나지 않을 때 특히 그렇습니다. 내 명의 휴대폰 조회는 한국정보통신진흥협회가 운영하는 엠세이퍼에서 무료로 할 수 있고, 조회 결과는 선불폰 개통 준비에도 그대로 쓰입니다. 오늘은 조회 방법부터 모르는 회선이 나왔을 때 대처, 선불폰 개통까지 질문 순서대로 정리해 드리겠습니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-31/p2/card-1.jpg" alt="내 명의 휴대폰 조회 방법 안내 1" width="1000" height="1000" loading="eager"></figure>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-31/p2/notice-banner.jpg" alt="대표 공지글 안내 배너" width="1240" height="620" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">1) 내 명의 휴대폰 조회는 어디서 하나요?</h2>
+<p class="a" style="margin:0 0 12px;">엠세이퍼(msafer.or.kr)의 가입사실현황조회서비스에서 확인합니다. 회원가입은 없고 공동인증서 또는 금융인증서로 본인 확인을 하고 나면 조회가 됩니다. 카카오나 네이버 같은 간편인증으로는 조회할 수 없습니다.</p>
+<p class="a" style="margin:0 0 12px;">비용은 무료이고 24시간 조회할 수 있습니다. 상담이 필요하면 명의도용 방지 상담센터 1670-1382로 문의하시면 됩니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-31/p2/card-2.jpg" alt="내 명의 휴대폰 조회 방법 안내 2" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">2) 조회하면 어떤 회선이 나오나요?</h2>
+<p class="a" style="margin:0 0 12px;">이동전화는 SK텔레콤, KT, LG U+와 알뜰폰까지 나오고, 집 전화와 인터넷, 유료방송까지 한 번에 보입니다. 지금 내 명의로 가입된 회선이 기준입니다.</p>
+<p class="a" style="margin:0 0 12px;">이미 해지한 과거 가입 이력이나 통화 내역, 요금은 엠세이퍼에서 보이지 않습니다. 그런 내용이 궁금하면 해당 통신사 고객센터에 직접 문의하셔야 합니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">3) 인증서가 없거나 로그인이 안 되면 어떻게 하나요?</h2>
+<p class="a" style="margin:0 0 12px;">공동인증서는 거래 은행에서, 금융인증서는 은행 앱에서 발급받을 수 있습니다. 스마트폰뿐 아니라 인증서가 있는 컴퓨터에서도 조회됩니다.</p>
+<p class="a" style="margin:0 0 12px;">계속 안 되면 1670-1382로 전화해 문의하시고, 신분증을 챙겨 가입한 통신사 매장에서 확인하는 방법도 있습니다. 다만 여러 통신사를 한 번에 보려면 엠세이퍼가 가장 빠릅니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">4) 모르는 회선이 조회되면 어떻게 해야 하나요?</h2>
+<p class="a" style="margin:0 0 12px;">1단계: 모르는 회선이 어느 통신사인지 확인합니다.</p>
+<p class="a" style="margin:0 0 12px;">2단계: 그 통신사 고객센터에 명의도용 신고와 이용정지를 요청합니다.</p>
+<p class="a" style="margin:0 0 12px;">3단계: 신분증을 챙겨 통신사 지점에서 명의도용 신고서를 제출합니다.</p>
+<p class="a" style="margin:0 0 12px;">4단계: 통신사에서 받은 서류로 경찰서에 고소하고, 명의도용 방지 서비스로 추가 개통을 막습니다.</p>
+<p class="a" style="margin:0 0 12px;">명의도용이 인정되면 그 회선의 미납 요금은 청구되지 않고 자동이체로 빠진 요금도 돌려받을 수 있습니다. 통신사 조사 결과에 동의할 수 없으면 통신민원조정센터 080-3472-119에 조정을 신청하세요.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-31/p2/card-3.jpg" alt="내 명의 휴대폰 조회 방법 안내 3" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">5) 개통 안내 문자를 받았는데 신청한 적이 없으면요?</h2>
+<p class="a" style="margin:0 0 12px;">전기통신사업법에 따라 내 명의로 새로 개통되거나 명의가 바뀌면 통신사가 문자로 알려 줍니다. 이 안내는 끌 수 없습니다.</p>
+<p class="a" style="margin:0 0 12px;">문자에 있는 인터넷 주소나 번호는 누르지 마시고, 엠세이퍼에 직접 접속해 가입사실을 조회해 보세요. 개통 안내를 흉내 낸 사기 문자일 수도 있고, 실제로 명의가 도용됐을 수도 있습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">6) 조회 결과가 선불폰 개통과 무슨 상관인가요?</h2>
+<p class="a" style="margin:0 0 12px;">선불폰은 신용조회 없이 본인 명의로 개통하지만, 어느 통신망에 밀린 요금이 남아 있는지에 따라 고를 수 있는 망이 갈립니다. 내 명의 휴대폰 조회 결과로 회선과 미납 상태를 먼저 확인해 두면 상담이 훨씬 빨라집니다.</p>
+<p class="a" style="margin:0 0 12px;">KT에 미납이 있으면 LG U+망이나 SKT망, LG U+에 미납이 있으면 KT망이나 SKT망, SKT에 미납이 있으면 KT망이나 LG U+망으로 유심을 고르시면 됩니다. 미납이 없는 망이라면 어느 곳이든 본인 명의로 새 번호를 받을 수 있습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">7) 미납이 남았는지는 어떻게 확인하나요?</h2>
+<p class="a" style="margin:0 0 12px;">지금 쓰는 회선의 이번 달 미납은 통신사 공식 앱이나 114 고객센터에서 확인합니다. 지난 연체 이력은 방송통신 신용정보 공동관리 사이트의 본인신용정보조회에서 무료로 볼 수 있습니다.</p>
+<p class="a" style="margin:0 0 12px;">해지한 예전 번호에 미납이 남았는지 기억나지 않으면 엠세이퍼에서 내 명의 회선을 먼저 찾고, 해당 통신사 대표번호로 금액과 납부처를 물어보세요. 쓴 기억이 없는 회선이 나오면 명의도용일 수 있으니 바로 문의하시기 바랍니다.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-31/p2/card-4.jpg" alt="내 명의 휴대폰 조회 방법 안내 4" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">8) 선불폰은 어떻게 개통하나요?</h2>
+<p class="a" style="margin:0 0 12px;">유심, 신분증, 지금 쓰는 폰을 준비하고 와이파이에 연결합니다. 간편인증은 네이버, 삼성패스, 신한은행, 국민은행, 페이코, 패스(통신사), 토스, 카카오 가운데 본인 명의로 가입한 앱 하나로 하시면 됩니다.</p>
+<p class="a" style="margin:0 0 12px;">1단계: 유심, 신분증, 폰을 챙겨 와이파이에 연결하고 인증 앱을 엽니다.</p>
+<p class="a" style="margin:0 0 12px;">2단계: 유심 겉봉 안쪽의 심 번호와 이름, 연락처를 입력합니다.</p>
+<p class="a" style="margin:0 0 12px;">3단계: 간편인증으로 명의자 본인 여부를 확인합니다.</p>
+<p class="a" style="margin:0 0 12px;">4단계: 승인 문자를 확인한 뒤 유심을 끼우고 전원을 두어 번 껐다 켜서 통화, 문자, 데이터를 점검합니다.</p>
+<p class="a" style="margin:0 0 12px;">승인 전에 유심을 먼저 꽂으면 인식이 안 될 수 있으니 순서를 지켜 주세요.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">9) 유심은 어디서 사야 하나요?</h2>
+<p class="a" style="margin:0 0 12px;">KT망은 KT 바로유심으로 CU, GS25, 이마트24, 세븐일레븐에서 팝니다. LG U+망은 모두의 유심 원칩으로 이마트24, 스토리웨이, 배민B마트에서 구할 수 있습니다. SKT망에 쓰는 SK 간편유심은 이마트24 한 곳에서만 단독으로 판매합니다.</p>
+<p class="a" style="margin:0 0 12px;">유심 봉투 겉면의 통신망 표기를 확인하고, 매장별 재고가 다르니 방문 전에 전화로 물어보시면 좋습니다. 안쪽의 심 번호는 승인 문자가 오기 전에는 뜯지 말고 사진으로 남겨 두세요.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">10) 개통과 상담은 언제 하나요?</h2>
+<p class="a" style="margin:0 0 12px;">앤텔레콤 뭉이선불폰 상담은 연중무휴로 평일 09:30~20:00, 주말과 공휴일, 휴일에는 10:00~20:00 운영합니다. 19:30 전에 접수하시면 주말과 공휴일에도 그날 개통됩니다. 전화 010-2954-1685, 카카오톡 nkj3900으로 연락 주세요.</p>
+<figure style="margin:22px 0;text-align:center;"><img style="width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto;" src="https://moongi-phone.github.io/GitHub/nkj-copy/2026-12-31/p2/card-5.jpg" alt="내 명의 휴대폰 조회 방법 안내 5" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">11) 자주 받는 질문 다섯 가지</h2>
+<p class="a" style="margin:0 0 12px;">Q. 엠세이퍼 조회는 무료인가요? 네. 가입사실현황조회는 무료이고 24시간 됩니다.</p>
+<p class="a" style="margin:0 0 12px;">Q. 알뜰폰 회선도 조회되나요? 네. SKT, KT, LG U+ 망을 쓰는 알뜰폰 회선도 함께 나옵니다.</p>
+<p class="a" style="margin:0 0 12px;">Q. 간편인증으로 조회할 수 있나요? 안 됩니다. 공동인증서나 금융인증서만 사용할 수 있습니다.</p>
+<p class="a" style="margin:0 0 12px;">Q. 해지한 예전 번호도 나오나요? 엠세이퍼는 지금 가입된 회선만 보여 줍니다. 과거 이력은 해당 통신사에 문의하세요.</p>
+<p class="a" style="margin:0 0 12px;">Q. 가족이 내 명의 폰을 쓰고 있는데 괜찮을까요? 본인 동의 없이 내 명의로 개통했다면 명의도용이 될 수 있으니 가족이라도 확인서를 남겨 두는 편이 안전합니다.</p>
+<p class="tip"><strong>핵심 팁: 내 명의 휴대폰 조회는 엠세이퍼 가입사실현황조회에서 공동인증서나 금융인증서로 무료로 하시고, 모르는 회선이 나오면 통신사 신고와 이용정지를 먼저 하세요. 미납이 있는 망만 피해 유심을 고르면 선불폰은 오늘도 본인 명의로 개통됩니다.</strong></p>
+<p style="margin:0 0 14px;">준비물과 접수 절차는 블로그 공지 글에 정리해 두었습니다. 막히는 부분이 있으면 편하게 연락 주세요.</p>
+<p class="tags" style="margin:26px 0 0;color:#1a56db;font-weight:600;line-height:1.9;word-break:keep-all;">#내명의휴대폰조회 #명의도용조회 #엠세이퍼 #가입사실현황조회 #선불폰개통 #선불유심 #본인명의개통 #비대면개통 #미납폰개통 #앤텔레콤</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var article = document.getElementById('article');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg, warn) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (warn ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = 'toast'; }, 3200);
+  }
+
+  function articleHtml(withTitle) {
+    var clone = article.cloneNode(true);
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('src', img.src);
+      var w0 = parseFloat(img.getAttribute('width')) || 1000;
+      var h0 = parseFloat(img.getAttribute('height')) || 1000;
+      img.setAttribute('width', '720');
+      img.setAttribute('height', String(Math.round(720 * h0 / w0)));
+      img.removeAttribute('loading');
+    });
+    var h1 = clone.querySelector('h1');
+    if (h1) {
+      if (!withTitle) { h1.remove(); }
+      else { h1.setAttribute('style', 'font-size:26px;font-weight:900;line-height:1.38;margin:0 0 22px;'); }
+    }
+    return clone.innerHTML;
+  }
+
+  function plainText(withTitle) {
+    var clone = article.cloneNode(true);
+    if (!withTitle) {
+      var t = clone.querySelector('h1');
+      if (t) { t.remove(); }
+    }
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.replaceWith(document.createTextNode(''));
+    });
+    return (clone.innerText || clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function fallbackCopy(showCopyHint) {
+    var range = document.createRange();
+    range.selectNodeContents(article);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!showCopyHint) { sel.removeAllRanges(); }
+    return ok;
+  }
+
+  function copyRich(withTitle, okMsg) {
+    var htmlPart = articleHtml(withTitle);
+    var textPart = plainText(withTitle);
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlPart], { type: 'text/html' }),
+          'text/plain': new Blob([textPart], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(false)) { toast(okMsg); }
+          else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+        });
+        return;
+      } catch (e) { }
+    }
+    if (fallbackCopy(false)) { toast(okMsg); }
+    else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+  }
+
+  document.getElementById('btnAll').addEventListener('click', function () {
+    copyRich(true, '복사했어요. 에디터 본문에 그대로 붙여넣으세요.');
+  });
+
+  document.getElementById('btnBody').addEventListener('click', function () {
+    copyRich(false, '본문(이미지 포함)만 복사했어요. 제목은 따로 넣으세요.');
+  });
+
+  document.getElementById('btnTitle').addEventListener('click', function () {
+    var t = (article.querySelector('h1') || {}).innerText || '';
+    t = t.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('제목만 복사했어요.'); })
+        .catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+        });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+    }
+  });
+})();
+</script>
+<script>
+document.getElementById('btnNotice').addEventListener('click', function () {
+  var u = this.getAttribute('data-url');
+  var el = document.getElementById('toast');
+  function done() {
+    el.textContent = '공지글 주소를 복사했어요.';
+    el.className = 'toast on';
+    setTimeout(function () { el.className = 'toast'; }, 2600);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(u).then(done).catch(done);
+  } else { done(); }
+});
+</script>
+</body>
+</html>

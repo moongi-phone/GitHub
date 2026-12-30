@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>복사 전용 · 월세 세액공제 한도 1400만원 1월부터 적용</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d7a6b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%EB%B3%B5%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(180deg,#eef8f5 0%,#f8fbfd 45%,#ffffff 100%);
+    color:#17233b; min-height:100vh; -webkit-text-size-adjust:100%; padding:0 0 60px;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    -webkit-user-select:none; -moz-user-select:none; user-select:none;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.94); border-bottom:1px solid #c3e0d9;
+    box-shadow:0 6px 18px rgba(13,60,55,.07); padding:12px 14px;
+  }
+  .tbin{max-width:780px;margin:0 auto}
+  .tbrow{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:0; border-radius:12px; padding:14px 16px; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:800; letter-spacing:-0.4px;
+    -webkit-tap-highlight-color:transparent; transition:transform .06s, background .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:#0d7a6b;color:#fff;box-shadow:0 6px 16px rgba(13,122,107,.24);flex:2 1 250px}
+  .btn-primary:active{background:#0a6356}
+  .btn-sub{background:#fff;color:#0d7a6b;border:1.5px solid #c3e0d9;flex:1 1 100px}
+  .btn-sub:active{background:#eef8f5}
+  .dlrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .dl{
+    flex:0 1 auto; display:inline-flex; align-items:center; justify-content:center;
+    background:#fff; color:#8a4b16; border:1px solid #f0d9bd; border-radius:999px;
+    padding:8px 12px; font-size:13px; font-weight:800; letter-spacing:-0.3px;
+    text-decoration:none; -webkit-tap-highlight-color:transparent;
+  }
+  .dl:active{background:#fdf3e7}
+  .howto{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6b85}
+  .howto b{color:#0d7a6b}
+  .howto .tip{display:block;color:#8a97ad;margin-top:2px}
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px}
+  .sheet{background:#fff;border:1px solid #e6efee;border-radius:20px;box-shadow:0 12px 34px rgba(13,60,55,.08);padding:30px 24px 34px;margin-top:22px}
+  #article{font-size:16.5px;line-height:1.85;color:#22304a;word-break:keep-all}
+  #article h1{font-size:26px;line-height:1.38;font-weight:900;letter-spacing:-1px;color:#0b1b3a;margin:0 0 22px;padding:0}
+  #article p{margin:0 0 14px}
+  #article figure{margin:22px 0;text-align:center}
+  #article img{width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0b1b3a;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-0.3px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(11,27,58,.3);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:#b45309}
+  @media (max-width:520px){
+    .sheet{padding:22px 16px 26px;border-radius:16px}
+    #article{font-size:16px;line-height:1.8}
+    #article h1{font-size:22px}
+    .btn{font-size:14.5px;padding:13px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tbin">
+    <div class="tbrow">
+      <button class="btn btn-primary" id="btnAll" type="button">📋 전체 복사 (제목+본문+이미지)</button>
+      <button class="btn btn-sub" id="btnBody" type="button">본문만 복사</button>
+      <button class="btn btn-sub" id="btnTitle" type="button">제목만 복사</button>
+    </div>
+    <div class="dlrow"><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p2/card-1.jpg" download="card-1.jpg">카드 1 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p2/card-2.jpg" download="card-2.jpg">카드 2 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p2/card-3.jpg" download="card-3.jpg">카드 3 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p2/card-4.jpg" download="card-4.jpg">카드 4 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p2/card-5.jpg" download="card-5.jpg">카드 5 저장</a></div>
+    <p class="howto">
+      <b>①</b> 버튼을 누르고 → <b>②</b> 네이버 블로그 에디터 본문에서 <b>Ctrl+V</b>
+      <span class="tip">이미지가 안 들어오면 위의 <b>카드 1~5 저장</b> 버튼으로 하나씩 내려받아 직접 올려 주세요.</span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <div id="article">
+<h1>월세 세액공제 한도 1400만원 1월부터 적용</h1>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p2/card-1.jpg" alt="월세 세액공제 한도 1400만원 1월부터 적용 카드뉴스 1" width="1000" height="1000" loading="eager"></figure>
+<p style="margin:0 0 14px;">✔ 2027년 1월 1일 이후 내는 월세부터 세액공제 대상 월세 한도가 연 1,000만 원에서 1,400만 원으로 늘어납니다</p>
+<p style="margin:0 0 14px;">✔ 공제율 17% 기준 최대 공제액은 170만 원에서 238만 원으로 68만 원 늘고, 15% 기준은 150만 원에서 210만 원이 됩니다</p>
+<p style="margin:0 0 14px;">✔ 2026년 귀속 연말정산에는 종전 1,000만 원 한도가 그대로 적용되고, 새 한도는 2028년 초 연말정산부터 반영됩니다</p>
+<p style="margin:0 0 14px;">결론부터 말씀드리면, 월세 세액공제 대상 월세 한도가 2027년 1월 1일 이후 지급하는 월세부터 연 1,400만 원으로 늘어납니다. 지난 12월 2일 국회 본회의를 통과하고 12월 22일 공포된 조세특례제한법 개정안에 따른 것으로, 종전 한도는 연 1,000만 원이었습니다.</p>
+<p style="margin:0 0 14px;">다만 2027년 1월과 2월에 하는 2026년 귀속 연말정산에는 아직 종전 한도 1,000만 원이 적용됩니다. 새 한도는 2027년에 내는 월세분부터 쓰이고 2028년 초 연말정산에 반영되니, 올해 연말정산과 내년 연말정산을 헷갈리지 않으셔야 합니다. 오늘은 누가 얼마나 더 돌려받는지, 청년과 부부는 무엇이 달라지는지 질문 순서대로 정리해 드리겠습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">1) 월세 세액공제 한도가 얼마나 늘어나나요?</h2>
+<p style="margin:0 0 14px;">공제 대상 월세 한도가 연 1,000만 원에서 1,400만 원으로 400만 원 늘어납니다. 공제율 15%를 적용받는 분은 최대 공제액이 150만 원에서 210만 원으로, 17%를 적용받는 분은 170만 원에서 238만 원으로 각각 늘어납니다. 17% 기준으로는 최대 68만 원을 더 돌려받는 셈입니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">2) 언제부터 1,400만 원 한도가 적용되나요?</h2>
+<p style="margin:0 0 14px;">2027년 1월 1일 이후 지급하는 월세분부터 적용됩니다. 법은 지급일 기준으로 따지기 때문에 2026년 12월에 일한 대가라도 2027년 1월에 월세를 냈다면 새 한도 안에서 계산됩니다. 반대로 2027년 1월에 진행하는 2026년 귀속 연말정산은 2026년에 낸 월세가 기준이므로 종전 1,000만 원 한도가 그대로 유지됩니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p2/card-2.jpg" alt="월세 세액공제 한도 1400만원 1월부터 적용 카드뉴스 2" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">3) 월세 100만 원을 내면 얼마나 달라지나요?</h2>
+<p style="margin:0 0 14px;">매달 월세 100만 원, 연 1,200만 원을 내고 공제율 17%를 적용받으면 종전에는 1,000만 원 한도로 170만 원을 돌려받았지만, 이제는 1,200만 원 전액에 17%를 적용해 204만 원을 공제받습니다. 매달 120만 원, 연 1,440만 원을 내면 1,400만 원 한도까지 17%를 적용해 최대 238만 원이 됩니다. 공제율 15%라면 최대 210만 원입니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">4) 누가 받을 수 있나요?</h2>
+<p style="margin:0 0 14px;">과세기간 종료일 현재 주택을 소유하지 않은 세대주 또는 세대원으로서 총급여 8,000만 원 이하인 근로자입니다. 종합소득금액이 7,000만 원을 넘으면 제외되고, 빌린 집은 주거전용면적 85제곱미터 이하 국민주택 규모이거나 기준시가 4억 원 이하여야 합니다. 자녀와 손자녀가 3명 이상인 다자녀 가구는 면적 기준이 100제곱미터까지 넓어집니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">5) 청년은 무엇이 달라지나요?</h2>
+<p style="margin:0 0 14px;">15세부터 34세 이하 청년 근로자는 소득 요건을 채우면 2027년 1월 1일부터 2029년 12월 31일까지 내는 월세에 17% 우대 공제율을 적용받습니다. 총급여 5,500만 원 이하일 때만 받던 17% 우대를 청년은 소득 요건만 충족하면 받을 수 있게 된 것입니다. 월세 한도도 1,400만 원으로 늘어 청년 세입자의 공제액이 가장 크게 늘어납니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p2/card-3.jpg" alt="월세 세액공제 한도 1400만원 1월부터 적용 카드뉴스 3" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">6) 부부가 따로 살면 공제를 더 받을 수 있나요?</h2>
+<p style="margin:0 0 14px;">세대주가 월세 세액공제를 받고, 배우자가 세대주와 주소를 달리하는 등 정해진 요건을 충족하면 배우자도 추가로 공제를 받을 수 있습니다. 이때 두 사람의 월세액 합계가 1,400만 원을 넘으면 초과분은 배우자의 월세액에서 빼고 계산합니다. 부부가 함께 살면서 같은 집 월세를 내는 경우와는 다르니 본인 상황을 먼저 확인하세요.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">7) 신청은 어떻게 하나요?</h2>
+<p style="margin:0 0 14px;">연말정산 때 회사에 임대차계약서 사본과 월세 지급 증빙을 제출하면 됩니다. 집주인의 동의나 확정일자는 없어도 되지만 전입신고를 마쳐 임대차계약서 주소와 주민등록 등본 주소가 같아야 합니다. 월세를 현금으로 냈다면 지급 증빙이 없을 수 있으니 계좌이체나 현금영수증으로 남겨 두는 것이 안전합니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">8) 낼 세금이 없는 사람도 받을 수 있나요?</h2>
+<p style="margin:0 0 14px;">월세 세액공제는 내야 할 종합소득산출세액에서 빼 주는 세액공제입니다. 낼 세금이 없으면 공제할 금액이 없어 돌려받지 못할 수 있습니다. 대신 무주택 세대주와 근로자 조건을 갖췄다면 세금이 생겼을 때 공제를 받을 수 있도록 미리 서류를 챙겨 두시는 것이 좋습니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p2/card-4.jpg" alt="월세 세액공제 한도 1400만원 1월부터 적용 카드뉴스 4" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">9) 자주 묻는 질문 다섯 가지</h2>
+<p style="margin:0 0 14px;">Q. 2027년 1월에 하는 연말정산도 1,400만 원이 적용되나요?</p>
+<p style="margin:0 0 14px;">A. 아닙니다. 2027년 1월과 2월의 2026년 귀속 연말정산은 종전 1,000만 원 한도입니다. 새 한도는 2027년에 낸 월세부터 적용됩니다.</p>
+<p style="margin:0 0 14px;">Q. 집주인 동의가 필요한가요?</p>
+<p style="margin:0 0 14px;">A. 필요하지 않습니다. 임대차계약서와 월세 지급 증빙, 주소 일치 요건만 갖추면 됩니다.</p>
+<p style="margin:0 0 14px;">Q. 월세를 현금으로 냈는데 어떻게 하나요?</p>
+<p style="margin:0 0 14px;">A. 계좌이체 내역이나 현금영수증처럼 지급 사실을 증명할 서류가 있어야 공제받을 수 있습니다.</p>
+<p style="margin:0 0 14px;">Q. 다른 대출이나 공제가 있어도 되나요?</p>
+<p style="margin:0 0 14px;">A. 월세 세액공제는 소득과 주택 요건으로 판단하므로 다른 대출이나 공제와 겹치는지는 국세청 상담센터 126에 확인해 보시면 정확합니다.</p>
+<p style="margin:0 0 14px;">Q. 내 공제액은 어디서 미리 확인할 수 있나요?</p>
+<p style="margin:0 0 14px;">A. 국세청 홈택스의 연말정산 미리보기나 국세청 상담센터 126에서 확인할 수 있습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">10) 정리하면 이것만 확인하세요</h2>
+<p style="margin:0 0 14px;">2027년 1월 1일 이후 내는 월세부터 세액공제 대상 월세 한도가 연 1,400만 원으로 늘어납니다. 총급여 8,000만 원 이하 무주택 근로자가 대상이고, 17% 공제율이면 최대 238만 원, 15%면 최대 210만 원을 공제받습니다. 15~34세 청년은 소득 요건을 충족하면 2029년 말까지 17%를 적용받고, 2026년 귀속 연말정산에는 종전 1,000만 원 한도가 그대로 적용됩니다. 궁금한 점은 국세청 상담센터 126이나 홈택스에서 확인하세요.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p2/card-5.jpg" alt="월세 세액공제 한도 1400만원 1월부터 적용 카드뉴스 5" width="1000" height="1000" loading="eager"></figure>
+<p class="tags" style="margin:26px 0 0;color:#0d7a6b;font-weight:600;line-height:1.9;word-break:keep-all;">#월세세액공제 #월세세액공제한도 #1400만원 #연말정산 #무주택근로자 #청년월세 #세액공제 #조세특례제한법 #2027년1월 #생활혜택</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var article = document.getElementById('article');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg, warn) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (warn ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = 'toast'; }, 3200);
+  }
+
+  function articleHtml(withTitle) {
+    var clone = article.cloneNode(true);
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('src', img.src);
+      var iw = parseInt(img.getAttribute('width'), 10) || 1000;
+      var ih = parseInt(img.getAttribute('height'), 10) || 1000;
+      var ir = 720 / Math.max(iw, ih);
+      img.setAttribute('width', String(Math.round(iw * ir)));
+      img.setAttribute('height', String(Math.round(ih * ir)));
+      img.removeAttribute('loading');
+    });
+    var h1 = clone.querySelector('h1');
+    if (h1) {
+      if (!withTitle) { h1.remove(); }
+      else { h1.setAttribute('style', 'font-size:26px;font-weight:900;line-height:1.38;margin:0 0 22px;'); }
+    }
+    return clone.innerHTML;
+  }
+
+  function plainText(withTitle) {
+    var clone = article.cloneNode(true);
+    if (!withTitle) {
+      var t = clone.querySelector('h1');
+      if (t) { t.remove(); }
+    }
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.replaceWith(document.createTextNode(''));
+    });
+    return (clone.innerText || clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function fallbackCopy(showCopyHint) {
+    var range = document.createRange();
+    range.selectNodeContents(article);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!showCopyHint) { sel.removeAllRanges(); }
+    return ok;
+  }
+
+  function copyRich(withTitle, okMsg) {
+    var htmlPart = articleHtml(withTitle);
+    var textPart = plainText(withTitle);
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlPart], { type: 'text/html' }),
+          'text/plain': new Blob([textPart], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(false)) { toast(okMsg); }
+          else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+        });
+        return;
+      } catch (e) { }
+    }
+    if (fallbackCopy(false)) { toast(okMsg); }
+    else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+  }
+
+  document.getElementById('btnAll').addEventListener('click', function () {
+    copyRich(true, '복사했어요. 에디터 본문에 그대로 붙여넣으세요.');
+  });
+
+  document.getElementById('btnBody').addEventListener('click', function () {
+    copyRich(false, '본문(이미지 포함)만 복사했어요. 제목은 따로 넣으세요.');
+  });
+
+  document.getElementById('btnTitle').addEventListener('click', function () {
+    var t = (article.querySelector('h1') || {}).innerText || '';
+    t = t.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('제목만 복사했어요.'); })
+        .catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          var ok = false; try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+        });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      var ok = false; try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+    }
+  });
+})();
+</script>
+</body>
+</html>
