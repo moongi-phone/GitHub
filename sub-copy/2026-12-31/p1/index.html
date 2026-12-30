@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>복사 전용 · 외래진료 300회 초과 본인부담 90% 1월부터</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d7a6b'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%EB%B3%B5%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:linear-gradient(180deg,#eef8f5 0%,#f8fbfd 45%,#ffffff 100%);
+    color:#17233b; min-height:100vh; -webkit-text-size-adjust:100%; padding:0 0 60px;
+  }
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    -webkit-user-select:none; -moz-user-select:none; user-select:none;
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.94); border-bottom:1px solid #c3e0d9;
+    box-shadow:0 6px 18px rgba(13,60,55,.07); padding:12px 14px;
+  }
+  .tbin{max-width:780px;margin:0 auto}
+  .tbrow{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:0; border-radius:12px; padding:14px 16px; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:800; letter-spacing:-0.4px;
+    -webkit-tap-highlight-color:transparent; transition:transform .06s, background .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:#0d7a6b;color:#fff;box-shadow:0 6px 16px rgba(13,122,107,.24);flex:2 1 250px}
+  .btn-primary:active{background:#0a6356}
+  .btn-sub{background:#fff;color:#0d7a6b;border:1.5px solid #c3e0d9;flex:1 1 100px}
+  .btn-sub:active{background:#eef8f5}
+  .dlrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .dl{
+    flex:0 1 auto; display:inline-flex; align-items:center; justify-content:center;
+    background:#fff; color:#8a4b16; border:1px solid #f0d9bd; border-radius:999px;
+    padding:8px 12px; font-size:13px; font-weight:800; letter-spacing:-0.3px;
+    text-decoration:none; -webkit-tap-highlight-color:transparent;
+  }
+  .dl:active{background:#fdf3e7}
+  .howto{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#5b6b85}
+  .howto b{color:#0d7a6b}
+  .howto .tip{display:block;color:#8a97ad;margin-top:2px}
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px}
+  .sheet{background:#fff;border:1px solid #e6efee;border-radius:20px;box-shadow:0 12px 34px rgba(13,60,55,.08);padding:30px 24px 34px;margin-top:22px}
+  #article{font-size:16.5px;line-height:1.85;color:#22304a;word-break:keep-all}
+  #article h1{font-size:26px;line-height:1.38;font-weight:900;letter-spacing:-1px;color:#0b1b3a;margin:0 0 22px;padding:0}
+  #article p{margin:0 0 14px}
+  #article figure{margin:22px 0;text-align:center}
+  #article img{width:100%;max-width:720px;height:auto;border-radius:12px;display:block;margin:0 auto}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0b1b3a;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-0.3px;padding:13px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(11,27,58,.3);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:99;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.warn{background:#b45309}
+  @media (max-width:520px){
+    .sheet{padding:22px 16px 26px;border-radius:16px}
+    #article{font-size:16px;line-height:1.8}
+    #article h1{font-size:22px}
+    .btn{font-size:14.5px;padding:13px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="tbin">
+    <div class="tbrow">
+      <button class="btn btn-primary" id="btnAll" type="button">📋 전체 복사 (제목+본문+이미지)</button>
+      <button class="btn btn-sub" id="btnBody" type="button">본문만 복사</button>
+      <button class="btn btn-sub" id="btnTitle" type="button">제목만 복사</button>
+    </div>
+    <div class="dlrow"><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p1/card-1.jpg" download="card-1.jpg">카드 1 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p1/card-2.jpg" download="card-2.jpg">카드 2 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p1/card-3.jpg" download="card-3.jpg">카드 3 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p1/card-4.jpg" download="card-4.jpg">카드 4 저장</a><a class="dl" href="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p1/card-5.jpg" download="card-5.jpg">카드 5 저장</a></div>
+    <p class="howto">
+      <b>①</b> 버튼을 누르고 → <b>②</b> 네이버 블로그 에디터 본문에서 <b>Ctrl+V</b>
+      <span class="tip">이미지가 안 들어오면 위의 <b>카드 1~5 저장</b> 버튼으로 하나씩 내려받아 직접 올려 주세요.</span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <div id="article">
+<h1>외래진료 300회 초과 본인부담 90% 1월부터</h1>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p1/card-1.jpg" alt="외래진료 300회 초과 본인부담 90% 1월부터 카드뉴스 1" width="1000" height="1000" loading="eager"></figure>
+<p style="margin:0 0 14px;">✔ 2027년 1월 1일부터 연간 외래진료가 300회를 넘으면 301회째 진료부터 본인부담률이 90%로 오릅니다</p>
+<p style="margin:0 0 14px;">✔ 기준은 종전 연 365회에서 300회로 낮아졌고, 2026년 9월 8일과 12월 29일 국무회의 의결을 거쳐 시행이 확정됐습니다</p>
+<p style="margin:0 0 14px;">✔ 18세 미만 아동과 임산부, 산정특례 대상 중증장애인과 중증·희귀·중증난치질환자의 해당 질환 진료는 제외됩니다</p>
+<p style="margin:0 0 14px;">결론부터 말씀드리면, 2027년 1월 1일부터 한 해 동안 외래진료를 300회 넘게 받으면 301회째 외래진료부터 요양급여비용 총액의 90%를 환자 본인이 부담합니다. 지금은 365회를 넘을 때 이 기준이 적용되는데, 내년부터 문턱이 300회로 65회 낮아지는 것입니다. 보건복지부는 꼭 필요한 진료는 보장하되 반복되고 과도한 외래 이용을 줄이자는 취지라고 설명했습니다.</p>
+<p style="margin:0 0 14px;">연 300회는 일주일에 약 6회꼴로 병원을 찾는 수준입니다. 2024년 기준 우리 국민 1인당 연간 외래진료는 17.9회로 OECD 평균 6.6회보다 2.7배 많고, 2025년 외래진료 이용자 약 4,840만 명 가운데 연 300회를 넘긴 사람은 7,765명이었습니다. 이들의 연평균 외래진료는 약 344.7회였고 1,775회에 이른 사례도 있었습니다. 오늘은 누가 해당되고 누가 예외인지, 내 횟수는 어떻게 확인하는지 질문 순서대로 정리해 드리겠습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">1) 2027년 1월부터 외래진료가 어떻게 달라지나요?</h2>
+<p style="margin:0 0 14px;">2027년 1월 1일부터 연간 외래진료 횟수가 300회를 초과하면 301회째 외래진료부터 본인부담률 90%가 적용됩니다. 2024년 7월부터 시행 중인 365회 초과 기준이 300회 초과로 강화되는 것입니다. 보건복지부는 국민건강보험법 시행령 개정으로 이 기준을 정했고, 12월 29일 국무회의에서도 같은 기준을 담은 개정령안이 의결돼 1월 1일 시행이 확정됐습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">2) 300회는 어느 정도인가요?</h2>
+<p style="margin:0 0 14px;">연 300회는 일주일에 약 6회, 한 달로 치면 25회꼴로 의료기관을 찾는 수준입니다. 2025년 외래진료 이용자 약 4,840만 명 가운데 연 300회를 넘긴 사람은 7,765명으로 전체의 아주 일부에 해당합니다. 이들은 연평균 약 344.7회를 이용했고, 가장 많은 사례는 연간 1,775회에 달했습니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p1/card-2.jpg" alt="외래진료 300회 초과 본인부담 90% 1월부터 카드뉴스 2" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">3) 90%는 어떤 금액을 기준으로 하나요?</h2>
+<p style="margin:0 0 14px;">건강보험이 적용되는 요양급여비용 총액의 90%를 환자가 부담하는 방식입니다. 365회 초과 때와 같은 기준이고 비급여 진료비는 이 계산에 들어가지 않습니다. 병원비 고지서를 볼 때 건강보험 적용 항목의 본인부담이 크게 올라간다고 보시면 됩니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">4) 예외 대상은 누구인가요?</h2>
+<p style="margin:0 0 14px;">18세 미만 아동과 임산부는 적용되지 않습니다. 산정특례에 등록된 중증장애인과 중증질환, 희귀질환, 중증난치질환으로 산정특례에 등록된 환자가 해당 질환으로 받는 진료도 횟수에서 빠집니다. 예외 인정 기간은 해당 연도 말까지로 명확해졌습니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">5) 예외 대상인데도 300회 기준이 적용되는 경우가 있나요?</h2>
+<p style="margin:0 0 14px;">있습니다. 산정특례 대상 중증장애인이라도 경증질환으로 연 300회를 초과해 진료받으면 본인부담률 90%가 적용됩니다. 또한 예외 기준에 해당하지 않더라도 공단의 과다의료이용심의위원회 심의를 거쳐 의학적 필요성을 인정받으면 예외로 인정받을 수 있습니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p1/card-3.jpg" alt="외래진료 300회 초과 본인부담 90% 1월부터 카드뉴스 3" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">6) 내 외래진료 횟수는 어디서 확인하나요?</h2>
+<p style="margin:0 0 14px;">국민건강보험공단 누리집에서 건강모아, 질병정보 및 진료내역, 외래진료 이용현황 순서로 들어가면 확인할 수 있습니다. 모바일 앱 The건강보험에서도 건강모아의 같은 메뉴에서 볼 수 있습니다. 여러 병원을 다녔다면 진료 내역을 합쳐 확인해 보시고, 예외 대상에 해당하는지는 진료 전에 공단 1577-1000이나 병원에서 확인하는 것이 안전합니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">7) 병원 여러 곳을 다니는데 횟수는 어떻게 세나요?</h2>
+<p style="margin:0 0 14px;">외래진료 횟수는 전국 의료기관에서 받은 외래진료를 건강보험공단이 합산해 계산합니다. 한 병원만 자주 가도 300회가 될 수 있고, 여러 병원을 나눠 다녀도 합계가 기준이 됩니다. 같은 날 여러 곳을 방문한 경우의 계산은 공단에서 안내받는 것이 정확하니 미리 확인해 보세요.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">8) 12월 24일부터 달라진 의료이용내역 확인은 무엇인가요?</h2>
+<p style="margin:0 0 14px;">2026년 12월 24일부터 요양급여내역 확인시스템이 먼저 CT와 MRI에 적용됐습니다. 의사가 진료하고 처방하는 시점에 환자가 다른 병원에서 받은 검사와 진료 내역을 확인할 수 있어, 같은 검사가 반복되는 것을 줄이기 위한 것입니다. 앞으로 다른 항목에도 단계적으로 넓혀 간다는 계획입니다.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p1/card-4.jpg" alt="외래진료 300회 초과 본인부담 90% 1월부터 카드뉴스 4" width="1000" height="1000" loading="eager"></figure>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">9) 자주 묻는 질문 다섯 가지</h2>
+<p style="margin:0 0 14px;">Q. 300회를 넘기면 모든 진료가 90% 부담인가요?</p>
+<p style="margin:0 0 14px;">A. 아닙니다. 301회째 외래진료부터 요양급여비용 총액의 90%를 본인이 부담하며, 입원 진료는 이 기준과 별개입니다.</p>
+<p style="margin:0 0 14px;">Q. 2026년에 받은 진료도 300회 기준이 적용되나요?</p>
+<p style="margin:0 0 14px;">A. 아닙니다. 2027년 1월 1일 이후 받는 진료부터 적용되며, 2026년 진료는 종전 365회 기준으로 계산됩니다.</p>
+<p style="margin:0 0 14px;">Q. 병원에 자주 가야 하는 편인데 미리 예외를 받을 수 있나요?</p>
+<p style="margin:0 0 14px;">A. 예외 대상 여부는 공단에 문의해 확인하고, 해당하지 않더라도 의학적 필요성을 보여 주면 과다의료이용심의위원회에서 심의를 받을 수 있습니다.</p>
+<p style="margin:0 0 14px;">Q. 아동은 몇 살까지 제외되나요?</p>
+<p style="margin:0 0 14px;">A. 18세 미만 아동과 임산부는 이 기준이 적용되지 않습니다.</p>
+<p style="margin:0 0 14px;">Q. 지역별 가산분 본인부담도 달라지나요?</p>
+<p style="margin:0 0 14px;">A. 네. 2027년 1월 1일부터 지역별 요양급여비용 가산으로 늘어나는 환자 본인부담금은 면제되고 기본 진료 본인부담은 종전과 같은 수준으로 유지됩니다.</p>
+<h2 style="font-size:20px;line-height:1.45;font-weight:800;letter-spacing:-0.5px;color:#0b1b3a;margin:30px 0 10px;">10) 정리하면 이것만 확인하세요</h2>
+<p style="margin:0 0 14px;">2027년 1월 1일부터 연간 외래진료가 300회를 넘으면 301회째 외래진료부터 본인부담률이 90%로 오릅니다. 기준은 365회에서 300회로 낮아졌고, 18세 미만 아동과 임산부, 산정특례 대상 중증장애인과 중증·희귀·중증난치질환자의 해당 질환 진료는 예외입니다. 내 외래진료 이용횟수는 건강보험공단 누리집이나 모바일 앱 The건강보험의 외래진료 이용현황에서 확인하고, 예외 대상 여부는 국민건강보험공단 1577-1000이나 보건복지부 상담센터 129에 문의하세요.</p>
+<figure class="fig"><img src="https://moongi-phone.github.io/GitHub/sub-copy/2026-12-31/p1/card-5.jpg" alt="외래진료 300회 초과 본인부담 90% 1월부터 카드뉴스 5" width="1000" height="1000" loading="eager"></figure>
+<p class="tags" style="margin:26px 0 0;color:#0d7a6b;font-weight:600;line-height:1.9;word-break:keep-all;">#외래진료300회 #외래진료 #본인부담90 #건강보험 #국민건강보험공단 #과다의료이용 #산정특례 #2027년1월 #건강보험시행령 #생활혜택</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var article = document.getElementById('article');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg, warn) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on' + (warn ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = 'toast'; }, 3200);
+  }
+
+  function articleHtml(withTitle) {
+    var clone = article.cloneNode(true);
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('src', img.src);
+      var iw = parseInt(img.getAttribute('width'), 10) || 1000;
+      var ih = parseInt(img.getAttribute('height'), 10) || 1000;
+      var ir = 720 / Math.max(iw, ih);
+      img.setAttribute('width', String(Math.round(iw * ir)));
+      img.setAttribute('height', String(Math.round(ih * ir)));
+      img.removeAttribute('loading');
+    });
+    var h1 = clone.querySelector('h1');
+    if (h1) {
+      if (!withTitle) { h1.remove(); }
+      else { h1.setAttribute('style', 'font-size:26px;font-weight:900;line-height:1.38;margin:0 0 22px;'); }
+    }
+    return clone.innerHTML;
+  }
+
+  function plainText(withTitle) {
+    var clone = article.cloneNode(true);
+    if (!withTitle) {
+      var t = clone.querySelector('h1');
+      if (t) { t.remove(); }
+    }
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.replaceWith(document.createTextNode(''));
+    });
+    return (clone.innerText || clone.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  function fallbackCopy(showCopyHint) {
+    var range = document.createRange();
+    range.selectNodeContents(article);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!showCopyHint) { sel.removeAllRanges(); }
+    return ok;
+  }
+
+  function copyRich(withTitle, okMsg) {
+    var htmlPart = articleHtml(withTitle);
+    var textPart = plainText(withTitle);
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlPart], { type: 'text/html' }),
+          'text/plain': new Blob([textPart], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(false)) { toast(okMsg); }
+          else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+        });
+        return;
+      } catch (e) { }
+    }
+    if (fallbackCopy(false)) { toast(okMsg); }
+    else { toast('자동 복사가 막혔어요. 전체 선택된 상태이니 Ctrl+C를 눌러 주세요.', true); }
+  }
+
+  document.getElementById('btnAll').addEventListener('click', function () {
+    copyRich(true, '복사했어요. 에디터 본문에 그대로 붙여넣으세요.');
+  });
+
+  document.getElementById('btnBody').addEventListener('click', function () {
+    copyRich(false, '본문(이미지 포함)만 복사했어요. 제목은 따로 넣으세요.');
+  });
+
+  document.getElementById('btnTitle').addEventListener('click', function () {
+    var t = (article.querySelector('h1') || {}).innerText || '';
+    t = t.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('제목만 복사했어요.'); })
+        .catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = t; document.body.appendChild(ta); ta.select();
+          var ok = false; try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+        });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      var ok = false; try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? '제목만 복사했어요.' : '복사가 막혔어요. 제목을 길게 눌러 직접 복사해 주세요.', !ok);
+    }
+  });
+})();
+</script>
+</body>
+</html>
